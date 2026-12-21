@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>道場的十萬個為什麼</title>
-<meta name="claude:search" content="Tell Me Why 課前問卷與課堂互動頁，以手機為主：先讀一段引導，再過三個小關卡（像交友軟體左右滑問題卡、情境小劇場、完成一句話），最後寫下最想問的一題並收到課程邀請。講師可切換課堂模式看排行、問題牆、隨機抽題。米白紙色、細襯線字、一條紅線貫穿頁面、拱形月夜水面照片與線描雲朵。">
+<meta name="claude:search" content="Tell Me Why 課前問卷與課堂互動頁，以手機為主：先讀一段引導，再過三個小關卡（像交友軟體左右滑問題卡、完成一句話、寫下最想問點傳師的一題），最後收到課程邀請。講師可切換課堂模式看排行、問題牆、隨機抽題。米白紙色、細襯線字、一條紅線貫穿頁面、拱形月夜水面照片與線描雲朵。">
 <link rel="icon" type="image/png" href="https://joshlinmoments.github.io/tell-me-why/favicon.png">
 <link rel="apple-touch-icon" href="https://joshlinmoments.github.io/tell-me-why/apple-touch-icon.png">
 <meta name="theme-color" content="#f4f3f0">
@@ -100,14 +100,6 @@ textarea:focus,input:focus{outline:none;border-color:var(--red)}
 .dn .serif{font-size:24px;margin-bottom:8px}
 .link{background:none;border:0;border-bottom:1px solid var(--ink);padding:4px 0;cursor:pointer;margin-top:10px;font-size:14px}
 
-/* scenes */
-.scenes{display:grid;gap:10px;margin-top:16px}
-.scene{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;cursor:pointer;min-height:60px}
-.scene i{font-style:normal;font-family:"Noto Serif TC",serif;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
-.scene b{font-weight:500;display:block;font-size:15px}
-.scene small{color:var(--soft);font-size:13px}
-.scene[aria-pressed=true]{border-color:var(--red);background:var(--tint)}
-.scene[aria-pressed=true] i{background:var(--red);border-color:var(--red);color:#fff}
 
 /* bottom bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(transparent,var(--bg) 30%);padding:26px 22px calc(16px + env(safe-area-inset-bottom,0px))}
@@ -209,9 +201,8 @@ body.live #live{display:block}
     <p class="hint">這裡沒有考試，也沒有標準答案。我們不急著要你馬上說出一個問題，先從看看別人的問題開始，慢慢地，你會發現自己心裡那一個。</p>
     <ul class="path">
      <li><b>第一關 · 你也想問嗎</b><span>滑一滑上一屆的問題</span></li>
-     <li><b>第二關 · 情境小劇場</b><span>想像一個場景</span></li>
-     <li><b>第三關 · 完成這句話</b><span>幫一句話接上結尾</span></li>
-     <li><b>最後 · 寫下你的為什麼</b><span>問仙佛一個問題</span></li>
+     <li><b>第二關 · 完成這句話</b><span>幫一句話接上結尾</span></li>
+     <li><b>第三關 · 寫下你的為什麼</b><span>問點傳師一個問題</span></li>
     </ul>
    </div>
   </div>
@@ -230,20 +221,9 @@ body.live #live{display:block}
   </div>
  </section>
 
- <!-- 4 scene -->
+ <!-- 4 sentence -->
  <section class="scr" data-s="4">
   <div class="kick">第二關</div>
-  <h2>情境小劇場</h2>
-  <p class="hint">選一個你比較有感覺的場景，想像自己就在那裡。</p>
-  <div class="scenes" id="scenes"></div>
-  <label class="q" for="sceneq">這時候，可能會冒出什麼問題？</label>
-  <textarea id="sceneq" maxlength="600" placeholder="可以是別人問你的，也可以是你心裡想的"></textarea>
-  <div class="ex" data-ex="sceneq"><div class="t"></div><div class="acts"><button type="button" data-next>換一個例子</button><button type="button" class="use" data-use>用這題</button></div></div>
- </section>
-
- <!-- 5 sentence -->
- <section class="scr" data-s="5">
-  <div class="kick">第三關</div>
   <h2>完成這句話</h2>
   <p class="hint">選一個開頭，接著寫下去。想到什麼寫什麼，一句就好。</p>
   <div class="chips" id="starts" style="margin-top:16px"></div>
@@ -252,10 +232,10 @@ body.live #live{display:block}
   <div class="ex" data-ex="sent"><div class="t"></div><div class="acts"><button type="button" data-next>換一個例子</button><button type="button" class="use" data-use>用這題</button></div></div>
  </section>
 
- <!-- 6 main -->
- <section class="scr" data-s="6">
-  <div class="kick">最後</div>
-  <h2>如果能直接問仙佛一個問題</h2>
+ <!-- 5 main -->
+ <section class="scr" data-s="5">
+  <div class="kick">第三關</div>
+  <h2>如果能直接問點傳師一個問題</h2>
   <p class="hint">不用怕問得太傻、太尖銳。最真實的那個問題，往往也是大家心裡的問題。</p>
   <label class="q" for="main">我最想問的是……</label>
   <textarea id="main" maxlength="800"></textarea>
@@ -264,8 +244,8 @@ body.live #live{display:block}
   <div class="chips" id="how"></div>
  </section>
 
- <!-- 7 done -->
- <section class="scr" data-s="7">
+ <!-- 6 done -->
+ <section class="scr" data-s="6">
   <div class="clouds" style="top:12%;opacity:.32"></div>
   <div class="kick">收到了</div>
   <h2 id="thanks">謝謝你的為什麼</h2>
@@ -298,7 +278,6 @@ body.live #live{display:block}
  <p class="note" id="lnote"></p>
  <div class="tabs" id="tabs"></div>
  <section class="pane on" data-p="rank"><p class="hint">第一關的滑卡：滑過這張卡的人裡，有多少人也想問。</p><div class="rows" id="rankb"></div></section>
- <section class="pane" data-p="scene"><p class="hint">第二關大家選的場景。</p><div class="rows" id="sceneb"></div></section>
  <section class="pane" data-p="wall"><div class="tabs" id="wf"></div><p class="hint">點一下問題卡可標記「已回答」。</p><div class="wall" id="wall"></div></section>
  <section class="pane" data-p="draw"><div class="draw"><div class="big" id="dcard"></div><div class="acts"><button type="button" class="pill" id="ddone">標記已回答</button><button type="button" class="pill f" id="dnext">抽下一張</button></div></div></section>
 </div>
@@ -309,39 +288,26 @@ body.live #live{display:block}
 {
 const RANK=["禮行","義理","仁德","智勇","小班長","講師","其他"];
 const CARDS=[
- ["內聖修持","為什麼上課很重要？為什麼不先賺錢，再來好好修道？"],
- ["內聖修持","聽課聽多了有點煩，常覺得上課在情勒、壓力很大，怎麼辦？"],
- ["內聖修持","我平常會學習、會反省，工作家庭也順利，還要來佛堂嗎？"],
- ["佛規禮節","叩首為什麼要念「再」？五叩首、三叩首、一叩首有什麼含義？"],
- ["佛規禮節","求道表文上的「天譴雷誅」是什麼意思？感覺像在發毒誓。"],
- ["佛規禮節","一貫道有沒有禁忌？"],
+ ["內聖修持","為什麼佛堂要一直上課？既然勸人為善，為什麼不多做善事，去做公益、救災那些？"],
+ ["內聖修持","佛堂的課程很多，有時候難免想：這些對我有什麼幫助？"],
+ ["內聖修持","我平常就很主動學習新事物、也懂得時時自我覺察，工作家庭也還算順利，這樣還需要來佛堂嗎？"],
  ["道之理解","既然道場這麼好，為什麼很多人還不知道？"],
  ["道之理解","一貫道都在拜什麼？跟儒家、佛教、道教有什麼不一樣？"],
  ["道之理解","真的有天堂與地獄嗎？"],
  ["清口茹素","心好就好，一定要吃素嗎？"],
- ["清口茹素","不知情的情況下破了戒，該怎麼辦？破戒了就無法成佛嗎？"],
  ["白陽法門","工作為重，還是佛堂為重？養不活自己還要堅持嗎？"],
- ["白陽法門","為什麼要一直發願？"],
- ["白陽法門","家人對道場有刻板印象，不知道要怎麼開口？"],
- ["綜合疑惑","為什麼道親要幫小孩決定吃素、求道？不能等他長大再決定嗎？"],
- ["綜合疑惑","道場是來清修的，為什麼情侶、夫妻愈來愈多？"]
-];
-const SCENES=[
- ["年","過年家族聚會","長輩看著你碗裡的素菜",["吃素營養夠嗎？一輩子都不能吃肉嗎？","你怎麼突然開始信這個？","拜拜就拜拜，為什麼要吃素？"]],
- ["週","週一的辦公室","同事問你週末都去哪了",["你們每個禮拜去佛堂，到底在做什麼？","上課要上多久？會不會被要求捐錢？","那是什麼宗教？跟一般的廟一樣嗎？"]],
- ["友","朋友聽說你求道了","他有點好奇，也有點擔心",["求道之後會怎樣？可以不去嗎？","你人生真的有因此改變嗎？","心好就好，一定要修道嗎？"]],
- ["童","佛堂裡的小朋友","拉著你的衣角問問題",["為什麼要一直磕頭？","仙佛聽得到我們說話嗎？","為什麼不能吃蔥？"]],
- ["夜","深夜，一個人","突然想起一件放不下的事",["我這樣努力，真的有用嗎？","為什麼好人常常比較辛苦？","放下，到底要怎麼放？"]]
+ ["白陽法門","為什麼道場總是要人一直發愿？"],
+ ["白陽法門","家人對道場有刻板印象，不知道要怎麼開口？"]
 ];
 const STARTS=[
  ["我一直覺得很神奇的是",["我一直覺得很神奇的是，為什麼點了玄關，心就比較定？","我一直覺得很神奇的是，仙佛怎麼知道每個人在想什麼？"]],
  ["我其實有點不敢問的是",["我其實有點不敢問的是，如果我沒辦法一直來，會不會被說道心不夠？","我其實有點不敢問的是，修道的人也會生氣、會嫉妒嗎？"]],
  ["如果能回到求道那天，我想問",["如果能回到求道那天，我想問：求道之後，我的人生會有什麼不同？","如果能回到求道那天，我想問：三寶到底要怎麼用？"]],
- ["每次在佛堂，我都偷偷在想",["每次在佛堂，我都偷偷在想：拜墊為什麼每排要單數？","每次在佛堂，我都偷偷在想：大家為什麼都這麼願意付出？"]]
+ ["每次在佛堂，我都偷偷在想",["每次在佛堂，我都偷偷在想：為什麼來佛堂要一直跪拜？","每次在佛堂，我都偷偷在想：大家為什麼都這麼願意付出？"]]
 ];
-const MAINEX=["我平常會學習、會反省，工作家庭也順利，那我還需要來佛堂嗎？","善良的人常被欺負，要怎樣善良又不被欺負？","修道到最後，會不會變得無欲無求、很無情？","我們修道，對仙佛來說有什麼益處嗎？","家人遇到困難，叩求仙佛之後需要「還願」嗎？"];
+const MAINEX=["善良的人常被欺負，要怎樣善良又不被欺負？","修道到最後，會不會變得無欲無求、很無情？","家人遇到困難，叩求仙佛之後需要「還願」嗎？"];
 const HOW=["講道理","講故事","給方法","聽聖訓"];
-const LV=["","","","第一關","第二關","第三關","最後",""];
+const LV=["","","","第一關","第二關","第三關",""];
 
 // 放在 GitHub 等其他網站時：把 Apps Script 部署後的 /exec 網址貼在這裡
 const ENDPOINT="https://script.google.com/macros/s/AKfycbzGjzZ_O1D9t1u0iq7P0hhJax7ufI27uA9o96dDS_AbTleV6UkIEjq2eRfKKOn4DfdebA/exec";
@@ -352,20 +318,18 @@ const call=(fn,arg)=>RUN?new Promise((ok,no)=>google.script.run.withSuccessHandl
  :fetch(ENDPOINT+"?action=summary&t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const FIELDS=["nick","sceneq","sent","main"];
-const LAST=7;
-const fresh=()=>({s:0,rank:"",sw:{},scene:"",start:"",how:[],ex:{sceneq:0,sent:0,main:0}});
+const FIELDS=["nick","sent","main"];
+const LAST=6;
+const fresh=()=>({s:0,rank:"",sw:{},start:"",how:[],ex:{sent:0,main:0}});
 let st=fresh();
 
 const chip=(g,v,m)=>`<button type="button" class="chip" data-g="${g}" data-v="${esc(v)}" data-m="${m}" aria-pressed="false">${esc(v)}</button>`;
 $("rank").innerHTML=RANK.map(v=>chip("rank",v,0)).join("");
 $("starts").innerHTML=STARTS.map(([v])=>chip("start",v+"…",0)).join("");
 $("how").innerHTML=HOW.map(v=>chip("how",v,1)).join("");
-$("scenes").innerHTML=SCENES.map(([i,t,d])=>`<button type="button" class="scene" data-g="scene" data-v="${esc(t)}" data-m="0" aria-pressed="false"><i>${esc(i)}</i><span><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`).join("");
 
 /* examples */
 const exList=k=>{
- if(k==="sceneq"){const s=SCENES.find(x=>x[1]===st.scene);return s?s[3]:SCENES.flatMap(x=>x[3])}
  if(k==="sent"){const s=STARTS.find(x=>x[0]+"…"===st.start);return s?s[1]:STARTS.flatMap(x=>x[1])}
  return MAINEX;
 };
@@ -425,8 +389,8 @@ const paint=()=>{
  $("lvl").textContent=LV[st.s];
  $("bar").hidden=st.s===LAST;
  $("back").style.visibility=st.s===0?"hidden":"visible";
- $("skip").style.visibility=st.s>=3&&st.s<=6?"visible":"hidden";
- $("next").textContent=st.s===0?"開始":st.s===2?"我準備好了":st.s===6?"送出":"下一步";
+ $("skip").style.visibility=st.s>=3&&st.s<=5?"visible":"hidden";
+ $("next").textContent=st.s===0?"開始":st.s===2?"我準備好了":st.s===5?"送出":"下一步";
  if(st.s===3)drawDeck();
  paintEx();drawThread();
 };
@@ -439,7 +403,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.m==="1")st[g]=st[g].includes(v)?st[g].filter(x=>x!==v):[...st[g],v];
   else st[g]=st[g]===v?"":v;
   if(g==="start"&&st.start){const t=$("sent");const bare=STARTS.some(([s])=>t.value.trim()===s+"…"||t.value.trim()==="");if(bare)t.value=st.start}
-  if(g==="scene"||g==="start")st.ex[g==="scene"?"sceneq":"sent"]=0;
+  if(g==="start")st.ex.sent=0;
   paint();save();return}
  const ex=e.target.closest(".ex");
  if(ex){const k=ex.dataset.ex,l=exList(k);
@@ -453,23 +417,23 @@ document.addEventListener("input",save);
 const toTop=()=>scrollTo({top:0,behavior:"smooth"});
 const go=d=>{st.s=Math.max(0,Math.min(LAST,st.s+d));paint();toTop();save()};
 $("back").onclick=()=>go(-1);
-$("skip").onclick=()=>{if(st.s===4){st.scene="";$("sceneq").value=""}if(st.s===5){st.start="";$("sent").value=""}if(st.s===6)return send();go(1)};
-$("next").onclick=()=>st.s===6?send():go(1);
+$("skip").onclick=()=>{if(st.s===4){st.start="";$("sent").value=""}if(st.s===5)return send();go(1)};
+$("next").onclick=()=>st.s===5?send():go(1);
 
 const send=async()=>{
  const f=fields();
  const yes=CARDS.filter((c,i)=>st.sw[i]===1).map(c=>c[1]),no=CARDS.filter((c,i)=>st.sw[i]===0).map(c=>c[1]);
  const sent=STARTS.some(([s])=>f.sent.trim()===s+"…")?"":f.sent.trim();
- const row={nick:f.nick.trim()||"匿名",rank:st.rank,yes:yes.join("｜"),no:no.join("｜"),scene:st.scene,sceneq:f.sceneq.trim(),sent,main:f.main.trim(),how:st.how.join("、")};
+ const row={nick:f.nick.trim()||"匿名",rank:st.rank,yes:yes.join("｜"),no:no.join("｜"),sent,main:f.main.trim(),how:st.how.join("、")};
  $("next").disabled=$("skip").disabled=true;$("next").textContent="送出中";
  let ok=!GS;
  if(GS){try{await call("submit",row);ok=true}catch(e){}}
  $("next").disabled=$("skip").disabled=false;
- if(!ok){$("next").textContent="再送一次";let m=document.querySelector('[data-s="6"] .err');if(!m){m=document.createElement("p");m.className="note err";document.querySelector('[data-s="6"]').append(m)}m.textContent="網路好像不太穩，請再按一次送出。";return}
- document.querySelector('[data-s="6"] .err')?.remove();
+ if(!ok){$("next").textContent="再送一次";let m=document.querySelector('[data-s="5"] .err');if(!m){m=document.createElement("p");m.className="note err";document.querySelector('[data-s="5"]').append(m)}m.textContent="網路好像不太穩，請再按一次送出。";return}
+ document.querySelector('[data-s="5"] .err')?.remove();
  $("thanks").textContent=(row.nick==="匿名"?"":row.nick+"，")+"謝謝你的為什麼";
  const it=(t,v)=>v?`<dt>${t}</dt><dd>${esc(v)}</dd>`:"";
- $("mycard").innerHTML=it("你最想問的",row.main)+it(row.scene?"情境・"+row.scene:"情境小劇場",row.sceneq)+it("完成這句話",row.sent)+it("第一關也想問",yes.length?yes.length+" 題":"");
+ $("mycard").innerHTML=it("你最想問的",row.main)+it("完成這句話",row.sent)+it("第一關也想問",yes.length?yes.length+" 題":"");
  $("mode").textContent=GS?"":"預覽版：還沒接上 Google 試算表，這份回答只留在你的畫面上。";
  st.s=LAST;paint();toTop();
  try{localStorage.removeItem("why-draft2")}catch(e){}
@@ -478,10 +442,10 @@ $("again").onclick=()=>{const n=$("nick").value,r=st.rank;st=fresh();st.rank=r;F
 $("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("道場的十萬個為什麼")+"&dates=20261230T195000/20261230T211000&ctz=Asia/Taipei&location="+encodeURIComponent("三重光明佛堂（新北市三重區）")+"&details="+encodeURIComponent("Tell Me Why：把心裡的為什麼帶來，我們一起解開。");
 
 /* live */
-const PANES=[["rank","最想問排行"],["scene","情境熱度"],["wall","問題牆"],["draw","抽一張問題卡"]];
-const SRC=["全部","問仙佛","情境","完成句子"];
-const SAMPLE={demo:true,total:3,cards:CARDS.map(([k,q],i)=>({q,yes:[3,2,3,1,2,2,3,1,2,1,2,3,0,3,1,2][i],no:[0,1,0,2,1,1,0,2,1,2,1,0,3,0,2,1][i]})),scene:{"過年家族聚會":2,"朋友聽說你求道了":1},
- items:[{nick:"玉米罐頭",rank:"禮行",src:"問仙佛",t:"我們修道，對仙佛來說有什麼益處嗎？"},{nick:"香蕉",rank:"義理",src:"情境・過年家族聚會",t:"吃素營養夠嗎？一輩子都不能吃肉嗎？"},{nick:"水瓶仔",rank:"仁德",src:"完成句子",t:"每次在佛堂，我都偷偷在想：拜墊為什麼每排要單數？"}]};
+const PANES=[["rank","最想問排行"],["wall","問題牆"],["draw","抽一張問題卡"]];
+const SRC=["全部","問點傳師","完成句子"];
+const SAMPLE={demo:true,total:3,cards:CARDS.map(([k,q],i)=>({q,yes:[3,2,3,1,2,2,3,1,2,1][i],no:[0,1,0,2,1,1,0,2,1,2][i]})),
+ items:[{nick:"玉米罐頭",rank:"禮行",src:"問點傳師",t:"修道到最後，會不會變得無欲無求、很無情？"},{nick:"香蕉",rank:"義理",src:"完成句子",t:"我其實有點不敢問的是，修道的人也會生氣、會嫉妒嗎？"},{nick:"水瓶仔",rank:"仁德",src:"完成句子",t:"每次在佛堂，我都偷偷在想：為什麼來佛堂要一直跪拜？"}]};
 let L=null,pane="rank",wf="全部",cur=null,timer=null,done={};
 try{done=JSON.parse(localStorage.getItem("why-done")||"{}")}catch(e){}
 const key=it=>it.nick+"|"+it.t;
@@ -493,8 +457,6 @@ const renderLive=()=>{
  $("ltotal").textContent=L.total;
  $("lnote").textContent=L.demo?"示範資料：接上 Google 試算表後，這裡會顯示學員的真實回答。":"每 30 秒自動更新。";
  $("rankb").innerHTML=bars(L.cards.map(c=>({c,n:c.yes+c.no})).filter(x=>x.n).sort((a,b)=>b.c.yes/b.n-a.c.yes/a.n||b.c.yes-a.c.yes).map(({c,n})=>({label:c.q,pct:Math.round(c.yes/n*100),big:Math.round(c.yes/n*100)+"%",sub:c.yes+" 人也想問"})));
- const sc=Object.entries(L.scene||{}).sort((a,b)=>b[1]-a[1]),mx=sc[0]?.[1]||1;
- $("sceneb").innerHTML=bars(sc.map(([k,v])=>({label:k,pct:Math.round(v/mx*100),big:v,sub:"人選了"})));
  $("wf").innerHTML=SRC.map(s=>`<button type="button" class="chip" data-wf="${s}" aria-pressed="${s===wf}">${s}</button>`).join("");
  const list=L.items.filter(it=>wf==="全部"||it.src.startsWith(wf));
  $("wall").innerHTML=list.length?list.map(it=>`<button type="button" class="wq ${done[key(it)]?"done":""}" data-k="${esc(key(it))}"><div class="src">${esc(it.src)}</div><div class="tx">${esc(it.t)}</div><div class="by">${esc(it.nick)}${it.rank?" · "+esc(it.rank):""}</div></button>`).join(""):`<p class="empty">還沒有問題。</p>`;
