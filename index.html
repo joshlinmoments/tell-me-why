@@ -302,7 +302,8 @@ body.live #live{display:block}
 <script>
 {
 const RANK=["禮行","義理","仁德","智勇","小班長","講師","其他"];
-const RANK_EN=["Li Xing (Etiquette)","Yi Li (Principles)","Ren De (Virtue)","Zhi Yong (Wisdom & Courage)","Class Leader","Lecturer","Other"];
+// 英文版的資歷選項：[寫進試算表的中文, 畫面上的英文]
+const RANK_EN=[["新人","Newcomer"],["道德經課程參與者","Tao Te Ching class participant"],["道親","Tao member (received the Tao)"],["其他","Other"]];
 const KIND_EN={"內聖修持":"Inner Cultivation","道之理解":"Understanding the Tao","清口茹素":"Vegetarian Living","白陽法門":"The Practice of the White Sun Era"};
 const CARDS_EN=[
  "Why do we keep taking classes at the temple? If the Tao teaches us to do good, why not just do more good deeds, like charity or disaster relief?",
@@ -348,7 +349,7 @@ const EN={
  lead:"As kids, we flipped through <i>100,000 Whys</i> looking for answers. This time, hand me the whys in your heart. About three minutes.",
  k1:"NICE TO MEET YOU",h1:"Hi! What should we call you?",
  hint1:"Your name or a nickname. When your question is read in class, only this name will be shown.",
- lnick:"Your name or nickname",ph:"Banana, Corn Can, Shy Quiet Girl…",lrank:"Your Tao class level",
+ lnick:"Your name or nickname",ph:"Banana, Corn Can, Shy Quiet Girl…",lrank:"Your connection to the Tao",
  vq:"To cultivate the Tao, one must first understand its principles. And the way to understand them is simply this: <em>whenever in doubt, ask.</em><small>The Answers to the Truth · Preface by the Living Buddha</small>",
  k2:"BEFORE WE BEGIN",h2:"Asking is where cultivation begins",
  hint2:"There's no test here, and no right answer. You don't need to come up with a question right away. Start by looking at other people's questions, and little by little you'll find the one in your own heart.",
@@ -406,7 +407,9 @@ const applyLang=()=>{
  document.querySelectorAll("[data-ia]").forEach(el=>{el.alt=tr(el.dataset.ia)});
  document.querySelectorAll("[data-ial]").forEach(el=>{el.setAttribute("aria-label",tr(el.dataset.ial))});
  document.querySelectorAll("[data-ip]").forEach(el=>{el.placeholder=tr(el.dataset.ip)});
- $("rank").innerHTML=RANK.map((v,i)=>chip("rank",v,0,en()?RANK_EN[i]:v)).join("");
+ const R=en()?RANK_EN:RANK.map(v=>[v,v]);
+ if(st.rank&&!R.some(([v])=>v===st.rank))st.rank="";
+ $("rank").innerHTML=R.map(([v,t])=>chip("rank",v,0,t)).join("");
  $("starts").innerHTML=STARTS.map(([v],i)=>chip("start",v+"…",0,startText(i))).join("");
  $("how").innerHTML=HOW.map((v,i)=>chip("how",v,1,en()?HOW_EN[i]:v)).join("");
  $("lt").textContent=w("lt");
