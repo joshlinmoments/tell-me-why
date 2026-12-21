@@ -300,7 +300,7 @@ body.live #live{display:block}
  <section class="pane" data-p="draw"><div class="draw"><div class="big" id="dcard"></div><div class="acts"><button type="button" class="pill" id="ddone">標記已回答</button><button type="button" class="pill f" id="dnext">抽下一張</button></div></div></section>
 </div>
 
-<footer>道場的十萬個為什麼 · Tell Me Why<br>回答只用於課程準備，課堂上只會顯示暱稱。<br><button type="button" id="golive">講師：課堂模式</button></footer>
+<footer>道場的十萬個為什麼 · Tell Me Why<br>回答只用於課程準備，課堂上只會顯示暱稱。</footer>
 
 <script>
 {
@@ -411,6 +411,7 @@ const bindDrag=el=>{
  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
 };
 $("yes").onclick=()=>decide(1);$("nope").onclick=()=>decide(0);
+addEventListener("hashchange",()=>enterLive(location.hash==="#live"));
 addEventListener("keydown",e=>{if(st.s!==3||document.body.classList.contains("live"))return;if(e.key==="ArrowRight")decide(1);if(e.key==="ArrowLeft")decide(0)});
 
 /* paint */
@@ -502,7 +503,7 @@ const drawOne=()=>{
  $("dcard").innerHTML=cur?`<div class="src" style="color:var(--red);font-size:13px;letter-spacing:.14em;margin-bottom:14px">${esc(cur.src)}</div><div class="tx">${esc(cur.t)}</div><div class="by">— ${esc(cur.nick)}${cur.rank?" · "+esc(cur.rank):""}</div>`:`<p class="empty">所有問題卡都回答過了。</p>`;
 };
 const load=async()=>{if(!GS){L=SAMPLE;renderLive();return}try{L=await call("summary");renderLive()}catch(e){$("lnote").textContent="讀取失敗，稍後再按「更新」。"}};
-const enterLive=on=>{document.body.classList.toggle("live",on);svg.style.display=on?"none":"";toTop();clearInterval(timer);if(on){load();timer=setInterval(load,30000)}};
+const enterLive=on=>{if(!on&&!RUN){try{history.replaceState(null,"",location.pathname)}catch(e){}}document.body.classList.toggle("live",on);svg.style.display=on?"none":"";toTop();clearInterval(timer);if(on){load();timer=setInterval(load,30000)}};
 document.addEventListener("click",e=>{
  const p=e.target.closest("[data-pane]");
  if(p){pane=p.dataset.pane;document.querySelectorAll("[data-pane]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pane===pane));document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.dataset.p===pane));return}
@@ -511,7 +512,7 @@ document.addEventListener("click",e=>{
 });
 $("dnext").onclick=drawOne;
 $("ddone").onclick=()=>{if(cur){done[key(cur)]=true;keep();renderLive();drawOne()}};
-$("refresh").onclick=load;$("golive").onclick=()=>enterLive(true);$("exitlive").onclick=()=>enterLive(false);
+$("refresh").onclick=load;$("exitlive").onclick=()=>enterLive(false);
 
 const start=d=>{
  let src=d&&d.st?d:null;
