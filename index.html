@@ -341,7 +341,7 @@ const HOW=["講道理","講故事","給方法","聽聖訓"];
 const LV=["","","","第一關","第二關","第三關","最後",""];
 
 // 放在 GitHub 等其他網站時：把 Apps Script 部署後的 /exec 網址貼在這裡
-const ENDPOINT="";
+const ENDPOINT="https://script.google.com/macros/s/AKfycbzGjzZ_O1D9t1u0iq7P0hhJax7ufI27uA9o96dDS_AbTleV6UkIEjq2eRfKKOn4DfdebA/exec";
 const RUN=!!(window.google&&google.script&&google.script.run);
 const GS=RUN||!!ENDPOINT;
 const call=(fn,arg)=>RUN?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](arg))
