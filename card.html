@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>課堂抽卡 · Tell Me Why</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f4f3f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f3f0;--ink:#1b1b1a;--soft:#6f6d68;--line:#d8d5cf;--card:#fbfaf8;--red:#b93527;--tint:#f1e6e1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans TC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.serif,h1,h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:400;line-height:1.35;margin:0}
+.en{font-family:"Cormorant Garamond","Times New Roman",serif;font-weight:500;letter-spacing:.12em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+main{max-width:460px;margin:0 auto;padding:16px 22px calc(40px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:14px}
+.top .en{font-size:16px}
+.lt{background:none;border:1px solid var(--line);border-radius:999px;min-height:36px;padding:0 14px;font-size:13px;color:var(--soft)}
+h2{font-size:clamp(26px,7.4vw,32px);margin-bottom:10px}
+.hint{color:var(--soft);font-size:15px;margin:0 0 20px}
+section{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.arch{width:76%;margin:14px auto 22px;aspect-ratio:1/1.1;border-radius:999px 999px 0 0;overflow:hidden;background:#1d2a33}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.c{text-align:center}
+.big{font-size:clamp(42px,13vw,56px);line-height:1;letter-spacing:.07em}
+.go{display:block;width:100%;background:var(--ink);color:var(--bg);border:0;border-radius:999px;min-height:56px;font-size:17px;margin-top:22px}
+.go.alt{background:none;color:var(--ink);border:1px solid var(--ink);margin-top:12px}
+.go:disabled{opacity:.4;cursor:default}
+label,.lb{display:block;font-family:"Noto Serif TC",serif;font-size:17px;margin:22px 0 8px}
+input,textarea{width:100%;font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus{outline:none;border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;min-height:46px}
+.chip[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--tint)}
+.fan{position:relative;height:310px;margin:10px 0 0;width:100%;background:none;border:0;display:block}
+.fan i{position:absolute;left:50%;top:22px;width:164px;height:250px;margin-left:-82px;border-radius:82px 82px 14px 14px;background:#1d2a33 url(hero.jpg) 50% 0/cover;border:4px solid var(--card);box-shadow:0 14px 30px -16px rgba(0,0,0,.55);transform-origin:50% 120%;transition:transform .35s}
+.fan i:nth-child(1){transform:rotate(-14deg)}.fan i:nth-child(3){transform:rotate(14deg)}
+.fan:active i:nth-child(1){transform:rotate(-19deg)}.fan:active i:nth-child(3){transform:rotate(19deg)}
+.q{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px;animation:deal .5s ease both}
+.q small{display:block;color:var(--red);font-size:13px;margin-bottom:4px}
+.q span{font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.55}
+.q:nth-child(2){animation-delay:.12s}.q:nth-child(3){animation-delay:.24s}
+.q:active{border-color:var(--red);background:var(--tint)}
+@keyframes deal{from{opacity:0;transform:translateY(40px) rotate(-4deg)}}
+.ask{font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.55;margin:4px 0 18px;padding-left:16px;border-left:2px solid var(--red)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);margin-top:6px}
+.err{color:var(--red);font-size:15px;margin:12px 0 0}
+.mine{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mine b{display:block;font-weight:500;color:var(--soft);font-size:14px;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><span class="en">TELL ME WHY</span><button type="button" class="lt" id="lt" hidden></button></div>
+ <div id="view" aria-live="polite"></div>
+</main>
+<script src="deck.js"></script>
+<script>
+"use strict";
+const T = {
+  zh: { lt: "English", hi: "先認識一下", hiH: "抽到的題目會依你的道場資歷而不同。", nick: "我的名字或暱稱", ph: "可以跟課前問卷一樣", rank: "道場資歷", next: "去抽卡",
+    draw: "抽三張問題卡", drawH: "點一下牌，翻開你的三張題目。", drawB: "翻開", pick: "挑一張來回答", pickH: "選你最有感覺的那一張。答不出來也沒關係，可以換一組。", again: "換一組",
+    ans: "你會怎麼回答？", ansPh: "一兩句就好，沒有標準答案", note: "回答可能會投影在大螢幕，請不要寫出別人的名字。", send: "送出", sending: "送出中…", back: "換一張",
+    err: "網路好像不太穩，內容還在，請再按一次送出。", done: "收到了，謝謝你", doneH: "請看大螢幕，等一下我們一起來解答。", more: "再抽一次", max: 120 },
+  en: { lt: "中文", hi: "Nice to meet you", hiH: "Your cards depend on your connection to the Tao.", nick: "Your name or nickname", ph: "Same as the survey, if you like", rank: "Your connection to the Tao", next: "Draw my cards",
+    draw: "Draw three cards", drawH: "Tap the cards to turn over your three questions.", drawB: "Turn them over", pick: "Pick one to answer", pickH: "Choose the one that speaks to you. If you're stuck, draw again.", again: "Draw again",
+    ans: "What would you say?", ansPh: "One or two sentences. There's no right answer.", note: "Your answer may be shown on the big screen. Please don't name other people.", send: "Submit", sending: "Sending…", back: "Choose another",
+    err: "The connection seems unstable. Your answer is still here. Please tap Submit again.", done: "Got it, thank you", doneH: "Look up at the big screen. We'll work through these together.", more: "Draw another", max: 260 }
+};
+// [寫進試算表的中文, 英文顯示, 級別]；英文版沿用課前問卷的四個選項
+const RANKS = {
+  zh: [["禮行", "禮行", 1], ["義理", "義理", 2], ["仁德", "仁德", 2], ["智勇", "智勇", 3], ["小班長", "小班長", 3], ["講師", "講師", 3], ["其他", "其他", 1]],
+  en: [["新人", "Newcomer", 1], ["道德經課程參與者", "Tao Te Ching class participant", 1], ["道親", "Tao member (received the Tao)", 1], ["其他", "Other", 1]]
+};
+const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12));
+let st = { step: "lang", lang: "zh", nick: "", rank: "", hand: [], seen: [], qid: "", text: "", id: "" };
+try { st = { ...st, ...JSON.parse(localStorage.getItem("why-card") || "{}") }; } catch (e) {}
+const save = () => { try { localStorage.setItem("why-card", JSON.stringify(st)); } catch (e) {} };
+const view = document.getElementById("view"), lt = document.getElementById("lt");
+const card = id => DECK.find(d => d.id === id);
+const theme = id => { const t = THEMES.find(x => x[0] === id[0]); return st.lang === "en" ? t[2] : t[1]; };
+let busy = false;
+
+const deal = () => {
+  const lv = (RANKS[st.lang].find(r => r[0] === st.rank) || [, , 1])[2];
+  const pool = DECK.filter(d => d.lv === lv).map(d => ({ d, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.d);
+  let fresh = pool.filter(d => !st.seen.includes(d.id));
+  if (fresh.length < 3) { st.seen = []; fresh = [...fresh, ...pool.filter(d => !fresh.includes(d))]; }
+  // 盡量抽到不同主題
+  const hand = [];
+  for (const d of fresh) if (hand.length < 3 && !hand.some(h => h.id[0] === d.id[0])) hand.push(d);
+  for (const d of fresh) if (hand.length < 3 && !hand.includes(d)) hand.push(d);
+  st.hand = hand.map(d => d.id); st.seen = [...st.seen, ...st.hand];
+};
+const go = step => { st.step = step; save(); draw(); scrollTo(0, 0); };
+
+function draw() {
+  const t = T[st.lang];
+  document.documentElement.lang = st.lang === "en" ? "en" : "zh-Hant";
+  lt.hidden = st.step === "lang"; lt.textContent = t.lt; lt.disabled = busy;
+  if (st.step === "lang") {
+    view.innerHTML = `<section class="c"><div class="arch"><img src="hero.jpg" alt=""></div><div class="en big">TELL ME WHY</div><h1 style="font-size:22px;margin-top:12px">道場的十萬個為什麼</h1>
+      <button type="button" class="go" data-lang="zh">中文</button><button type="button" class="go alt" data-lang="en">English</button></section>`;
+  } else if (st.step === "who") {
+    if (!RANKS[st.lang].some(r => r[0] === st.rank)) st.rank = "";
+    view.innerHTML = `<section><h2>${t.hi}</h2><p class="hint">${t.hiH}</p><label for="nick">${t.nick}</label><input id="nick" maxlength="20" autocomplete="off" placeholder="${t.ph}" value="${esc(st.nick)}">
+      <div class="lb">${t.rank}</div><div class="chips">${RANKS[st.lang].map(r => `<button type="button" class="chip" data-rank="${r[0]}" aria-pressed="${r[0] === st.rank}">${esc(r[1])}</button>`).join("")}</div>
+      <button type="button" class="go" data-go="deck" ${st.rank ? "" : "disabled"}>${t.next}</button></section>`;
+  } else if (st.step === "deck") {
+    view.innerHTML = `<section class="c"><h2>${t.draw}</h2><p class="hint">${t.drawH}</p><button type="button" class="fan" data-deal aria-label="${t.drawB}"><i></i><i></i><i></i></button><button type="button" class="go" data-deal>${t.drawB}</button></section>`;
+  } else if (st.step === "pick") {
+    view.innerHTML = `<section><h2>${t.pick}</h2><p class="hint">${t.pickH}</p><div>${st.hand.map(id => `<button type="button" class="q" data-q="${id}"><small>${theme(id)}</small><span>${esc(card(id)[st.lang])}</span></button>`).join("")}</div><button type="button" class="go alt" data-deal>${t.again}</button></section>`;
+  } else if (st.step === "answer") {
+    view.innerHTML = `<section><div class="ask">${esc(card(st.qid)[st.lang])}</div><label for="text">${t.ans}</label><textarea id="text" maxlength="${t.max}" placeholder="${t.ansPh}">${esc(st.text)}</textarea>
+      <div class="meta"><span>${t.note}</span><span id="n"></span></div><p class="err" id="err" hidden>${t.err}</p><button type="button" class="go" id="send">${t.send}</button><button type="button" class="go alt" data-go="pick">${t.back}</button></section>`;
+    count();
+  } else {
+    view.innerHTML = `<section><h2>${t.done}</h2><p class="hint">${t.doneH}</p><div class="mine"><b>${esc(card(st.qid)[st.lang])}</b>${esc(st.text)}</div><button type="button" class="go alt" data-go="deck">${t.more}</button></section>`;
+  }
+}
+const count = () => {
+  const el = document.getElementById("text"); if (!el) return;
+  document.getElementById("n").textContent = `${el.value.length}/${T[st.lang].max}`;
+  document.getElementById("send").disabled = busy || !el.value.trim();
+};
+async function send() {
+  if (busy || !st.text.trim()) return;
+  busy = true; st.id = st.id || newId(); save();
+  const b = document.getElementById("send"), er = document.getElementById("err"), ta = document.getElementById("text");
+  er.hidden = true; b.textContent = T[st.lang].sending; ta.readOnly = true; lt.disabled = true;
+  document.querySelectorAll("#view button").forEach(x => { x.disabled = true; });
+  const body = { action: "answer", id: st.id, nick: st.nick.trim() || (st.lang === "en" ? "Anonymous" : "匿名"), rank: st.rank, qid: st.qid, q: card(st.qid).zh, text: st.text.trim(), lang: st.lang === "en" ? "English" : "中文" };
+  let ok = false;
+  // 全班同時送出時可能要排隊，自動多試兩次；同一個編號不會重複寫入
+  for (let i = 0; i < 3 && !ok; i++) {
+    if (i) await new Promise(r => setTimeout(r, 1200 * i + Math.random() * 1500));
+    try { ok = (await post(body)).ok === true; } catch (e) {}
+  }
+  busy = false;
+  if (ok) return go("done");
+  draw(); document.getElementById("err").hidden = false;
+}
+document.addEventListener("input", e => {
+  if (e.target.id === "nick") st.nick = e.target.value;
+  if (e.target.id === "text") { st.text = e.target.value; st.id = ""; count(); }
+  save();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled || busy) return;
+  const d = b.dataset;
+  if (b.id === "lt") { st.lang = st.lang === "en" ? "zh" : "en"; if (st.text.length > T[st.lang].max && st.step === "answer") st.lang = st.lang === "en" ? "zh" : "en"; save(); draw(); }
+  else if (d.lang) { st.lang = d.lang; go("who"); }
+  else if (d.rank) { if (st.rank !== d.rank) { st.rank = d.rank; st.hand = []; st.seen = []; } save(); draw(); }
+  else if ("deal" in d) { deal(); go("pick"); }
+  else if (d.q) { if (st.qid !== d.q) st.text = ""; st.qid = d.q; st.id = ""; go("answer"); }
+  else if (d.go) { if (d.go === "deck") { st.qid = ""; st.text = ""; st.id = ""; } go(d.go); }
+  else if (b.id === "send") send();
+});
+if ((["answer", "done"].includes(st.step) && !card(st.qid)) || (st.step === "pick" && !st.hand.every(card))) st.step = "deck";
+draw();
+</script>
+</body>
+</html>
