@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1214">
+<title>牌堆整理 · Tell Me Why</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1214;--ink:#ebe8e1;--soft:#989da3;--line:#2f353a;--card:#1a1f23;--red:#e8705e;--tint:#22191a;--note:#ecdca6;--noteink:#2b2414}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 "Noto Sans TC","PingFang TC",system-ui,sans-serif;display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:14px 24px;border-bottom:1px solid var(--line)}
+header .en{font:500 14px "Cormorant Garamond",serif;letter-spacing:.16em;color:var(--red);display:block;line-height:1.2}
+h1,h2{font-family:"Noto Serif TC",serif;font-weight:400;margin:0;line-height:1.35}
+h1{font-size:23px;letter-spacing:.06em}
+#msg{color:var(--soft);font-size:14px;margin-left:auto}
+#msg.bad{color:var(--red)}
+.pill{border:1px solid var(--line);border-radius:99px;min-height:40px;padding:0 16px}
+.pill:hover{border-color:var(--ink)}
+.pill:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+#clash{flex:none;background:var(--tint);border-bottom:1px solid var(--red);padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#clash[hidden]{display:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr)}
+#tray{border-right:1px solid var(--line);overflow-y:auto;padding:18px 20px 40px}
+#tray h2,#board h2{font-size:18px}
+#tray>p,.lead{color:var(--soft);font-size:14px;margin:2px 0 14px}
+#board{overflow-y:auto;padding:18px 24px 80px}
+#piles{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px 22px;align-items:start}
+.card{position:relative;display:block;width:100%;text-align:start;background:var(--card);border:1px solid #3a4147;border-radius:12px;padding:10px 14px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 -3px 10px -4px rgba(0,0,0,.55)}
+.card:hover{border-color:#6a737b}
+.card .t{font-family:"Noto Serif TC",serif;font-size:16px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card .by{font-size:13px;color:var(--soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cards .card{margin-bottom:10px}
+#cards .t{-webkit-line-clamp:4}
+.pile{position:relative;border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;background:#13171a}
+.ph{display:flex;align-items:center;gap:10px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ph b{font-variant-numeric:lining-nums;font:500 32px/1 "Cormorant Garamond",serif;color:var(--red);flex:none;min-width:20px;font-variant-numeric:lining-nums}
+.grip{flex:none;width:12px;height:20px;opacity:.65;background:radial-gradient(circle,var(--soft) 1.6px,transparent 2px) 0 0/6px 6.66px}
+.pile{cursor:grab}
+.ph input{flex:1;font-family:"Noto Serif TC",serif;font-size:19px;background:none;border:0;border-bottom:1px solid transparent;border-radius:0;padding:4px 2px;cursor:text}
+.ph input:hover{border-color:var(--line)}
+.ph input:focus{outline:none;border-color:var(--red)}
+.ph input::placeholder{color:var(--soft)}
+.ph .n{font-size:13px;color:var(--soft);white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:2px 14px;margin:2px 0 10px;font-size:14px;color:var(--soft)}
+.tools button{min-height:34px;padding:0 2px}
+.tools button:hover{color:var(--ink)}
+.tools .add{color:var(--note)}
+.tools button:disabled{opacity:.35;cursor:default}
+.notes{display:flex;flex-direction:column;gap:10px}
+.note{position:relative;background:var(--note);color:var(--noteink);padding:10px 34px 8px 14px;border-radius:2px 2px 14px 2px;transform:rotate(-.6deg);box-shadow:0 8px 16px -10px #000}
+.note:nth-child(even){transform:rotate(.7deg)}
+.note textarea{display:block;width:100%;border:0;background:none;resize:none;overflow:hidden;font-size:16px;line-height:1.6;padding:0;min-height:52px;color:inherit}
+.note textarea:focus{outline:none}
+.note:focus-within{outline:2px solid var(--red)}
+.note textarea::placeholder{color:#756a49}
+.note button{position:absolute;right:0;top:0;width:36px;height:36px;color:#5d5233;font-size:18px}
+.stack{margin-top:14px;min-height:20px}
+.stack .card{height:98px}
+.stack .card+.card{margin-top:-34px}
+.stack .card:nth-child(odd){transform:rotate(-.35deg)}.stack .card:nth-child(even){transform:rotate(.4deg)}
+.stack .t{-webkit-line-clamp:2}
+.pile.open .card{height:auto;margin-top:0;margin-bottom:8px;transform:none}
+.pile.open .t{-webkit-line-clamp:unset;white-space:pre-wrap}
+.none{color:var(--soft);font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center}
+#new{min-height:150px;border:1px dashed #59636b;border-radius:18px;color:var(--soft);display:grid;place-content:center;text-align:center;padding:20px}
+#new b{display:block;color:var(--ink);font:400 18px "Noto Serif TC",serif}
+.over{border-color:var(--red)!important;background:var(--tint)!important}
+.ins::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:3px;border-radius:3px;background:var(--red)}
+.pb::before,.pa::after{content:"";position:absolute;top:0;bottom:0;width:3px;border-radius:3px;background:var(--red)}
+.pb::before{left:-13px}.pa::after{right:-13px}
+.lift{opacity:.3}
+#ghost{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:.95;max-height:320px;overflow:hidden;border-radius:14px;box-shadow:0 24px 50px -12px #000}
+body.drag,body.drag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.tools,.lead,#tray>p,#new{user-select:none;-webkit-user-select:none}
+dialog{background:#13171a;color:var(--ink);border:1px solid #59636b;border-radius:20px;padding:24px;width:min(560px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(5,7,8,.75)}
+#dt{font-family:"Noto Serif TC",serif;font-size:20px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto}
+#db{color:var(--soft);font-size:14px;margin:12px 0 18px}
+.dr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select{background:var(--card);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 14px;flex:1}
+@media(max-width:860px){
+ html,body{height:auto}
+ header{padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:6}#msg{margin-left:0;width:100%;order:9}header{gap:6px 8px}h1{font-size:20px}header .pill{padding:0 11px;font-size:14px}#undo{margin-left:auto}
+ main{display:block}#tray{border-right:0;border-bottom:1px solid var(--line);padding:14px 16px;overflow:visible}
+ #cards{display:flex;gap:10px;overflow-x:auto;padding:8px 0}#cards .card{flex:0 0 240px;margin:0}#cards .none{flex:1}
+ #board{overflow:visible;padding:16px 16px 80px}
+ .pb::before{left:0;right:0;width:auto;height:3px;top:-14px;bottom:auto}.pa::after{left:0;right:0;width:auto;height:3px;bottom:-14px;top:auto}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><span class="en">TELL ME WHY</span><h1>牌堆整理</h1></div>
+ <span id="msg" role="status">讀取中…</span>
+ <button type="button" class="pill" id="undo" disabled>復原上一步</button>
+ <button type="button" class="pill" id="all">全部攤開</button>
+</header>
+<div id="clash" hidden><span>另一台裝置也改過牌堆，要保留哪一份？</span><button type="button" class="pill" id="mine">用這台的</button><button type="button" class="pill" id="theirs">用另一台的</button></div>
+<main>
+ <section id="tray"><h2>還沒分類 <span id="left"></span></h2><p>拖到另一張卡上就會疊成一堆。點一下看全文。手機請長按再拖。</p><div id="cards"></div></section>
+ <section id="board"><h2>我的牌堆</h2><p class="lead">抓著牌堆拖曳，可以調整順序。</p><div id="piles"></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div id="dt"></div><div id="db"></div><div class="dr"><label for="to">放到</label><select id="to"></select><button type="button" class="pill" id="close">關閉</button></div></dialog>
+<script src="deck.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let key = "";
+try { key = decodeURIComponent(location.hash.slice(1)); if (key) localStorage.setItem("why-host", key); else key = localStorage.getItem("why-host") || ""; } catch (e) {}
+if (location.hash) history.replaceState(null, "", location.pathname);
+const say = (t, bad) => { $("msg").textContent = t; $("msg").className = bad ? "bad" : ""; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const hash = s => { let a = 2166136261, b = 5381; for (const c of s) { const n = c.codePointAt(0); a = Math.imul(a ^ n, 16777619); b = Math.imul(b, 33) ^ n; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+
+/* ---------- 資料 ---------- */
+let cards = new Map();            // 問題卡（來自問卷，自動更新）
+let S = { rev: 0, dirty: false, piles: [] };   // 牌堆：{id,name,cards:[],notes:[{id,t}]}
+const open = new Set();
+const undo = [];
+try { const l = JSON.parse(localStorage.getItem("why-board") || "null"); if (l && Array.isArray(l.piles)) S = l; } catch (e) {}
+const local = () => { try { localStorage.setItem("why-board", JSON.stringify(S)); } catch (e) {} };
+const shot = () => JSON.stringify(S.piles);
+const keep = s => { undo.push(s); if (undo.length > 60) undo.shift(); $("undo").disabled = false; };
+const pileOf = id => S.piles.find(p => p.cards.includes(id));
+const loose = () => { const used = new Set(S.piles.flatMap(p => p.cards)); return [...cards.values()].filter(c => !used.has(c.id)); };
+
+function readCards(d) {
+  const m = new Map(), tail = s => s.replace(/\s+/g, "").slice(-40);
+  const rows = [...d.items].reverse();
+  for (const i of rows) {
+    const t = i.t.trim(), id = hash(t);
+    // 同一個人在兩關寫了同一題，只留一張
+    if (i.src === "問點傳師" && tail(t).length === 40 && rows.some(x => x !== i && x.src !== i.src && x.nick === i.nick && tail(x.t) === tail(t))) continue;
+    const who = i.nick + (i.rank ? "・" + i.rank : "");
+    if (m.has(id)) m.get(id).who += "、" + who; else m.set(id, { id, t, who });
+  }
+  [...d.cards].sort((a, b) => b.yes / (b.yes + b.no || 1) - a.yes / (a.yes + a.no || 1)).forEach(c => m.set(hash(c.q), { id: hash(c.q), t: c.q, who: `滑卡・${c.yes + c.no} 人中有 ${c.yes} 人也想問` }));
+  return m;
+}
+
+/* ---------- 畫面 ---------- */
+const cardHtml = c => `<div class="card" role="button" tabindex="0" data-card="${c.id}"><div class="t">${esc(c.t)}</div><div class="by">${esc(c.who)}</div></div>`;
+const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; };
+function draw() {
+  const l = loose();
+  $("left").textContent = l.length;
+  $("cards").innerHTML = l.length ? l.map(cardHtml).join("") : `<p class="none">${cards.size ? "全部分類完了。" : "還沒有問題卡。"}</p>`;
+  $("piles").innerHTML = S.piles.map((p, i) => {
+    const cs = p.cards.map(id => cards.get(id)).filter(Boolean);
+    return `<article class="pile ${open.has(p.id) ? "open" : ""}" data-pile="${p.id}"><div class="ph"><i class="grip" aria-hidden="true"></i><b>${i + 1}</b><input data-name maxlength="40" placeholder="幫這堆取名" aria-label="第 ${i + 1} 堆的名稱" value="${esc(p.name)}"><span class="n">${cs.length} 張</span></div>
+      <div class="tools"><button type="button" class="add" data-do="note">＋ 便利貼</button><button type="button" data-do="open">${open.has(p.id) ? "收合" : "攤開"}</button><button type="button" data-do="up" ${i ? "" : "disabled"}>往前</button><button type="button" data-do="down" ${i < S.piles.length - 1 ? "" : "disabled"}>往後</button><button type="button" data-do="drop">解散</button></div>
+      <div class="notes">${p.notes.map(n => `<div class="note" data-note="${n.id}"><textarea maxlength="2000" placeholder="我要怎麼回答……" aria-label="便利貼">${esc(n.t)}</textarea><button type="button" data-do="tear" aria-label="撕掉這張便利貼">×</button></div>`).join("")}</div>
+      <div class="stack">${cs.map(cardHtml).join("") || '<p class="none">把卡片拖進來</p>'}</div></article>`;
+  }).join("") + `<button type="button" id="new"><span><b>＋ 新的一堆</b>把卡片拖到這裡，或點一下</span></button>`;
+  document.querySelectorAll(".note textarea").forEach(grow);
+  $("undo").disabled = !undo.length;
+  $("all").textContent = S.piles.length && S.piles.every(p => open.has(p.id)) ? "全部收合" : "全部攤開";
+}
+// 改動牌堆的唯一入口：先記下原狀，才能復原
+function change(fn) { const s = shot(); fn(); if (shot() !== s) { keep(s); touch(); } draw(); }
+const newPile = ids => { const p = { id: uid(), name: "", cards: ids, notes: [] }; S.piles.push(p); return p; };
+const take = id => { const p = pileOf(id); if (p) p.cards = p.cards.filter(x => x !== id); };
+const focusName = id => { const el = document.querySelector(`[data-pile="${id}"] [data-name]`); if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest" }); } };
+
+/* ---------- 存檔 ---------- */
+let timer = null, saving = false, clash = null, seq = 0;
+function touch() { S.dirty = true; seq++; local(); if (!key) return say("只存在這台裝置。要同步到雲端，請用「老師專用連結」打開。", true); if (clash) return; say("存檔中…"); clearTimeout(timer); timer = setTimeout(push, 1200); }
+const table = () => S.piles.flatMap((p, i) => {
+  const cs = p.cards.map(id => cards.get(id)).filter(Boolean), note = p.notes.map(n => n.t.trim()).filter(Boolean).join("\n———\n");
+  return (cs.length ? cs : [{ t: "", who: "" }]).map((c, j) => [String(i + 1), p.name || "（未命名）", j ? "" : note, c.t, c.who]);
+});
+async function push(force) {
+  if (!key || saving || (clash && !force)) return;
+  if (!cards.size) { timer = setTimeout(push, 3000); return; }
+  saving = true; const at = seq;
+  try {
+    const r = await post({ action: "board", key, base: S.rev, force: force === true, piles: S.piles, table: table() });
+    if (r.denied) { key = ""; say("鑰匙不對，目前只存在這台裝置。請重新打開老師專用連結。", true); }
+    else if (r.clash) { clash = r; $("clash").hidden = false; say("等你選擇要保留哪一份", true); }
+    else if (r.ok) { S.rev = r.rev; if (seq === at) S.dirty = false; local(); clash = null; $("clash").hidden = true; say("已存到雲端 " + new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false })); }
+    else throw 0;
+  } catch (e) { say("連線不穩，內容還在這台裝置，會自動重試。", true); clearTimeout(timer); timer = setTimeout(push, 5000); }
+  saving = false;
+  if (key && !clash && S.dirty && seq !== at) { clearTimeout(timer); timer = setTimeout(push, 600); }
+}
+async function pull() {
+  if (!key) return say("只存在這台裝置。要同步到雲端，請用「老師專用連結」打開。", true);
+  if (saving || clash) return;
+  const at = seq;
+  try {
+    const r = await post({ action: "board", key });
+    if (r.denied) { key = ""; return say("鑰匙不對，目前只存在這台裝置。請重新打開老師專用連結。", true); }
+    if (!r.ok) throw 0;
+    if (saving || seq !== at) return;
+    if (r.rev !== S.rev) {
+      if (S.dirty && r.piles.length && JSON.stringify(r.piles) !== shot()) { clash = r; $("clash").hidden = false; return say("等你選擇要保留哪一份", true); }
+      if (S.dirty) { S.rev = r.rev; local(); }
+      else { S = { rev: r.rev, dirty: false, piles: r.piles }; undo.length = 0; local(); draw(); }
+    }
+    if (S.dirty) push(); else say("已和雲端同步");
+  } catch (e) { say("連不上雲端，先存在這台裝置。", true); clearTimeout(timer); timer = setTimeout(pull, 6000); }
+}
+$("mine").onclick = () => { if (clash) { S.rev = clash.rev; push(true); } };
+$("theirs").onclick = () => { if (!clash) return; keep(shot()); S = { rev: clash.rev, dirty: false, piles: clash.piles }; clash = null; $("clash").hidden = true; local(); draw(); say("已換成另一台的版本"); };
+const loadCards = async () => { try { const r = await fetch(API + "?action=summary&t=" + Date.now()); const m = readCards(await r.json()); const same = m.size === cards.size && [...m].every(([k, c]) => cards.has(k) && cards.get(k).who === c.who); cards = m; if (!same && !D && !document.activeElement.matches("input,textarea")) draw(); } catch (e) { if (!cards.size) { say("問題卡讀取失敗，重試中…", true); setTimeout(loadCards, 4000); } } };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !document.activeElement.matches("input,textarea")) { pull(); loadCards(); } });
+addEventListener("beforeunload", e => { if (key && S.dirty) e.preventDefault(); });
+
+/* ---------- 按鈕與文字 ---------- */
+let before = null;
+document.addEventListener("focusin", e => { if (e.target.matches("[data-name],.note textarea")) before = shot(); });
+document.addEventListener("focusout", e => { if (before && e.target.matches("[data-name],.note textarea")) { if (before !== shot()) keep(before); before = null; } });
+document.addEventListener("input", e => {
+  const pe = e.target.closest("[data-pile]"); if (!pe) return;
+  const p = S.piles.find(x => x.id === pe.dataset.pile); if (!p) return;
+  if (e.target.matches("[data-name]")) p.name = e.target.value;
+  else { const n = p.notes.find(x => x.id === e.target.closest("[data-note]").dataset.note); n.t = e.target.value; grow(e.target); }
+  touch();
+});
+document.addEventListener("keydown", e => {
+  if (e.target.matches("[data-name]") && e.key === "Enter" && !e.isComposing) e.target.blur();
+  if (e.target.matches("[data-card]") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); show(e.target.dataset.card); }
+  if (e.key === "Escape" && D) cancel();
+});
+let shown = "";
+function show(id) {
+  const c = cards.get(id); if (!c) return; shown = id;
+  $("dt").textContent = c.t; $("db").textContent = c.who;
+  const p = pileOf(id);
+  $("to").innerHTML = `<option value="">還沒分類</option>` + S.piles.map((x, i) => `<option value="${x.id}" ${p === x ? "selected" : ""}>${i + 1}. ${esc(x.name || "未命名")}</option>`).join("") + `<option value="+">＋ 新的一堆</option>`;
+  $("dlg").showModal();
+}
+$("to").onchange = e => { const v = e.target.value; let np; change(() => { take(shown); if (v === "+") np = newPile([shown]); else if (v) S.piles.find(p => p.id === v).cards.push(shown); }); $("dlg").close(); if (np) focusName(np.id); };
+$("close").onclick = () => $("dlg").close();
+$("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
+$("undo").onclick = () => { if (!undo.length) return; S.piles = JSON.parse(undo.pop()); touch(); draw(); };
+$("all").onclick = () => { const o = S.piles.every(p => open.has(p.id)); S.piles.forEach(p => o ? open.delete(p.id) : open.add(p.id)); draw(); };
+let quiet = 0;   // 剛拖完的那一下不算點擊
+document.addEventListener("click", e => {
+  if (Date.now() < quiet) return;
+  const c = e.target.closest("[data-card]"); if (c) return show(c.dataset.card);
+  if (e.target.closest("#new")) { let p; change(() => { p = newPile([]); }); return focusName(p.id); }
+  const b = e.target.closest("[data-do]"); if (!b) return;
+  const id = b.closest("[data-pile]").dataset.pile, i = S.piles.findIndex(p => p.id === id), p = S.piles[i], d = b.dataset.do;
+  if (d === "open") { open.has(id) ? open.delete(id) : open.add(id); draw(); }
+  else if (d === "note") { const n = { id: uid(), t: "" }; change(() => p.notes.push(n)); document.querySelector(`[data-note="${n.id}"] textarea`).focus(); }
+  else if (d === "tear") { const n = b.closest("[data-note]").dataset.note; change(() => { p.notes = p.notes.filter(x => x.id !== n); }); }
+  else if (d === "drop") change(() => { S.piles.splice(i, 1); });
+  else { const j = i + (d === "up" ? -1 : 1); change(() => { S.piles.splice(j, 0, S.piles.splice(i, 1)[0]); }); }
+});
+
+/* ---------- 拖曳（滑鼠直接拖，手機長按再拖） ---------- */
+let D = null, P = null, raf = 0;
+const clear = () => document.querySelectorAll(".over,.ins,.pb,.pa").forEach(x => x.classList.remove("over", "ins", "pb", "pa"));
+function start() {
+  const el = P.el; if (!el.isConnected) { P = null; return; }
+  if (document.activeElement.matches("input,textarea")) document.activeElement.blur();
+  const r = el.getBoundingClientRect(), g = el.cloneNode(true);
+  g.id = "ghost"; g.removeAttribute("data-card"); g.removeAttribute("data-pile"); g.style.width = r.width + "px"; g.style.margin = 0;
+  document.body.append(g); el.classList.add("lift"); document.body.classList.add("drag");
+  D = { ...P, g, dx: P.x - r.left, dy: Math.min(P.y - r.top, 280), drop: null };
+  if (P.touch && navigator.vibrate) navigator.vibrate(15);
+  move(P.x, P.y); tick();
+}
+function move(x, y) {
+  D.x = x; D.y = y; D.g.style.transform = `translate(${x - D.dx}px,${y - D.dy}px) rotate(1.5deg)`;
+  clear(); D.drop = null;
+  const el = document.elementFromPoint(x, y); if (!el) return;
+  const pile = el.closest("[data-pile]"), card = el.closest("[data-card]");
+  if (D.kind === "pile") {
+    if (pile && pile.dataset.pile !== D.id) {
+      const r = pile.getBoundingClientRect(), one = matchMedia("(max-width:860px)").matches || $("piles").clientWidth < r.width * 1.5;
+      const after = one ? y > r.top + r.height / 2 : x > r.left + r.width / 2;
+      pile.classList.add(after ? "pa" : "pb"); D.drop = { pile: pile.dataset.pile, after };
+    } else if (el.closest("#new")) { $("new").classList.add("over"); D.drop = { end: true }; }
+    return;
+  }
+  if (pile) {
+    const at = card && card.dataset.card !== D.id ? card.dataset.card : "";
+    pile.classList.add("over"); if (at) card.classList.add("ins"); D.drop = { pile: pile.dataset.pile, at };
+  } else if (card && card.dataset.card !== D.id) { card.classList.add("over"); D.drop = { card: card.dataset.card }; }
+  else if (el.closest("#tray")) { if (pileOf(D.id)) { $("cards").classList.add("over"); D.drop = { tray: true }; } }
+  else if (el.closest("#board")) { $("new").classList.add("over"); D.drop = { fresh: true }; }
+}
+function tick() {
+  if (!D) return;
+  const wide = !matchMedia("(max-width:860px)").matches, edge = 70;
+  const box = wide ? (D.x < $("board").getBoundingClientRect().left ? $("tray") : $("board")) : document.scrollingElement;
+  const top = wide ? box.getBoundingClientRect().top : 60, v = D.y < top + edge ? -1 : D.y > innerHeight - edge ? 1 : 0;
+  if (v) { const s = box.scrollTop; box.scrollTop += v * 11; if (box.scrollTop !== s) move(D.x, D.y); }
+  raf = requestAnimationFrame(tick);
+}
+function cancel() { cancelAnimationFrame(raf); clear(); if (D) { D.g.remove(); D.el.classList.remove("lift"); quiet = Date.now() + 300; } document.body.classList.remove("drag"); D = null; if (P) clearTimeout(P.t); P = null; }
+function finish() {
+  const d = D, o = d.drop; cancel(); if (!o) return;
+  let np;
+  change(() => {
+    if (d.kind === "pile") {
+      const i = S.piles.findIndex(p => p.id === d.id), [p] = S.piles.splice(i, 1);
+      const j = o.end ? S.piles.length : S.piles.findIndex(x => x.id === o.pile) + (o.after ? 1 : 0);
+      S.piles.splice(j, 0, p); return;
+    }
+    take(d.id);
+    if (o.card) np = newPile([o.card, d.id]);
+    else if (o.fresh) np = newPile([d.id]);
+    else if (o.pile) { const p = S.piles.find(x => x.id === o.pile), k = o.at ? p.cards.indexOf(o.at) : p.cards.length; p.cards.splice(k, 0, d.id); }
+  });
+  if (np && !d.touch) focusName(np.id);
+}
+document.addEventListener("pointerdown", e => {
+  if (e.button || !e.isPrimary || D || e.target.closest("textarea,button,select,dialog")) return;
+  const mouse = e.pointerType === "mouse";
+  // 滑鼠抓牌堆的任何地方（包含名稱）都能拖；正在改名時則留給選字
+  if (e.target.matches("input") && (!mouse || e.target === document.activeElement)) return;
+  const c = e.target.closest("[data-card]"), h = e.target.closest(mouse ? "[data-pile]" : ".ph"); if (!c && !h) return;
+  const el = c || h.closest("[data-pile]"), touch = e.pointerType !== "mouse";
+  if (P) clearTimeout(P.t);
+  P = { el, kind: c ? "card" : "pile", id: c ? c.dataset.card : el.dataset.pile, x: e.clientX, y: e.clientY, touch };
+  if (touch) P.t = setTimeout(start, 260);
+});
+document.addEventListener("pointermove", e => {
+  if (!e.isPrimary) return;
+  if (D) return move(e.clientX, e.clientY);
+  if (!P) return;
+  const far = Math.hypot(e.clientX - P.x, e.clientY - P.y);
+  if (P.touch) { if (far > 9) { clearTimeout(P.t); P = null; } } else if (far > 5) { start(); if (D) move(e.clientX, e.clientY); }
+});
+document.addEventListener("pointerup", e => { if (!e.isPrimary) return; if (D) { move(e.clientX, e.clientY); finish(); } else if (P) { clearTimeout(P.t); P = null; } });
+document.addEventListener("pointercancel", cancel);
+document.addEventListener("touchmove", e => { if (D) e.preventDefault(); }, { passive: false });
+document.addEventListener("contextmenu", e => { if (D || (P && P.touch)) e.preventDefault(); });
+addEventListener("resize", () => document.querySelectorAll(".note textarea").forEach(grow));
+
+draw(); loadCards().then(pull);
+</script>
+</body>
+</html>
