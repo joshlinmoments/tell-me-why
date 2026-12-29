@@ -7,10 +7,10 @@
 <title>投影畫面 · Tell Me Why</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* 以 1920×1080 設計，1rem = 16px，其他解析度等比例縮放 */
-:root{color-scheme:light;--bg:#f4f3f0;--ink:#1b1b1a;--soft:#66645f;--line:#d8d5cf;--card:#fbfaf8;--red:#b93527}
+:root{color-scheme:dark;--bg:#0f1214;--ink:#f1eee7;--soft:#a9aeb3;--line:#343a40;--card:#181d20;--red:#ee7a68}
 html{font-size:min(calc(100vw / 120),calc(100vh / 67.5))}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
@@ -19,17 +19,24 @@ body{height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-fam
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 :focus-visible{outline:.2rem solid var(--red);outline-offset:.2rem}
 #stage{position:absolute;inset:0 0 5rem;padding:4.5rem 6rem 1rem;display:flex;flex-direction:column}
+#thread{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#thread path{fill:none;stroke:var(--red);stroke-width:1.4;opacity:.8;vector-effect:non-scaling-stroke}
+.clouds{position:fixed;right:-7rem;bottom:1rem;width:66rem;aspect-ratio:3/2;z-index:-1;pointer-events:none;background:var(--ink);opacity:.45;-webkit-mask:url(clouds.png) center/contain no-repeat;mask:url(clouds.png) center/contain no-repeat}
+body:not(.home) #thread{display:none}
+body:not(.home) .clouds{opacity:.16}
 .lobby{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6rem;align-items:center}
+.arch{width:44rem;height:56.5rem;border-radius:22rem 22rem 0 0;background:#1d2a33 url(hero.jpg) 50% 0/cover;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2.4rem}
 .lobby .big{font-size:11rem;line-height:.92;letter-spacing:.05em}
-.lobby h1{font-size:3.4rem;letter-spacing:.14em;margin:2rem 0 3rem}
+.lobby h1{font-size:3.4rem;font-weight:300;letter-spacing:.3em;margin:2rem 0 3rem}
+.lobby .sub{font-size:1.7rem;letter-spacing:.16em;color:var(--soft);margin-bottom:1.4rem}
 .lobby ol{padding:0;list-style:none;font-size:2.1rem;line-height:1.9}
 .lobby ol span{color:var(--soft);font-size:1.6rem;margin-left:1rem}
-.qr{background:#fff;border:1px solid var(--line);border-radius:2rem;padding:2rem 2rem 1.4rem;text-align:center}
-.qr img{display:block;width:33rem;height:33rem;image-rendering:pixelated}
-.qr p{font-size:1.45rem;color:var(--soft);margin-top:.8rem}
-.got{font-size:1.8rem;margin-top:1.6rem;text-align:center}.got b{color:var(--red);font-size:2.6rem;font-weight:500}
+.qr{background:#fff;border-radius:1.6rem;padding:1.8rem 1.8rem 1rem;text-align:center}
+.qr img{display:block;width:32rem;height:32rem;image-rendering:pixelated}
+.qr p{font-size:1.4rem;color:#3c3c3a;margin-top:.5rem}
+.got{font-size:1.9rem;margin-top:2.4rem}.got b{color:var(--red);font-size:2.6rem;font-weight:500}
 .hd{display:flex;align-items:baseline;gap:1.6rem;margin-bottom:2rem}
-.hd h2{font-size:4rem}.hd .en{font-size:2.4rem;color:var(--soft)}
+.hd h2{font-size:4rem;letter-spacing:.08em}.hd .en{font-size:2.4rem;color:var(--soft)}
 .hd .pg{margin-left:auto;font-size:1.6rem;color:var(--soft)}
 .grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:1.6rem;min-height:0}
 .grid.one{grid-template-columns:1fr}
@@ -59,6 +66,8 @@ nav .r{margin-left:auto}
 </style>
 </head>
 <body>
+<svg id="thread" aria-hidden="true" viewBox="0 0 1920 1080" preserveAspectRatio="none"><path d="M1010 0C1090 130 900 200 985 330S1150 480 1040 610 930 800 1060 880 1200 930 1230 1000"/></svg>
+<div class="clouds" aria-hidden="true"></div>
 <div id="stage"></div>
 <button type="button" id="zoom" hidden></button>
 <nav id="nav"></nav>
@@ -80,9 +89,10 @@ const both = a => { const d = DECK.find(x => x.id === a.qid); return d ? `${esc(
 const by = a => esc(a.nick) + (a.rank ? " · " + esc(a.rank) : "");
 function draw() {
   let h = "";
+  document.body.classList.toggle("home", v === "qr");
   if (v === "qr") {
-    h = `<div class="lobby"><div><div class="en big">TELL ME<br>WHY</div><h1>道場的十萬個為什麼</h1><ol><li>1. 掃 QR code<span>Scan the code</span></li><li>2. 抽三張，挑一張<span>Draw three, pick one</span></li><li>3. 寫下你的回答<span>Write your answer</span></li></ol></div>
-      <div><div class="qr"><img src="qr-card.png" alt="抽卡網站 QR code"><p>joshlinmoments.github.io/tell-me-why/card.html</p></div><p class="got">已收到 <b>${data.total}</b> 則回答</p></div></div>`;
+    h = `<div class="lobby"><div><div class="en sub">100,000 WHYS OF THE DAO</div><div class="en big">TELL ME<br>WHY</div><h1>道場的十萬個為什麼</h1><ol><li>1. 掃 QR code<span>Scan the code</span></li><li>2. 抽三張，挑一張<span>Draw three, pick one</span></li><li>3. 寫下你的回答<span>Write your answer</span></li></ol><p class="got">已收到 <b>${data.total}</b> 則回答</p></div>
+      <div class="arch"><div class="qr"><img src="qr-card.png" alt="抽卡網站 QR code"><p>joshlinmoments.github.io/tell-me-why/card.html</p></div></div></div>`;
   } else if (v === "rank") {
     const top = rank ? rank.map(c => ({ ...c, n: c.yes + c.no })).filter(c => c.n).sort((a, b) => b.yes / b.n - a.yes / a.n || b.yes - a.yes).slice(0, 5) : null;
     h = `<div class="hd"><h2>大家最想問的</h2><span class="en">What we wonder most</span></div>` + (top ? top.map(c => { const p = Math.round(c.yes / c.n * 100); return `<div class="bar"><p>${esc(c.q)}</p><em class="en">${p}%</em><div><i style="width:${p}%"></i></div></div>`; }).join("") : `<p class="serif" style="font-size:2.2rem">讀取中…</p>`);
