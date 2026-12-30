@@ -38,6 +38,7 @@ article.on{border-color:var(--red)}
 <body>
 <main>
  <header><div class="en">TELL ME WHY</div><h1>審核回答</h1><p id="msg">連線中…</p><div class="tabs" id="tabs"></div></header>
+ <button type="button" class="reset" id="allon" style="margin:14px 0 0;color:var(--ink)" hidden>把待審的全部投影</button>
  <div id="list"></div>
  <button type="button" class="reset" id="reset" hidden>彩排結束，全部歸零</button>
 </main>
@@ -59,6 +60,7 @@ function draw() {
   $("list").innerHTML = l.length ? l.map(a => { const s = state(a); return `<article class="${s === "投影" ? "on" : ""}"><div class="q">${esc((THEMES.find(t => t[0] === a.qid[0]) || [, ""])[1])}｜${esc(a.q)}</div><div class="t">${esc(a.text)}</div><div class="f"><span>${esc(a.nick)}${a.rank ? " · " + esc(a.rank) : ""}</span>
     <button type="button" class="h" data-id="${esc(a.id)}" data-s="${s === "隱藏" ? "" : "隱藏"}">${s === "隱藏" ? "取消隱藏" : "隱藏"}</button><button type="button" class="${s === "投影" ? "on" : ""}" data-id="${esc(a.id)}" data-s="${s === "投影" ? "" : "投影"}">${s === "投影" ? "收回" : "投影"}</button></div></article>`; }).join("") : `<p style="color:var(--soft);padding:24px 0">這裡還沒有回答。</p>`;
   $("reset").hidden = !items.length;
+  $("allon").hidden = tab !== "new" || !l.length;
 }
 async function load() {
   clearTimeout(timer); const g = ++gen;
@@ -82,6 +84,7 @@ document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.tab) { tab = b.dataset.tab; draw(); }
   else if (b.dataset.id) setState(b.dataset.id, b.dataset.s);
+  else if (b.id === "allon") { const ids = items.filter(a => inTab(a, "new")).map(a => a.id); if (!confirm(`要把這 ${ids.length} 則全部投影嗎？`)) return; b.disabled = true; try { await post({ action: "host", key, show: ids }); } catch (e) { say("沒有成功，請再按一次。", true); } b.disabled = false; load(); }
   else if (b.id === "reset" && confirm("要把目前的回答全部歸零嗎？\n試算表裡會標成「封存」，不會刪除。")) {
     b.disabled = true; try { await post({ action: "host", key, reset: true }); } catch (e) { say("沒有歸零成功，請再試一次。", true); } b.disabled = false; load();
   }

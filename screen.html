@@ -38,7 +38,7 @@ body:not(.home) .clouds{opacity:.16}
 .hd{display:flex;align-items:baseline;gap:1.6rem;margin-bottom:2rem}
 .hd h2{font-size:4rem;letter-spacing:.08em}.hd .en{font-size:2.4rem;color:var(--soft)}
 .hd .pg{margin-left:auto;font-size:1.6rem;color:var(--soft)}
-.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:1.6rem;min-height:0}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:1.6rem;min-height:0}
 .grid.one{grid-template-columns:1fr}
 .a{background:var(--card);border:1px solid var(--line);border-radius:1.6rem;padding:1.8rem 2.2rem;text-align:start;display:flex;flex-direction:column;overflow:hidden}
 .a .q{font-size:1.5rem;color:var(--red);line-height:1.45;margin-bottom:.7rem}
@@ -58,34 +58,88 @@ body:not(.home) .clouds{opacity:.16}
 #zoom .t{font-family:"Noto Serif TC",serif;font-size:4.2rem;line-height:1.5;overflow-wrap:anywhere}
 #zoom.long .t{font-size:3.1rem}
 #zoom .by{font-size:2rem;color:var(--soft);margin-top:2.4rem}
-.hd .no{font-size:4.4rem;line-height:1;color:var(--red)!important;font-variant-numeric:lining-nums}
-.toc{flex:1;list-style:none;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),minmax(0,1fr));grid-template-columns:1fr 1fr;gap:0 5rem;max-height:46rem}
-.toc li{border-top:1px solid var(--line);display:flex}
-.toc button{flex:1;display:flex;align-items:center;gap:1.6rem;text-align:start}
-.toc b{font-size:2.6rem;color:var(--red);width:3.6rem;font-variant-numeric:lining-nums}
-.toc span{font-size:2.7rem;letter-spacing:.06em;white-space:nowrap}.toc small{font-size:1.8rem;color:var(--soft);margin-left:auto}
-.toc span.un{font-size:2.1rem;letter-spacing:0;flex:1;overflow:hidden;text-overflow:ellipsis}
-.toc.many span{font-size:2rem}.toc.many b{font-size:2rem}.toc.many small{font-size:1.4rem}
-.qa{flex:1;display:flex;flex-direction:column;min-height:0}
-.qa button{flex:1;min-height:0;text-align:start;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:.6rem;overflow:hidden}
-.qa .z{font-family:"Noto Serif TC",serif;font-size:2.4rem;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-.qa .e{font-size:1.75rem;line-height:1.3;color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.qa.n3 .z{-webkit-line-clamp:3}
-.qa.n2 .z,.qa.n1 .z{-webkit-line-clamp:4;font-size:3rem}.qa.n2 .e{font-size:2.1rem}
-.qa.n1 .z{font-size:3.8rem;-webkit-line-clamp:5}.qa.n1 .e{font-size:2.6rem;margin-top:1.4rem;-webkit-line-clamp:4}
-#zoom .ze{font-size:2.6rem;line-height:1.4;color:var(--soft);margin-top:2.8rem}
-.fin{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6rem;align-items:center}
-.fin .arch{width:36rem;height:52rem;border-radius:18rem 18rem 0 0}
-.fin .sub{font-size:1.8rem;letter-spacing:.16em;color:var(--soft);margin-bottom:1.6rem}
-.fin h2{font-size:6.4rem;font-weight:300;letter-spacing:.1em}
-.fin .ce{font-size:3.2rem;color:var(--soft)}
-.fin .ct{font-family:"Noto Serif TC",serif;font-size:3rem;line-height:1.75;margin-top:2.6rem;white-space:pre-wrap;overflow-wrap:anywhere}.fin .ct.sm{font-size:2.2rem}
-body.home:has(.fin) #thread{display:none}
 nav{position:fixed;left:0;right:0;bottom:0;height:5rem;border-top:1px solid var(--line);padding:0 6rem;display:flex;align-items:center;gap:.6rem;font-size:1.35rem;color:var(--soft)}
 nav button{padding:.5rem 1.4rem;border-radius:2rem;border:1px solid transparent}
 nav button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
 nav .r{margin-left:auto}
 .off{color:var(--red)}
+
+.a.new{animation:land .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes land{from{opacity:0;transform:translateY(5rem) rotate(-2deg) scale(.94)}}
+.chips{display:flex;gap:.8rem;margin-left:auto;font-size:1.5rem;color:var(--soft)}
+.chips button{border:1px solid var(--line);border-radius:3rem;padding:.4rem 1.6rem}
+.chips button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.hd .pg{margin-left:0}
+.wait{flex:1;display:grid;place-content:center;text-align:center;font-size:3.4rem}.wait small{display:block;font-size:2rem;color:var(--soft);margin-top:.6rem}
+/* 前言 */
+.pre{flex:1;display:grid;align-content:center;position:relative}
+.pre blockquote{margin:0;font-family:"Noto Serif TC",serif;font-size:5.4rem;line-height:1.65;letter-spacing:.08em;max-width:86rem}
+.pre blockquote span{display:block;animation:rise 1.1s ease both}.pre blockquote span:nth-child(2){animation-delay:.7s}.pre blockquote span:nth-child(3){animation-delay:1.4s}
+.pre em{font-style:normal;color:var(--red)}
+.pre .src{font-size:1.9rem;color:var(--soft);margin-top:1.6rem;letter-spacing:.08em}
+.pre .tr{font-size:2.5rem;line-height:1.45;color:var(--soft);max-width:72rem;margin-top:2.6rem}
+@keyframes rise{from{opacity:0;transform:translateY(2rem)}}
+.late{position:absolute;right:0;bottom:1rem;text-align:center;font-size:1.4rem;color:var(--soft)}.late img{display:block;width:14rem;height:14rem;border-radius:1rem;background:#fff;padding:.8rem;image-rendering:pixelated;margin-bottom:.5rem}
+/* 桌面 */
+#table{position:absolute;left:50%;top:0;width:120rem;height:62.5rem;margin-left:-60rem;perspective:220rem}
+#table .tt{position:absolute;left:6rem;top:2.6rem;display:flex;align-items:baseline;gap:1.4rem}
+#table .tt h2{font-size:3.4rem;letter-spacing:.08em}#table .tt .en{font-size:2.1rem;color:var(--soft)}#table .tt b{font:500 4rem/1 "Cormorant Garamond",serif;color:var(--red);font-variant-numeric:lining-nums}
+.act{position:absolute;right:6rem;top:2.8rem;display:flex;gap:.8rem;font-size:1.4rem;color:var(--soft)}
+.act button{border:1px solid var(--line);border-radius:3rem;padding:.5rem 1.6rem}.act button:hover{border-color:var(--ink);color:var(--ink)}
+.it{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;z-index:1}
+.it:hover{z-index:3}.it.hold{cursor:grabbing;z-index:9}
+.pile{text-align:center}
+.pile .st{position:relative;display:block;margin:0 auto;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pile i{background:#1d2a33 url(hero.jpg) 50% 0/cover;border:1px solid #59636b;border-radius:50% 50% 1.2rem 1.2rem/36% 36% 1.2rem 1.2rem}
+.pile i{position:absolute;inset:0;box-shadow:0 1.4rem 2.6rem -1rem #000;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pile i:nth-child(1){transform:rotate(-5deg)}.pile i:nth-child(2){transform:rotate(4deg)}
+.pile:hover .st{transform:translateY(-1.2rem)}
+.pile:hover i:nth-child(1){transform:rotate(-13deg) translateX(-1.4rem)}.pile:hover i:nth-child(2){transform:rotate(12deg) translateX(1.4rem)}
+.pile .st b{position:absolute;left:0;right:0;bottom:1.2rem;font:500 4.6rem/1 "Cormorant Garamond",serif;color:#f1eee7;font-variant-numeric:lining-nums;text-shadow:0 .2rem 1rem #000}
+.pile .nm{display:block;font-family:"Noto Serif TC",serif;font-size:2.3rem;line-height:1.3;margin-top:1.3rem;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pile .en{display:block;font-size:1.5rem;color:var(--soft);line-height:1.25}
+.pile.done .st{opacity:.42}.pile.done .nm{color:var(--soft)}
+.card:not(.hold):hover{translate:0 -.8rem}.card{transition:translate .3s,opacity .4s}.card.read{opacity:.5}.card.read:hover{opacity:1}
+.ft{position:absolute;inset:0;box-shadow:0 1.6rem 3rem -1.2rem #000;background:var(--card);border:1px solid #4a535a;border-radius:1.6rem;padding:2rem 2.1rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;text-align:start}
+.ft .z{font-family:"Noto Serif TC",serif;font-size:2rem;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--cl,7);overflow:hidden;overflow-wrap:anywhere}
+.ft .en{font-size:1.45rem;line-height:1.3;color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.photo{background:#f3efe6;padding:.8rem .8rem 2.6rem;box-shadow:0 1.6rem 3rem -1rem #000;transition:scale .3s}
+.photo:hover{scale:1.04}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.photo span{position:absolute;left:.8rem;right:.8rem;bottom:.35rem;font:400 1.3rem/1.5 "Noto Serif TC",serif;color:#33302a;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail{filter:drop-shadow(0 1.6rem 2rem rgba(0,0,0,.8))}
+.mail .sh{display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.mail:hover .sh{transform:translateY(-1rem) rotate(-1.5deg)}
+.mail .nm{display:block;text-align:center;font-family:"Noto Serif TC",serif;font-size:2.1rem;margin-top:1.2rem;letter-spacing:.06em}
+.envl{position:relative;display:block;aspect-ratio:3/2;background:#d9cfb9;border-radius:.6rem}
+.envl .pk{position:absolute;inset:0;border-radius:.6rem;background:linear-gradient(to top right,#e8dfcb 49.7%,transparent 50%),linear-gradient(to top left,#e3d9c3 49.7%,transparent 50%);z-index:2}
+.envl .fl{position:absolute;left:0;right:0;top:0;height:58%;background:#efe7d5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:3;transition:transform .7s ease}
+.envl .seal{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;translate:-50% -45%;border-radius:50%;background:#b93527;color:#f6e9df;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:var(--sf,1.7rem);z-index:4;box-shadow:0 .3rem .8rem rgba(60,10,5,.5);transition:opacity .35s,scale .35s}
+.envl .sheet{position:absolute;left:5%;right:5%;top:6%;height:88%;background:#faf5ea;z-index:1;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.envl.open .fl{transform:rotateX(180deg);z-index:0}.envl.open .seal{opacity:0;scale:1.4}.envl.open .sheet{transform:translateY(-62%)}
+#over{position:fixed;inset:0;z-index:20;display:grid;place-items:center;perspective:220rem;background:rgba(8,10,12,.86)}
+#over[hidden]{display:none}
+#over .panel{position:relative;width:104rem;height:52rem}
+#over .panel>*{position:absolute;inset:0;border-radius:2.4rem}
+#over .face{background:#171c1f;border:1px solid #59636b;padding:4rem 6rem;display:flex;flex-direction:column;justify-content:center;gap:2.4rem}
+#over .face .no{position:absolute;left:6rem;top:3rem;font-size:1.9rem;color:var(--red);letter-spacing:.08em}
+#over .face .z{font-family:"Noto Serif TC",serif;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#over .face .e{font-size:2.5rem;line-height:1.4;color:var(--soft)}
+#over figure{margin:0;display:flex;flex-direction:column;align-items:center;background:#f3efe6;padding:1.4rem 1.4rem 1rem;max-width:112rem}
+#over figure img,#over figure input{border-radius:0!important}
+#over figure img{display:block;max-width:108rem;max-height:54rem}
+#over figure input{width:100%;border:0;background:none;text-align:center;font:400 2.2rem/1.6 "Noto Serif TC",serif;color:#2b2822;margin-top:.6rem}#over figure input:focus{outline:none}
+#over figure input::placeholder{color:transparent}#over figure:hover input::placeholder{color:#8a8375}
+#over .tools{position:fixed;right:3rem;bottom:2rem;display:flex;gap:.8rem;font-size:1.4rem;color:var(--soft);opacity:.25;transition:opacity .3s}#over .tools:hover,#over .tools:focus-within{opacity:1}
+#over .tools button{border:1px solid var(--line);border-radius:3rem;padding:.6rem 1.6rem;background:var(--bg)}
+#over .big{width:58rem;margin-top:20rem;--sf:4.6rem}
+#over .letter{width:88rem;height:60rem;background:#faf5ea linear-gradient(100deg,rgba(150,120,70,.07),transparent 30%,transparent 70%,rgba(150,120,70,.08));color:#25221c;padding:4.4rem 9rem;overflow:auto;outline:none;box-shadow:0 3rem 6rem -1rem #000;display:flex;flex-direction:column;border-left:.3rem solid #b93527}
+#over .letter h2{font-size:3.6rem;letter-spacing:.08em;margin:auto 0 0}
+#over .letter .ce{font-size:2.2rem;color:#6d6656;margin-bottom:auto}
+#over .letter div{font-family:"Noto Serif TC",serif;line-height:1.8;margin:2rem 0 auto}
+#over .letter p{min-height:1em;overflow-wrap:anywhere}
+.drop #table::after{content:"放開就會把照片放到桌上";position:absolute;inset:2rem;border:.3rem dashed var(--red);border-radius:2rem;display:grid;place-items:center;font-size:3rem;background:rgba(15,18,20,.85);z-index:30}
+#toast{position:fixed;left:50%;bottom:7rem;translate:-50% 0;background:var(--ink);color:var(--bg);font-size:1.7rem;border-radius:3rem;padding:.8rem 2.4rem;z-index:40}#toast[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -93,81 +147,274 @@ nav .r{margin-left:auto}
 <div class="clouds" aria-hidden="true"></div>
 <div id="stage"></div>
 <button type="button" id="zoom" hidden></button>
+<div id="over" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="pick" accept="image/*" multiple hidden>
 <nav id="nav"></nav>
 <script src="deck.js?v=20261230b"></script>
 <script>
 "use strict";
-const PER = 4;
-const VIEWS = [["qr", "抽卡 QR code"], ["rank", "課前排行"], ...THEMES.map(t => [t[0], t[1]]), ["qa", "問題解答"], ["end", "結尾"]];
-let v = "qr", page = 0, data = { total: 0, items: [] }, rank = null, off = false, last = "", plan = null, qs = new Map(), at = 0;
+const PER = 6;
+const VIEWS = [["qr", "抽卡"], ["intro", "前言"], ["all", "大家的回答"], ["qa", "問題解答"]];
+let v = "qr", page = 0, tab = "", step = 0, data = { total: 0, items: [] }, rank = null, off = false, last = "", lastNav = "", plan = null, qs = new Map();
+const seen = new Set();
 const $ = id => document.getElementById(id);
 const nav = () => {
-  $("nav").innerHTML = VIEWS.map(([k, t], i) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${i} ${t}</button>`).join("")
+  const h = VIEWS.map(([k, t], i) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${i} ${t}</button>`).join("")
     + `<span class="r">${off ? '<span class="off">連線中斷，重試中</span>' : ""}</span><button type="button" data-p="-1" aria-label="上一頁">←</button><button type="button" data-p="1" aria-label="下一頁">→</button><button type="button" id="fs">全螢幕 F</button>`;
+  if (h !== lastNav) { lastNav = h; $("nav").innerHTML = h; }
 };
-const list = () => data.items.filter(a => (a.qid || "")[0] === v);
-const isLong = a => a.text.length > (a.lang === "English" ? 170 : 75);
+const list = () => tab ? data.items.filter(a => (a.qid || "")[0] === tab) : data.items;
+const isLong = a => a.text.length > (a.lang === "English" ? 120 : 52);
 const ask = a => { const d = DECK.find(x => x.id === a.qid); return esc(d ? (a.lang === "English" ? d.en : d.zh) : a.q); };
 const both = a => { const d = DECK.find(x => x.id === a.qid); return d ? `${esc(d.zh)}<br><span class="en">${esc(d.en)}</span>` : esc(a.q); };
-// 問題解答：目錄 → 每一堆（一頁最多 4 題）→ 結尾
+const by = a => esc(a.nick) + (a.rank ? " · " + esc(a.rank) : "");
 const FILL = /^(我其實有點(不敢|想)問的是|我一直覺得很神奇的是|每次在佛堂，我都偷偷在想|就想問第二關想出來的問題)[…，：。.\s]*/;
 const tidy = t => t.replace(FILL, "").replace(/\s*\n\s*/g, "，").replace(/([，。？！…?!：])，/g, "$1").trim();
 const piles = () => (plan ? plan.piles : []).map(p => { const m = p.name.trim().match(/^(.*?)\s*[\/／]\s*([\x20-\x7e]*[A-Za-z][\x20-\x7e]*)$/), zh = m ? m[1] : p.name.trim(); return { id: p.id, zh, en: m ? m[2] : NAME_EN[zh] || "", qs: p.cards.map(c => qs.get(c)).filter(Boolean) }; }).filter(p => p.qs.length);
-const pages = () => piles().flatMap((p, i) => { const n = Math.ceil(p.qs.length / 4), per = Math.ceil(p.qs.length / n); return Array.from({ length: n }, (_, k) => ({ p, i, k, n, per })); });
-const by = a => esc(a.nick) + (a.rank ? " · " + esc(a.rank) : "");
+
 function draw() {
   let h = "";
-  document.body.classList.toggle("home", v === "qr" || v === "end");
+  document.body.classList.toggle("home", v === "qr");
+  if (v === "qa") { nav(); return table(); }
   if (v === "qr") {
     h = `<div class="lobby"><div><div class="en sub">100,000 WHYS OF THE DAO</div><div class="en big">TELL ME<br>WHY</div><h1>道場的十萬個為什麼</h1><ol><li>1. 掃 QR code<span>Scan the code</span></li><li>2. 抽三張，挑一張<span>Draw three, pick one</span></li><li>3. 寫下你的回答<span>Write your answer</span></li></ol><p class="got">已收到 <b>${data.total}</b> 則回答</p></div>
       <div class="arch"><div class="qr"><img src="qr-card.png" alt="抽卡網站 QR code"><p>joshlinmoments.github.io/tell-me-why/card.html</p></div></div></div>`;
-  } else if (v === "rank") {
+  } else if (v === "intro" && !step) {
+    h = `<div class="pre"><blockquote><span>欲修道，必先明理，</span><span>明理之法無他，</span><span>全在<em>有疑必問</em>而已。</span></blockquote><p class="src">性理題釋・活佛師尊自序</p><p class="en tr">To cultivate the Tao, one must first understand its principles. And the way to understand them is simply this: <em>whenever in doubt, ask.</em></p>
+      <div class="late"><img src="qr-card.png" alt="抽卡網站 QR code">還可以抽卡</div></div>`;
+  } else if (v === "intro") {
     const top = rank ? rank.map(c => ({ ...c, n: c.yes + c.no })).filter(c => c.n).sort((a, b) => b.yes / b.n - a.yes / a.n || b.yes - a.yes).slice(0, 5) : null;
-    h = `<div class="hd"><h2>大家最想問的</h2><span class="en">What we wonder most</span></div>` + (top ? top.map(c => { const p = Math.round(c.yes / c.n * 100); return `<div class="bar"><p>${esc(c.q)}</p><em class="en">${p}%</em><div><i style="width:${p}%"></i></div></div>`; }).join("") : `<p class="serif" style="font-size:2.2rem">讀取中…</p>`);
-  } else if (v === "qa") {
-    const ps = piles(), pg = pages(); at = Math.min(at, pg.length);
-    if (!at) h = `<div class="hd"><h2>問題解答</h2><span class="en">Your questions</span></div>` + (ps.length ? `<ol class="toc ${ps.length > 14 ? "many" : ""}" style="--r:${Math.ceil(ps.length / 2)}">${ps.map((p, i) => `<li><button type="button" data-go="${pg.findIndex(x => x.i === i) + 1}"><b class="en">${i + 1}</b><span class="serif ${p.zh ? "" : "un"}">${esc(p.zh || tidy(p.qs[0].t))}</span><small class="en">${esc(p.en)}</small></button></li>`).join("")}</ol>` : `<p class="serif" style="font-size:2.2rem">${plan ? "牌堆還沒有內容" : "讀取中…"}</p>`);
-    else {
-      const { p, i, k, n, per } = pg[at - 1], l = p.qs.slice(k * per, k * per + per);
-      h = `<div class="hd"><b class="no en">${i + 1}</b><h2>${esc(p.zh)}</h2><span class="en">${esc(p.en)}</span><span class="pg">${n > 1 ? `${k + 1} / ${n}` : ""}</span></div><div class="qa n${l.length}">${l.map(c => `<button type="button" data-q="${c.id}"><span class="z">${esc(tidy(c.t))}</span>${Q_EN[c.id] ? `<span class="e en">${esc(Q_EN[c.id])}</span>` : ""}</button>`).join("")}</div>`;
-    }
-  } else if (v === "end") {
-    const e = plan ? plan.end : { title: "", text: "" };
-    h = `<div class="fin"><div><div class="en sub">TELL ME WHY</div><h2>${esc(e.title.trim() || "結語")}</h2>${e.title.trim() ? "" : '<p class="en ce">Conclusion</p>'}${e.text.trim() ? `<p class="ct ${e.text.length > 110 ? "sm" : ""}">${esc(e.text.trim())}</p>` : ""}</div><div class="arch"></div></div>`;
+    h = `<div class="hd"><h2>大家最想問的</h2><span class="en">What we wonder most</span></div>` + (top ? top.map(c => { const p = Math.round(c.yes / c.n * 100), en = Q_EN[hash(c.q)]; return `<div class="bar"><p>${esc(c.q)}${en ? `<small class="en" style="display:block;color:var(--soft);font-size:1.6rem">${esc(en)}</small>` : ""}</p><em class="en">${p}%</em><div><i style="width:${p}%"></i></div></div>`; }).join("") : `<p class="serif" style="font-size:2.2rem">讀取中…</p>`);
   } else {
-    const t = THEMES.find(x => x[0] === v), l = list(), pages = Math.max(1, Math.ceil(l.length / PER));
-    page = Math.min(page, pages - 1);
-    const show = l.slice(page * PER, page * PER + PER);
-    h = `<div class="hd"><h2>${t[1]}</h2><span class="en">${t[2]}</span><span class="pg">${pages > 1 ? `${page + 1} / ${pages}` : ""}</span></div>`;
-    h += show.length ? `<div class="grid ${show.length === 1 ? "one" : ""}">${show.map(a => `<button type="button" class="a ${isLong(a) ? "long" : ""}" data-a="${esc(a.id)}"><div class="q">${ask(a)}</div><div class="t">${esc(a.text)}</div><div class="by">${by(a)}</div></button>`).join("")}</div>`
-      : `<ul class="qs">${DECK.filter(d => d.id[0] === v).slice(0, 7).map(d => `<li>${esc(d.zh)}<small>${esc(d.en)}</small></li>`).join("")}</ul>`;
+    const l = list(), n = Math.max(1, Math.ceil(l.length / PER));
+    page = Math.min(page, n - 1);
+    h = `<div class="hd"><h2>大家的回答</h2><span class="en">What we said</span><span class="chips"><button type="button" data-tab="" aria-pressed="${!tab}">全部 ${data.items.length}</button>${THEMES.map(t => `<button type="button" data-tab="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]} ${data.items.filter(a => (a.qid || "")[0] === t[0]).length}</button>`).join("")}</span><span class="pg">${n > 1 ? `${page + 1} / ${n}` : ""}</span></div>`;
+    const now = l.slice(page * PER, page * PER + PER);
+    h += now.length ? `<div class="grid ${now.length === 1 ? "one" : ""}">${now.map(a => `<button type="button" class="a ${isLong(a) ? "long" : ""}" data-a="${esc(a.id)}"><div class="q">${ask(a)}</div><div class="t">${esc(a.text)}</div><div class="by">${by(a)}</div></button>`).join("")}</div>`
+      : `<div class="wait serif">等大家的回答<small>已收到 ${data.total} 則</small></div>`;
   }
-  const sig = v + "|" + h;
-  if (sig !== last) { last = sig; $("stage").innerHTML = h; }
+  const sig = v + step + "|" + h;
+  if (sig !== last) {
+    last = sig; $("stage").innerHTML = h;
+    let i = 0;   // 只有新出現的回答才有動畫
+    document.querySelectorAll(".a").forEach(el => { if (!seen.has(el.dataset.a)) { el.classList.add("new"); el.style.animationDelay = i++ * .12 + "s"; seen.add(el.dataset.a); } });
+  }
   nav();
 }
-const show = k => { v = k; page = 0; at = 0; if (k === "qa" || k === "end") loadPlan(); $("zoom").hidden = true; draw(); if (k === "rank" && !rank) loadRank(); };
+
+/* ---------- 問題解答：可以親手操作的桌面 ---------- */
+let mem = { pos: {}, done: [] };
+try { mem = { ...mem, ...JSON.parse(localStorage.getItem("why-table") || "{}") }; } catch (e) {}
+const saveMem = () => { try { localStorage.setItem("why-table", JSON.stringify(mem)); } catch (e) {} };
+let cur = null, focus = null, letter = false, tsig = "", photos = [], hold = null, busy = false;
+const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const go = (el, frames, ms, delay = 0, ease = "cubic-bezier(.2,.8,.2,1)") => el.animate(frames, { duration: calm ? 1 : ms, delay: calm ? 0 : delay, easing: ease, fill: "backwards" });
+const pileNow = () => piles().find(p => p.id === cur);
+const things = p => [...p.qs.map(c => ({ k: "q:" + c.id, c })), ...photos.filter(x => x.pile === p.id).map(x => ({ k: "p:" + x.id, x }))];
+const isDone = k => mem.done.includes(k);
+const at = (k, x, y) => { const m = mem.pos[(cur || "") + k]; return m || [x, y]; };
+const box = (k, x, y, w, h, extra = "") => { const [l, t] = at(k, x, y); return `style="left:${l}rem;top:${t}rem;width:${w}rem;${h ? `height:${h}rem;` : ""}${extra}"`; };
+const photoHtml = (x, l, t, w, h, r) => `<div class="it photo" role="button" tabindex="0" aria-label="照片 ${esc(x.cap)}" data-k="p:${x.id}" ${box("p:" + x.id, l, t, w, h, `rotate:${r}deg`)}><img src="${x.url}" alt="">${x.cap ? `<span>${esc(x.cap)}</span>` : ""}</div>`;
+const tilt = i => [-3, 2.4, -1.6, 3.2, -2.4, 1.4][i % 6];
+
+function table(force) {
+  if (hold || focus || letter || busy) return;
+  const ps = piles(); if (cur && !pileNow()) cur = null;
+  let h = "";
+  if (!cur) {
+    const n = ps.length, cols = n <= 8 ? 4 : n <= 10 ? 5 : Math.ceil(n / 2), cw = 84 / cols, w = Math.min(13, cw * .72), rows = Math.max(1, Math.ceil(n / cols)), rh = 53 / Math.max(2, rows);
+    h = `<div class="tt"><h2>問題解答</h2><span class="en">Your questions</span></div><div class="act"><button type="button" data-t="photo">＋ 照片</button><button type="button" data-t="tidy">重新擺好</button></div>`;
+    if (!plan || !qs.size) h += `<div class="wait serif" style="height:100%">讀取中…</div>`;
+    h += ps.map((p, i) => { const done = things(p).every(t => isDone(t.k)), k = "s:" + p.id;
+      return `<div class="it pile ${done ? "done" : ""}" role="button" tabindex="0" data-k="${k}" ${box(k, 5 + (i % cols) * cw, 9.5 + Math.floor(i / cols) * rh, cw - 1)}><span class="st" style="width:${w}rem;height:${w * 1.3}rem"><i></i><i></i><i></i><b>${i + 1}</b></span><span class="nm">${esc(p.zh || tidy(p.qs[0].t))}</span><span class="en">${esc(p.en)}</span></div>`; }).join("");
+    h += photos.filter(x => !x.pile).map((x, i) => photoHtml(x, 92 + (i % 2) * 9.5, 9 + (i % 6) * 4.4, 14, 12, tilt(i))).join("");
+    h += `<div class="it mail" role="button" tabindex="0" data-k="mail" ${box("mail", 93, 42, 19)}><span class="sh"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></span><span class="nm">結語的一封信</span></div>`;
+  } else {
+    const i = ps.findIndex(x => x.id === cur), p = ps[i], l = things(p), n = l.length, rows = n > 4 ? 2 : 1, cols = Math.ceil(n / rows), gap = 2.4, H = rows === 2 ? 23.5 : 38, w = Math.min(rows === 2 ? 26 : 29, (108 - gap * (cols - 1)) / cols);
+    h = `<div class="tt"><b>${i + 1}</b><h2>${esc(p.zh)}</h2><span class="en">${esc(p.en)}</span></div><div class="act"><button type="button" data-t="photo">＋ 照片</button><button type="button" data-t="home">回到桌面</button></div>`;
+    h += l.map((t, j) => {
+      const r = Math.floor(j / cols), inRow = Math.min(cols, n - r * cols), x = 60 - (inRow * w + (inRow - 1) * gap) / 2 + (j % cols) * (w + gap), y = rows === 2 ? 9.5 + r * (H + 2) : 13.5;
+      if (t.x) return photoHtml(t.x, x + 1, y + 1, w - 2, Math.min(H - 2, w * .82), tilt(j));
+      return `<div class="it card ${isDone(t.k) ? "read" : ""}" role="button" tabindex="0" aria-label="問題卡 ${j + 1}" data-k="${t.k}" ${box(t.k, x, y, w, H, `--cl:${rows === 2 ? 4 : 9}`)}><span class="ft"><span class="z">${esc(tidy(t.c.t))}</span>${Q_EN[t.c.id] ? `<span class="en">${esc(Q_EN[t.c.id])}</span>` : ""}</span></div>`;
+    }).join("");
+  }
+  if (!force && h === tsig && $("table")) return;
+  tsig = h; last = ""; $("stage").innerHTML = `<div id="table">${h}</div>`;
+}
+const els = () => [...document.querySelectorAll("#table .it")];
+const byKey = k => els().find(e => e.dataset.k === k);
+const mid = r => [r.left + r.width / 2, r.top + r.height / 2];
+let from = null;
+function openPile(id) {
+  const el = byKey("s:" + id); if (busy || !el) return;
+  const c = mid(el.querySelector(".st").getBoundingClientRect()); from = c; cur = id; table(true);
+  els().forEach((e, i) => { const m = mid(e.getBoundingClientRect()); go(e, [{ transform: `translate(${c[0] - m[0]}px,${c[1] - m[1]}px) scale(.4) rotate(${i % 2 ? 10 : -10}deg)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], 850, i * 110); });
+}
+async function home() {
+  if (!cur || busy) return; busy = true;
+  const c = from || [innerWidth / 2, innerHeight / 2], id = cur;
+  await Promise.all(els().map((e, i) => { const m = mid(e.getBoundingClientRect()), a = go(e, [{ transform: "none", opacity: 1 }, { opacity: 1, offset: .7 }, { transform: `translate(${c[0] - m[0]}px,${c[1] - m[1]}px) scale(.4)`, opacity: 0 }], 480, i * 40, "ease-in"); a.finished.then(() => { e.style.opacity = 0; }); return a.finished; }));
+  busy = false; cur = null; if (v !== "qa") return; table(true);
+  els().forEach(e => { if (e.dataset.k !== "s:" + id) go(e, [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], 420); });
+}
+// 點一張：卡片從桌上飛到中間變大
+function spot(k, quick) {
+  const el = byKey(k); if (!el || busy) return;
+  const o = $("over"), t = k.slice(2), p = cur && pileNow(), r = el.getBoundingClientRect();
+  focus = k; if (!isDone(k)) { mem.done.push(k); saveMem(); }
+  if (k[0] === "p") {
+    const x = photos.find(a => a.id === t);
+    o.innerHTML = `<figure class="panel" style="width:auto;height:auto"><img src="${x.url}" alt="${esc(x.cap)}" style="position:static"><input style="position:static" id="cap" maxlength="60" aria-label="照片說明" placeholder="點這裡寫說明" value="${esc(x.cap)}"></figure><div class="tools"><button type="button" data-t="del">移除照片</button><button type="button" data-t="close">關閉</button></div>`;
+  } else {
+    const c = qs.get(t), z = c.t.replace(FILL, "").trim(), n = z.length, ps = piles();
+    o.innerHTML = `<div class="panel"><div class="face"><span class="no">${ps.findIndex(x => x.id === cur) + 1}　${esc(p.zh)}</span><div class="z" style="font-size:${n <= 26 ? 5.4 : n <= 60 ? 4.3 : n <= 100 ? 3.5 : 2.9}rem">${esc(z)}</div>${Q_EN[t] ? `<div class="e en">${esc(Q_EN[t])}</div>` : ""}</div></div>`;
+  }
+  o.hidden = false; el.style.visibility = "hidden";
+  const run = () => {
+    const pn = o.querySelector(".panel"), q = pn.getBoundingClientRect(), a = mid(r), b = mid(q);
+    go(pn, [{ transform: `translate(${a[0] - b[0]}px,${a[1] - b[1]}px) scale(${r.width / q.width},${r.height / q.height})` }, { transform: "none" }], quick ? 650 : 820);
+    if (!quick) go(o, [{ backgroundColor: "rgba(8,10,12,0)" }, { backgroundColor: "rgba(8,10,12,.86)" }], 500, 0, "ease");
+  };
+  const im = o.querySelector("img"); if (im && !im.complete) im.onload = run; else run();
+}
+function unspot(fast) {
+  const k = focus, o = $("over"), el = byKey(k); if (!k) return Promise.resolve();
+  focus = null;
+  if (el) el.classList.toggle("read", k[0] === "q");
+  const end = () => { o.hidden = true; o.innerHTML = ""; if (el) el.style.visibility = ""; };
+  if (fast || !el) { end(); return Promise.resolve(); }
+  busy = true;
+  const pn = o.querySelector(".panel"), q = pn.getBoundingClientRect(), r = el.getBoundingClientRect(), a = mid(r), b = mid(q);
+  go(o, [{ backgroundColor: "rgba(8,10,12,.86)" }, { backgroundColor: "rgba(8,10,12,0)" }], 380, 0, "ease");
+  return go(pn, [{ transform: "none", opacity: 1 }, { opacity: 1, offset: .6 }, { transform: `translate(${a[0] - b[0]}px,${a[1] - b[1]}px) scale(${r.width / q.width},${r.height / q.height})`, opacity: 0 }], 380, 0, "ease-in").finished.then(() => { busy = false; end(); });
+}
+// 結語：拆開信封，抽出信紙
+async function openLetter() {
+  if (busy || letter) return;
+  const el = byKey("mail"); if (!el) return;
+  busy = true; letter = true;
+  const o = $("over"), e = plan ? plan.end : { title: "", text: "" }, tx = e.text.trim(), lines = tx.split("\n"), r = el.querySelector(".envl").getBoundingClientRect();
+  o.innerHTML = `<div class="big"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></div>`;
+  o.hidden = false; el.style.visibility = "hidden";
+  const big = o.firstChild, q = big.getBoundingClientRect(), a = mid(r), b = mid(q), wait = ms => new Promise(f => setTimeout(f, calm ? 0 : ms));
+  go(o, [{ backgroundColor: "rgba(8,10,12,0)" }, { backgroundColor: "rgba(8,10,12,.86)" }], 600, 0, "ease");
+  await go(big, [{ transform: `translate(${a[0] - b[0]}px,${a[1] - b[1]}px) scale(${r.width / q.width})` }, { transform: "none" }], 900).finished;
+  big.firstChild.classList.add("open"); await wait(1500);
+  go(big, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(14rem)" }], 500, 0, "ease-in");
+  await wait(420);
+  o.innerHTML = `<div class="letter" tabindex="0"><h2>${esc(e.title.trim() || "結語")}</h2>${e.title.trim() ? "" : '<p class="en ce">Conclusion</p>'}${tx ? `<div>${lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>` : ""}</div>`;
+  const L = o.firstChild, bd = L.querySelector("div"); L.scrollTop = 0;
+  if (bd) for (let z = 3; z >= 1.8; z -= .1) { bd.style.fontSize = z + "rem"; if (L.scrollHeight <= L.clientHeight) break; } L.focus({ preventScroll: true });
+  go(L, [{ transform: "translateY(-6rem) scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], 700);
+  L.querySelectorAll("h2,p").forEach((x, i) => go(x, [{ opacity: 0, transform: "translateY(1.2rem)" }, { opacity: 1, transform: "none" }], 900, 450 + Math.min(i, 14) * 260, "ease"));
+  busy = false;
+}
+function closeLetter() { if (!letter || busy) return; letter = false; $("over").hidden = true; $("over").innerHTML = ""; const el = byKey("mail"); if (el) el.style.visibility = ""; table(); }
+const shut = async () => { if (letter) closeLetter(); else if (focus) { await unspot(); table(); } };
+
+// → 可以一路按到底：翻下一張 → 收牌 → 下一堆 → 拆信
+async function walk(d) {
+  if (busy) return;
+  if (letter) { if (d < 0) closeLetter(); else $("over").firstChild.scrollBy({ top: innerHeight * .4, behavior: "smooth" }); return; }
+  if (focus && !cur) return shut();
+  if (cur) {
+    const l = things(pileNow()).map(t => t.k), i = focus ? l.indexOf(focus) + d : d > 0 ? l.findIndex(k => !isDone(k)) : -1;
+    if (focus) { if (l[i]) { await unspot(true); return spot(l[i], true); } await unspot(); return home(); }
+    return l[i] ? spot(l[i]) : home();
+  }
+  if (d < 0) return;
+  const p = piles().find(x => !things(x).every(t => isDone(t.k)));
+  p ? openPile(p.id) : openLetter();
+}
+
+/* 照片只存在這台電腦的瀏覽器（IndexedDB），不會上傳 */
+const db = new Promise((ok, no) => { const r = indexedDB.open("why-photos", 1); r.onupgradeneeded = () => r.result.createObjectStore("p", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+db.catch(() => {});
+const store = async (m, x) => { const d = await db; return new Promise((ok, no) => { const t = d.transaction("p", "readwrite"), q = t.objectStore("p")[m](x); t.oncomplete = () => ok(q.result); t.onerror = () => no(t.error); }); };
+const keepPhoto = x => store("put", { id: x.id, blob: x.blob, cap: x.cap, pile: x.pile, n: x.n });
+const toast = t => { const e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3500); };
+async function addPhotos(files) {
+  let ok = 0, bad = 0; const pile = cur;
+  for (const f of files) {
+    try {
+      const b = await createImageBitmap(f), s = Math.min(1, 2400 / Math.max(b.width, b.height)), c = document.createElement("canvas");
+      c.width = Math.round(b.width * s); c.height = Math.round(b.height * s); c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, "image/jpeg", .88)), x = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), blob, cap: "", pile, n: Date.now() + ok };
+      await keepPhoto(x); x.url = URL.createObjectURL(blob); photos.push(x); ok++;
+    } catch (e) { bad++; }
+  }
+  toast(bad ? `${bad} 張放不進來，請先轉成 JPG 或 PNG` : `放好了 ${ok} 張照片`);
+  if (v === "qa") table();
+}
+store("getAll").then(l => { photos = l.sort((a, b) => a.n - b.n).map(x => ({ ...x, url: URL.createObjectURL(x.blob) })); if (v === "qa") table(); }).catch(() => {});
+$("pick").onchange = e => { addPhotos([...e.target.files]); e.target.value = ""; };
+addEventListener("dragover", e => { e.preventDefault(); if (v === "qa") document.body.classList.add("drop"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("drop"); });
+addEventListener("drop", e => { e.preventDefault(); document.body.classList.remove("drop"); if (v === "qa") addPhotos([...e.dataTransfer.files]); });
+document.addEventListener("change", e => { if (e.target.id !== "cap" || !focus) return; const x = photos.find(a => a.id === focus.slice(2)); if (x) { x.cap = e.target.value.trim(); keepPhoto(x); } });
+
+/* 拖曳桌上的東西；沒有拖動就是點擊 */
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest("#table .it"); if (!el || e.button || busy || hold) return;
+  hold = { el, x: e.clientX, y: e.clientY, l: parseFloat(el.style.left), t: parseFloat(el.style.top), moved: false, id: e.pointerId };
+});
+document.addEventListener("pointermove", e => {
+  if (!hold || e.pointerId !== hold.id) return;
+  const dx = e.clientX - hold.x, dy = e.clientY - hold.y;
+  if (!hold.moved && Math.hypot(dx, dy) < 7) return;
+  hold.moved = true; hold.el.classList.add("hold");
+  hold.p = [Math.max(-4, Math.min(112, hold.l + dx / rem())), Math.max(0, Math.min(54, hold.t + dy / rem()))];
+  hold.el.style.left = hold.p[0] + "rem"; hold.el.style.top = hold.p[1] + "rem";
+});
+const act = k => k === "mail" ? openLetter() : k[0] === "s" ? openPile(k.slice(2)) : spot(k);
+document.addEventListener("pointerup", e => {
+  if (!hold || e.pointerId !== hold.id) return;
+  const h = hold; hold = null; h.el.classList.remove("hold");
+  if (h.moved) { mem.pos[(cur || "") + h.el.dataset.k] = h.p.map(n => Math.round(n * 10) / 10); saveMem(); table(); }
+  else act(h.el.dataset.k);
+});
+document.addEventListener("pointercancel", () => { if (hold) { hold.el.classList.remove("hold"); hold = null; table(true); } });
+document.addEventListener("dragstart", e => e.preventDefault());
+
+/* ---------- 換頁與按鍵 ---------- */
+const show = k => {
+  if (busy) return;
+  if (focus) unspot(true); letter = false; $("over").hidden = true; $("over").innerHTML = "";
+  v = k; page = 0; step = 0; cur = null; tsig = ""; $("zoom").hidden = true; if (k === "qa") loadPlan(); draw();
+};
 const turn = d => {
-  if (!$("zoom").hidden || v === "qr" || v === "rank") return;
-  if (v === "qa") { if (at + d > pages().length) return show("end"); at = Math.max(0, at + d); return draw(); }
-  if (v === "end") { if (d < 0) { show("qa"); at = pages().length; draw(); } return; } const n = Math.max(1, Math.ceil(list().length / PER)); page = Math.max(0, Math.min(n - 1, page + d)); draw(); };
+  if (!$("zoom").hidden) return;
+  if (v === "qa") return walk(d);
+  if (v === "intro") { step = Math.max(0, Math.min(1, step + d)); return draw(); }
+  if (v === "all") { page = Math.max(0, Math.min(Math.max(1, Math.ceil(list().length / PER)) - 1, page + d)); draw(); }
+};
 const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
-document.addEventListener("click", e => {
+document.addEventListener("click", async e => {
+  if (e.target.closest("#over") && !e.target.closest("button,input,.letter")) return shut();
   const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
   if (b.id === "zoom") b.hidden = true;
   else if (b.id === "fs") full();
-  else if (b.dataset.v) show(b.dataset.v);
-  else if (b.dataset.go) { at = +b.dataset.go; draw(); }
-  else if (b.dataset.q) { const c = qs.get(b.dataset.q), z = $("zoom"); if (c) { z.className = c.t.length > 90 ? "long" : ""; z.dataset.id = ""; z.innerHTML = `<div class="t">${esc(c.t.replace(FILL, "").trim())}</div>${Q_EN[c.id] ? `<div class="en ze">${esc(Q_EN[c.id])}</div>` : ""}`; z.hidden = false; } }
-  else if (b.dataset.p) turn(+b.dataset.p);
-  else if (b.dataset.a) { const a = data.items.find(x => x.id === b.dataset.a); if (a) { const z = $("zoom"); z.className = isLong(a) ? "long" : ""; z.dataset.id = a.id; z.innerHTML = `<div class="q">${both(a)}</div><div class="t">${esc(a.text)}</div><div class="by">${by(a)}</div>`; z.hidden = false; } }
+  else if (d.v) show(d.v);
+  else if (d.p) turn(+d.p);
+  else if ("tab" in d) { tab = d.tab; page = 0; draw(); }
+  else if (d.t === "photo") $("pick").click();
+  else if (d.t === "home") home();
+  else if (d.t === "close") shut();
+  else if (d.t === "tidy") { mem = { pos: {}, done: [] }; saveMem(); table(true); }
+  else if (d.t === "del") { const id = focus.slice(2); if (!confirm("要移除這張照片嗎？")) return; await unspot(true); photos = photos.filter(x => x.id !== id); store("delete", id); table(true); }
+  else if (d.a) { const a = data.items.find(x => x.id === d.a); if (a) { const z = $("zoom"); z.className = a.text.length > 75 ? "long" : ""; z.dataset.id = a.id; z.innerHTML = `<div class="q">${both(a)}</div><div class="t">${esc(a.text)}</div><div class="by">${by(a)}</div>`; z.hidden = false; go(z, [{ opacity: 0, transform: "scale(.95)" }, { opacity: 1, transform: "none" }], 350); } }
 });
 addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (/^[0-7]$/.test(e.key)) show(VIEWS[+e.key][0]);
-  else if (e.key === "ArrowRight" || e.key === "PageDown") turn(1);
-  else if (e.key === "ArrowLeft" || e.key === "PageUp") turn(-1);
-  else if (e.key === "Escape") $("zoom").hidden = true;
+  if (e.target.matches("input")) { if (e.key === "Enter" || e.key === "Escape") e.target.blur(); return; }
+  if (/^[0-3]$/.test(e.key)) show(VIEWS[+e.key][0]);
+  else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); turn(1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); turn(-1); }
+  else if (e.key === "Escape") { if (!$("zoom").hidden) $("zoom").hidden = true; else if (focus || letter) shut(); else if (cur) home(); }
+  else if ((e.key === "Enter" || e.key === " ") && e.target.matches(".it")) { e.preventDefault(); act(e.target.dataset.k); }
   else if (e.key === "f" || e.key === "F") full();
 });
 const loadRank = () => fetch(API + "?action=summary&t=" + Date.now()).then(r => r.json()).then(d => { rank = d.cards; qs = readCards(d); draw(); }).catch(() => setTimeout(loadRank, 4000));
