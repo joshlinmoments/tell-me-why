@@ -58,6 +58,29 @@ body:not(.home) .clouds{opacity:.16}
 #zoom .t{font-family:"Noto Serif TC",serif;font-size:4.2rem;line-height:1.5;overflow-wrap:anywhere}
 #zoom.long .t{font-size:3.1rem}
 #zoom .by{font-size:2rem;color:var(--soft);margin-top:2.4rem}
+.hd .no{font-size:4.4rem;line-height:1;color:var(--red)!important;font-variant-numeric:lining-nums}
+.toc{flex:1;list-style:none;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),minmax(0,1fr));grid-template-columns:1fr 1fr;gap:0 5rem;max-height:46rem}
+.toc li{border-top:1px solid var(--line);display:flex}
+.toc button{flex:1;display:flex;align-items:center;gap:1.6rem;text-align:start}
+.toc b{font-size:2.6rem;color:var(--red);width:3.6rem;font-variant-numeric:lining-nums}
+.toc span{font-size:2.7rem;letter-spacing:.06em;white-space:nowrap}.toc small{font-size:1.8rem;color:var(--soft);margin-left:auto}
+.toc span.un{font-size:2.1rem;letter-spacing:0;flex:1;overflow:hidden;text-overflow:ellipsis}
+.toc.many span{font-size:2rem}.toc.many b{font-size:2rem}.toc.many small{font-size:1.4rem}
+.qa{flex:1;display:flex;flex-direction:column;min-height:0}
+.qa button{flex:1;min-height:0;text-align:start;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:.6rem;overflow:hidden}
+.qa .z{font-family:"Noto Serif TC",serif;font-size:2.4rem;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.qa .e{font-size:1.75rem;line-height:1.3;color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.qa.n3 .z{-webkit-line-clamp:3}
+.qa.n2 .z,.qa.n1 .z{-webkit-line-clamp:4;font-size:3rem}.qa.n2 .e{font-size:2.1rem}
+.qa.n1 .z{font-size:3.8rem;-webkit-line-clamp:5}.qa.n1 .e{font-size:2.6rem;margin-top:1.4rem;-webkit-line-clamp:4}
+#zoom .ze{font-size:2.6rem;line-height:1.4;color:var(--soft);margin-top:2.8rem}
+.fin{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6rem;align-items:center}
+.fin .arch{width:36rem;height:52rem;border-radius:18rem 18rem 0 0}
+.fin .sub{font-size:1.8rem;letter-spacing:.16em;color:var(--soft);margin-bottom:1.6rem}
+.fin h2{font-size:6.4rem;font-weight:300;letter-spacing:.1em}
+.fin .ce{font-size:3.2rem;color:var(--soft)}
+.fin .ct{font-family:"Noto Serif TC",serif;font-size:3rem;line-height:1.75;margin-top:2.6rem;white-space:pre-wrap;overflow-wrap:anywhere}.fin .ct.sm{font-size:2.2rem}
+body.home:has(.fin) #thread{display:none}
 nav{position:fixed;left:0;right:0;bottom:0;height:5rem;border-top:1px solid var(--line);padding:0 6rem;display:flex;align-items:center;gap:.6rem;font-size:1.35rem;color:var(--soft)}
 nav button{padding:.5rem 1.4rem;border-radius:2rem;border:1px solid transparent}
 nav button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
@@ -75,8 +98,8 @@ nav .r{margin-left:auto}
 <script>
 "use strict";
 const PER = 4;
-const VIEWS = [["qr", "抽卡 QR code"], ["rank", "課前排行"], ...THEMES.map(t => [t[0], t[1]])];
-let v = "qr", page = 0, data = { total: 0, items: [] }, rank = null, off = false, last = "";
+const VIEWS = [["qr", "抽卡 QR code"], ["rank", "課前排行"], ...THEMES.map(t => [t[0], t[1]]), ["qa", "問題解答"], ["end", "結尾"]];
+let v = "qr", page = 0, data = { total: 0, items: [] }, rank = null, off = false, last = "", plan = null, qs = new Map(), at = 0;
 const $ = id => document.getElementById(id);
 const nav = () => {
   $("nav").innerHTML = VIEWS.map(([k, t], i) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${i} ${t}</button>`).join("")
@@ -86,16 +109,31 @@ const list = () => data.items.filter(a => (a.qid || "")[0] === v);
 const isLong = a => a.text.length > (a.lang === "English" ? 170 : 75);
 const ask = a => { const d = DECK.find(x => x.id === a.qid); return esc(d ? (a.lang === "English" ? d.en : d.zh) : a.q); };
 const both = a => { const d = DECK.find(x => x.id === a.qid); return d ? `${esc(d.zh)}<br><span class="en">${esc(d.en)}</span>` : esc(a.q); };
+// 問題解答：目錄 → 每一堆（一頁最多 4 題）→ 結尾
+const FILL = /^(我其實有點(不敢|想)問的是|我一直覺得很神奇的是|每次在佛堂，我都偷偷在想|就想問第二關想出來的問題)[…，：。.\s]*/;
+const tidy = t => t.replace(FILL, "").replace(/\s*\n\s*/g, "，").replace(/([，。？！…?!：])，/g, "$1").trim();
+const piles = () => (plan ? plan.piles : []).map(p => { const m = p.name.trim().match(/^(.*?)\s*[\/／]\s*([\x20-\x7e]*[A-Za-z][\x20-\x7e]*)$/), zh = m ? m[1] : p.name.trim(); return { id: p.id, zh, en: m ? m[2] : NAME_EN[zh] || "", qs: p.cards.map(c => qs.get(c)).filter(Boolean) }; }).filter(p => p.qs.length);
+const pages = () => piles().flatMap((p, i) => Array.from({ length: Math.ceil(p.qs.length / 4) }, (_, k) => ({ p, i, k, n: Math.ceil(p.qs.length / 4) })));
 const by = a => esc(a.nick) + (a.rank ? " · " + esc(a.rank) : "");
 function draw() {
   let h = "";
-  document.body.classList.toggle("home", v === "qr");
+  document.body.classList.toggle("home", v === "qr" || v === "end");
   if (v === "qr") {
     h = `<div class="lobby"><div><div class="en sub">100,000 WHYS OF THE DAO</div><div class="en big">TELL ME<br>WHY</div><h1>道場的十萬個為什麼</h1><ol><li>1. 掃 QR code<span>Scan the code</span></li><li>2. 抽三張，挑一張<span>Draw three, pick one</span></li><li>3. 寫下你的回答<span>Write your answer</span></li></ol><p class="got">已收到 <b>${data.total}</b> 則回答</p></div>
       <div class="arch"><div class="qr"><img src="qr-card.png" alt="抽卡網站 QR code"><p>joshlinmoments.github.io/tell-me-why/card.html</p></div></div></div>`;
   } else if (v === "rank") {
     const top = rank ? rank.map(c => ({ ...c, n: c.yes + c.no })).filter(c => c.n).sort((a, b) => b.yes / b.n - a.yes / a.n || b.yes - a.yes).slice(0, 5) : null;
     h = `<div class="hd"><h2>大家最想問的</h2><span class="en">What we wonder most</span></div>` + (top ? top.map(c => { const p = Math.round(c.yes / c.n * 100); return `<div class="bar"><p>${esc(c.q)}</p><em class="en">${p}%</em><div><i style="width:${p}%"></i></div></div>`; }).join("") : `<p class="serif" style="font-size:2.2rem">讀取中…</p>`);
+  } else if (v === "qa") {
+    const ps = piles(), pg = pages(); at = Math.min(at, pg.length);
+    if (!at) h = `<div class="hd"><h2>問題解答</h2><span class="en">Your questions</span></div>` + (ps.length ? `<ol class="toc ${ps.length > 14 ? "many" : ""}" style="--r:${Math.ceil(ps.length / 2)}">${ps.map((p, i) => `<li><button type="button" data-go="${pg.findIndex(x => x.i === i) + 1}"><b class="en">${i + 1}</b><span class="serif ${p.zh ? "" : "un"}">${esc(p.zh || tidy(p.qs[0].t))}</span><small class="en">${esc(p.en)}</small></button></li>`).join("")}</ol>` : `<p class="serif" style="font-size:2.2rem">${plan ? "牌堆還沒有內容" : "讀取中…"}</p>`);
+    else {
+      const { p, i, k, n } = pg[at - 1], l = p.qs.slice(k * 4, k * 4 + 4);
+      h = `<div class="hd"><b class="no en">${i + 1}</b><h2>${esc(p.zh)}</h2><span class="en">${esc(p.en)}</span><span class="pg">${n > 1 ? `${k + 1} / ${n}` : ""}</span></div><div class="qa n${l.length}">${l.map(c => `<button type="button" data-q="${c.id}"><span class="z">${esc(tidy(c.t))}</span>${Q_EN[c.id] ? `<span class="e en">${esc(Q_EN[c.id])}</span>` : ""}</button>`).join("")}</div>`;
+    }
+  } else if (v === "end") {
+    const e = plan ? plan.end : { title: "", text: "" };
+    h = `<div class="fin"><div><div class="en sub">TELL ME WHY</div><h2>${esc(e.title.trim() || "結語")}</h2>${e.title.trim() ? "" : '<p class="en ce">Conclusion</p>'}${e.text.trim() ? `<p class="ct ${e.text.length > 110 ? "sm" : ""}">${esc(e.text.trim())}</p>` : ""}</div><div class="arch"></div></div>`;
   } else {
     const t = THEMES.find(x => x[0] === v), l = list(), pages = Math.max(1, Math.ceil(l.length / PER));
     page = Math.min(page, pages - 1);
@@ -108,36 +146,42 @@ function draw() {
   if (sig !== last) { last = sig; $("stage").innerHTML = h; }
   nav();
 }
-const show = k => { v = k; page = 0; $("zoom").hidden = true; draw(); if (k === "rank" && !rank) loadRank(); };
-const turn = d => { if (!$("zoom").hidden || v === "qr" || v === "rank") return; const n = Math.max(1, Math.ceil(list().length / PER)); page = Math.max(0, Math.min(n - 1, page + d)); draw(); };
+const show = k => { v = k; page = 0; at = 0; if (k === "qa" || k === "end") loadPlan(); $("zoom").hidden = true; draw(); if (k === "rank" && !rank) loadRank(); };
+const turn = d => {
+  if (!$("zoom").hidden || v === "qr" || v === "rank") return;
+  if (v === "qa") { if (at + d > pages().length) return show("end"); at = Math.max(0, at + d); return draw(); }
+  if (v === "end") { if (d < 0) { show("qa"); at = pages().length; draw(); } return; } const n = Math.max(1, Math.ceil(list().length / PER)); page = Math.max(0, Math.min(n - 1, page + d)); draw(); };
 const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.id === "zoom") b.hidden = true;
   else if (b.id === "fs") full();
   else if (b.dataset.v) show(b.dataset.v);
+  else if (b.dataset.go) { at = +b.dataset.go; draw(); }
+  else if (b.dataset.q) { const c = qs.get(b.dataset.q), z = $("zoom"); if (c) { z.className = c.t.length > 90 ? "long" : ""; z.dataset.id = ""; z.innerHTML = `<div class="t">${esc(c.t.replace(FILL, "").trim())}</div>${Q_EN[c.id] ? `<div class="en ze">${esc(Q_EN[c.id])}</div>` : ""}`; z.hidden = false; } }
   else if (b.dataset.p) turn(+b.dataset.p);
   else if (b.dataset.a) { const a = data.items.find(x => x.id === b.dataset.a); if (a) { const z = $("zoom"); z.className = isLong(a) ? "long" : ""; z.dataset.id = a.id; z.innerHTML = `<div class="q">${both(a)}</div><div class="t">${esc(a.text)}</div><div class="by">${by(a)}</div>`; z.hidden = false; } }
 });
 addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (/^[0-5]$/.test(e.key)) show(VIEWS[+e.key][0]);
+  if (/^[0-7]$/.test(e.key)) show(VIEWS[+e.key][0]);
   else if (e.key === "ArrowRight" || e.key === "PageDown") turn(1);
   else if (e.key === "ArrowLeft" || e.key === "PageUp") turn(-1);
   else if (e.key === "Escape") $("zoom").hidden = true;
   else if (e.key === "f" || e.key === "F") full();
 });
-const loadRank = () => fetch(API + "?action=summary&t=" + Date.now()).then(r => r.json()).then(d => { rank = d.cards; draw(); }).catch(() => setTimeout(loadRank, 4000));
+const loadRank = () => fetch(API + "?action=summary&t=" + Date.now()).then(r => r.json()).then(d => { rank = d.cards; qs = readCards(d); draw(); }).catch(() => setTimeout(loadRank, 4000));
+const loadPlan = () => fetch(API + "?action=outline&t=" + Date.now()).then(r => r.json()).then(d => { if (!d.piles) throw 0; plan = d; draw(); }).catch(() => { if (!plan) setTimeout(loadPlan, 4000); });
 const poll = async () => {
   try {
     const r = await fetch(API + "?action=screen&t=" + Date.now()); if (!r.ok) throw 0;
     data = await r.json(); off = false;
     // 放大中的回答如果被收回，就立刻關掉
-    const z = $("zoom"); if (!z.hidden && !data.items.some(a => a.id === z.dataset.id)) z.hidden = true;
+    const z = $("zoom"); if (!z.hidden && z.dataset.id && !data.items.some(a => a.id === z.dataset.id)) z.hidden = true;
   } catch (e) { off = true; }
   draw(); setTimeout(poll, 4000);
 };
-draw(); poll(); loadRank();
+draw(); poll(); loadRank(); loadPlan(); setInterval(loadPlan, 15000);
 </script>
 </body>
 </html>

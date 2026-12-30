@@ -42,6 +42,12 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr)}
 .card .by{font-size:13px;color:var(--soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cards .card{margin-bottom:10px}
 #cards .t{-webkit-line-clamp:4}
+.card em{font-style:normal;color:var(--red)}
+.endbox{margin-top:34px;border-top:1px solid var(--line);padding-top:20px;max-width:760px}
+.endbox input,.endbox textarea{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:16px}
+.endbox textarea{min-height:130px;resize:vertical;line-height:1.7}
+.endbox input:focus,.endbox textarea:focus{outline:none;border-color:var(--red)}
+.chk{display:flex;gap:10px;align-items:center;margin:0 0 16px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--red)}
 .pile{position:relative;border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;background:#13171a}
 .ph{display:flex;align-items:center;gap:10px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ph b{font-variant-numeric:lining-nums;font:500 32px/1 "Cormorant Garamond",serif;color:var(--red);flex:none;min-width:20px;font-variant-numeric:lining-nums}
@@ -106,12 +112,13 @@ select{background:var(--card);border:1px solid var(--line);border-radius:99px;mi
  <button type="button" class="pill" id="undo" disabled>復原上一步</button>
  <button type="button" class="pill" id="all">全部攤開</button>
 </header>
-<div id="clash" hidden><span>另一台裝置也改過牌堆，要保留哪一份？</span><button type="button" class="pill" id="mine">用這台的</button><button type="button" class="pill" id="theirs">用另一台的</button></div>
+<div id="clash" hidden><span>這台裝置和雲端的牌堆不一樣，要保留哪一份？</span><button type="button" class="pill" id="mine">用這台的</button><button type="button" class="pill" id="theirs">用雲端的</button></div>
 <main>
  <section id="tray"><h2>還沒分類 <span id="left"></span></h2><p>拖到另一張卡上就會疊成一堆。點一下看全文。手機請長按再拖。</p><div id="cards"></div></section>
- <section id="board"><h2>我的牌堆</h2><p class="lead">抓著牌堆拖曳，可以調整順序。</p><div id="piles"></div></section>
+ <section id="board"><h2>我的牌堆</h2><p class="lead">抓著牌堆拖曳，可以調整順序。投影畫面的「問題解答」會照這個順序，便利貼不會投影。</p><div id="piles"></div>
+  <div class="endbox"><h2>結尾頁</h2><p class="lead" style="margin:2px 0 0">會顯示在投影畫面的最後一頁，也可以留白。</p><input id="et" maxlength="60" aria-label="結尾標題" placeholder="標題（留白會顯示「結語」）"><textarea id="ex" maxlength="400" aria-label="結尾內容" placeholder="想留給大家的一段話"></textarea></div></section>
 </main>
-<dialog id="dlg" aria-labelledby="dt"><div id="dt"></div><div id="db"></div><div class="dr"><label for="to">放到</label><select id="to"></select><button type="button" class="pill" id="close">關閉</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div id="dt"></div><div id="db"></div><label class="chk"><input type="checkbox" id="offc">投影時不要顯示這張</label><div class="dr"><label for="to">放到</label><select id="to"></select><button type="button" class="pill" id="close">關閉</button></div></dialog>
 <script src="deck.js"></script>
 <script>
 "use strict";
@@ -121,36 +128,22 @@ try { key = decodeURIComponent(location.hash.slice(1)); if (key) localStorage.se
 if (location.hash) history.replaceState(null, "", location.pathname);
 const say = (t, bad) => { $("msg").textContent = t; $("msg").className = bad ? "bad" : ""; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const hash = s => { let a = 2166136261, b = 5381; for (const c of s) { const n = c.codePointAt(0); a = Math.imul(a ^ n, 16777619); b = Math.imul(b, 33) ^ n; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 
 /* ---------- 資料 ---------- */
 let cards = new Map();            // 問題卡（來自問卷，自動更新）
-let S = { rev: 0, dirty: false, piles: [] };   // 牌堆：{id,name,cards:[],notes:[{id,t}]}
+let S = { rev: 0, dirty: false, piles: [], end: { title: "", text: "" }, off: [] };   // 牌堆：{id,name,cards:[],notes:[{id,t}]}；off＝不投影的卡
 const open = new Set();
 const undo = [];
-try { const l = JSON.parse(localStorage.getItem("why-board") || "null"); if (l && Array.isArray(l.piles)) S = l; } catch (e) {}
+try { const l = JSON.parse(localStorage.getItem("why-board") || "null"); if (l && Array.isArray(l.piles)) S = { ...S, ...l }; } catch (e) {}
 const local = () => { try { localStorage.setItem("why-board", JSON.stringify(S)); } catch (e) {} };
 const shot = () => JSON.stringify(S.piles);
 const keep = s => { undo.push(s); if (undo.length > 60) undo.shift(); $("undo").disabled = false; };
 const pileOf = id => S.piles.find(p => p.cards.includes(id));
 const loose = () => { const used = new Set(S.piles.flatMap(p => p.cards)); return [...cards.values()].filter(c => !used.has(c.id)); };
 
-function readCards(d) {
-  const m = new Map(), tail = s => s.replace(/\s+/g, "").slice(-40);
-  const rows = [...d.items].reverse();
-  for (const i of rows) {
-    const t = i.t.trim(), id = hash(t);
-    // 同一個人在兩關寫了同一題，只留一張
-    if (i.src === "問點傳師" && tail(t).length === 40 && rows.some(x => x !== i && x.src !== i.src && x.nick === i.nick && tail(x.t) === tail(t))) continue;
-    const who = i.nick + (i.rank ? "・" + i.rank : "");
-    if (m.has(id)) m.get(id).who += "、" + who; else m.set(id, { id, t, who });
-  }
-  [...d.cards].sort((a, b) => b.yes / (b.yes + b.no || 1) - a.yes / (a.yes + a.no || 1)).forEach(c => m.set(hash(c.q), { id: hash(c.q), t: c.q, who: `滑卡・${c.yes + c.no} 人中有 ${c.yes} 人也想問` }));
-  return m;
-}
 
 /* ---------- 畫面 ---------- */
-const cardHtml = c => `<div class="card" role="button" tabindex="0" data-card="${c.id}"><div class="t">${esc(c.t)}</div><div class="by">${esc(c.who)}</div></div>`;
+const cardHtml = c => `<div class="card" role="button" tabindex="0" data-card="${c.id}"><div class="t">${esc(c.t)}</div><div class="by">${S.off.includes(c.id) ? "<em>不投影</em>　" : ""}${esc(c.who)}</div></div>`;
 const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; };
 function draw() {
   const l = loose();
@@ -163,6 +156,8 @@ function draw() {
       <div class="notes">${p.notes.map(n => `<div class="note" data-note="${n.id}"><textarea maxlength="2000" placeholder="我要怎麼回答……" aria-label="便利貼">${esc(n.t)}</textarea><button type="button" data-do="tear" aria-label="撕掉這張便利貼">×</button></div>`).join("")}</div>
       <div class="stack">${cs.map(cardHtml).join("") || '<p class="none">把卡片拖進來</p>'}</div></article>`;
   }).join("") + `<button type="button" id="new"><span><b>＋ 新的一堆</b>把卡片拖到這裡，或點一下</span></button>`;
+  if (document.activeElement !== $("et")) $("et").value = S.end.title;
+  if (document.activeElement !== $("ex")) $("ex").value = S.end.text;
   document.querySelectorAll(".note textarea").forEach(grow);
   $("undo").disabled = !undo.length;
   $("all").textContent = S.piles.length && S.piles.every(p => open.has(p.id)) ? "全部收合" : "全部攤開";
@@ -185,7 +180,7 @@ async function push(force) {
   if (!cards.size) { timer = setTimeout(push, 3000); return; }
   saving = true; const at = seq;
   try {
-    const r = await post({ action: "board", key, base: S.rev, force: force === true, piles: S.piles, table: table() });
+    const r = await post({ action: "board", key, base: S.rev, force: force === true, piles: S.piles, end: S.end, off: S.off, table: table() });
     if (r.denied) { key = ""; say("鑰匙不對，目前只存在這台裝置。請重新打開老師專用連結。", true); }
     else if (r.clash) { clash = r; $("clash").hidden = false; say("等你選擇要保留哪一份", true); }
     else if (r.ok) { S.rev = r.rev; if (seq === at) S.dirty = false; local(); clash = null; $("clash").hidden = true; say("已存到雲端 " + new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false })); }
@@ -194,6 +189,7 @@ async function push(force) {
   saving = false;
   if (key && !clash && S.dirty && seq !== at) { clearTimeout(timer); timer = setTimeout(push, 600); }
 }
+const same = (a, b) => { const f = l => JSON.stringify(l.map(p => [p.name, p.cards, p.notes.map(n => n.t).filter(Boolean)])); return f(a) === f(b); };
 async function pull() {
   if (!key) return say("只存在這台裝置。要同步到雲端，請用「老師專用連結」打開。", true);
   if (saving || clash) return;
@@ -204,15 +200,16 @@ async function pull() {
     if (!r.ok) throw 0;
     if (saving || seq !== at) return;
     if (r.rev !== S.rev) {
-      if (S.dirty && r.piles.length && JSON.stringify(r.piles) !== shot()) { clash = r; $("clash").hidden = false; return say("等你選擇要保留哪一份", true); }
+      if (S.dirty && same(r.piles, S.piles)) S.dirty = false;   // 內容一樣，直接用雲端的
+      if (S.dirty && r.piles.length) { clash = r; $("clash").hidden = false; return say("等你選擇要保留哪一份", true); }
       if (S.dirty) { S.rev = r.rev; local(); }
-      else { S = { rev: r.rev, dirty: false, piles: r.piles }; undo.length = 0; local(); draw(); }
+      else { S = { rev: r.rev, dirty: false, piles: r.piles, end: r.end, off: r.off }; undo.length = 0; local(); draw(); }
     }
     if (S.dirty) push(); else say("已和雲端同步");
   } catch (e) { say("連不上雲端，先存在這台裝置。", true); clearTimeout(timer); timer = setTimeout(pull, 6000); }
 }
-$("mine").onclick = () => { if (clash) { S.rev = clash.rev; push(true); } };
-$("theirs").onclick = () => { if (!clash) return; keep(shot()); S = { rev: clash.rev, dirty: false, piles: clash.piles }; clash = null; $("clash").hidden = true; local(); draw(); say("已換成另一台的版本"); };
+$("mine").onclick = () => { if (clash) { if (!S.end.title && !S.end.text) S.end = clash.end; if (!S.off.length) S.off = clash.off; S.rev = clash.rev; push(true); } };
+$("theirs").onclick = () => { if (!clash) return; keep(shot()); S = { rev: clash.rev, dirty: false, piles: clash.piles, end: clash.end, off: clash.off }; clash = null; $("clash").hidden = true; local(); draw(); say("已換成雲端的版本"); };
 const loadCards = async () => { try { const r = await fetch(API + "?action=summary&t=" + Date.now()); const m = readCards(await r.json()); const same = m.size === cards.size && [...m].every(([k, c]) => cards.has(k) && cards.get(k).who === c.who); cards = m; if (!same && !D && !document.activeElement.matches("input,textarea")) draw(); } catch (e) { if (!cards.size) { say("問題卡讀取失敗，重試中…", true); setTimeout(loadCards, 4000); } } };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !document.activeElement.matches("input,textarea")) { pull(); loadCards(); } });
 addEventListener("beforeunload", e => { if (key && S.dirty) e.preventDefault(); });
@@ -222,6 +219,8 @@ let before = null;
 document.addEventListener("focusin", e => { if (e.target.matches("[data-name],.note textarea")) before = shot(); });
 document.addEventListener("focusout", e => { if (before && e.target.matches("[data-name],.note textarea")) { if (before !== shot()) keep(before); before = null; } });
 document.addEventListener("input", e => {
+  if (e.target === $("et")) { S.end.title = e.target.value; return touch(); }
+  if (e.target === $("ex")) { S.end.text = e.target.value; return touch(); }
   const pe = e.target.closest("[data-pile]"); if (!pe) return;
   const p = S.piles.find(x => x.id === pe.dataset.pile); if (!p) return;
   if (e.target.matches("[data-name]")) p.name = e.target.value;
@@ -238,10 +237,12 @@ function show(id) {
   const c = cards.get(id); if (!c) return; shown = id;
   $("dt").textContent = c.t; $("db").textContent = c.who;
   const p = pileOf(id);
+  $("offc").checked = S.off.includes(id);
   $("to").innerHTML = `<option value="">還沒分類</option>` + S.piles.map((x, i) => `<option value="${x.id}" ${p === x ? "selected" : ""}>${i + 1}. ${esc(x.name || "未命名")}</option>`).join("") + `<option value="+">＋ 新的一堆</option>`;
   $("dlg").showModal();
 }
 $("to").onchange = e => { const v = e.target.value; let np; change(() => { take(shown); if (v === "+") np = newPile([shown]); else if (v) S.piles.find(p => p.id === v).cards.push(shown); }); $("dlg").close(); if (np) focusName(np.id); };
+$("offc").onchange = e => { S.off = S.off.filter(x => x !== shown); if (e.target.checked) S.off.push(shown); touch(); draw(); };
 $("close").onclick = () => $("dlg").close();
 $("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
 $("undo").onclick = () => { if (!undo.length) return; S.piles = JSON.parse(undo.pop()); touch(); draw(); };
