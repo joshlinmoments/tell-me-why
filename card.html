@@ -58,11 +58,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--red)}
 .fan:active i:nth-child(1){transform:rotate(-19deg)}.fan:active i:nth-child(3){transform:rotate(19deg)}
 .q{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px;animation:deal .5s ease both}
 .q small{display:block;color:var(--red);font-size:13px;margin-bottom:4px}
-.q span{font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.55}
+.q span{display:block;white-space:pre-line;font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.55}
 .q:nth-child(2){animation-delay:.12s}.q:nth-child(3){animation-delay:.24s}
 .q:active{border-color:var(--red);background:var(--tint)}
 @keyframes deal{from{opacity:0;transform:translateY(40px) rotate(-4deg)}}
-.ask{font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.55;margin:4px 0 18px;padding-left:16px;border-left:1px solid var(--red)}
+.meta span:first-child{flex:1;min-width:0}.meta #n{flex:none;margin:0 0 0 12px}
+.ask{white-space:pre-line;font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.55;margin:4px 0 18px;padding-left:16px;border-left:1px solid var(--red)}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);margin-top:6px}
 .err{color:var(--red);font-size:15px;margin:12px 0 0}
 .mine{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -75,7 +76,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--red)}
  <div class="top"><span class="en">TELL ME WHY</span><div class="prog" aria-hidden="true"><i id="pi"></i><b id="pb"></b></div><button type="button" class="lt" id="lt" hidden></button></div>
  <div id="view" aria-live="polite"></div>
 </main>
-<script src="deck.js?v=20261230c"></script>
+<script src="deck.js?v=20261230d"></script>
 <script>
 "use strict";
 const T = {

@@ -1,29 +1,39 @@
-/* 題庫：改題目只要改這裡。lv 1＝所有人，2＝義理／仁德（也會抽到 1），3＝智勇／小班長／講師 */
+/* 題庫：和投影上牌堆裡的問題一字不差，card 是牌堆裡那張卡的編號，英文用下面的 Q_EN。lv 1＝所有人，2＝義理／仁德（也會抽到 1），3＝智勇／小班長／講師 */
 const API = "https://script.google.com/macros/s/AKfycbzGjzZ_O1D9t1u0iq7P0hhJax7ufI27uA9o96dDS_AbTleV6UkIEjq2eRfKKOn4DfdebA/exec";
 const THEMES = [
-  ["a", "道場日常", "Life at the temple"],
-  ["b", "取捨", "Making choices"],
-  ["c", "人", "People"],
-  ["d", "仙佛", "The divine"]
+  ["1", "本性", "Human nature"],
+  ["2", "相信/堅持", "Belief and perseverance"],
+  ["3", "感受", "What we feel"],
+  ["4", "道心道志", "Heart and resolve for the Tao"],
+  ["5", "聖凡", "Temple and daily life"],
+  ["6", "人事", "People and relationships"],
+  ["7", "吃素", "Being vegetarian"],
+  ["8", "仙佛", "Buddhas and Immortals"]
 ];
 const DECK = [
-  { id: "a3", lv: 1, zh: "朋友問你「心好就好，為什麼要吃素？」，你會怎麼說？", en: "A friend asks, \"If my heart is good, why be vegetarian?\" What would you say?" },
-  { id: "a4", lv: 1, zh: "為什麼佛堂裡的大家都慈眉善目的？", en: "Why does everyone at the temple look so kind?" },
-  { id: "c1", lv: 1, zh: "人性本善，還是本惡？", en: "Are people born good, or born bad?" },
-  { id: "d2", lv: 1, zh: "為什麼有人能夠這麼相信一個宗教？", en: "How can someone believe in a religion so deeply?" },
-
-  { id: "b1", lv: 1, zh: "辦活動出錢又出力，為什麼大家還是願意？", en: "Running events takes money and effort. Why are people still willing to help?" },
-  { id: "c3", lv: 2, zh: "求了道、也懂善言善行，為什麼有時還是會對家人說話帶刺？", en: "We've received the Tao and know about kind words. Why do we still sometimes speak sharply to family?" },
-  { id: "d3", lv: 1, zh: "仙佛怎麼知道每個人在想什麼？", en: "How do the Buddhas and Immortals know what everyone is thinking?" },
-
-  { id: "b2", lv: 3, zh: "工作、家人和佛堂，時間不夠時怎麼取捨？", en: "Work, family and the temple: how do you choose when there isn't enough time?" },
-  { id: "b3", lv: 3, zh: "沒辦法常來佛堂，是不是道心不夠？", en: "If I can't come often, does it mean my heart for the Tao isn't strong enough?" },
-  { id: "b4", lv: 3, zh: "課都有上，但行功了愿做得少，以後會不會被一筆一筆清算？", en: "I attend the classes but do little service. Will I be held to account for it one day?" },
-  { id: "b5", lv: 3, zh: "什麼都答應，會不會變成濫好人？該怎麼選擇？", en: "If I say yes to everything, will people take me for granted? How should I choose?" },
-  { id: "c4", lv: 3, zh: "都在修道了，為什麼還是會有摩擦和小團體？", en: "We're all cultivating the Tao, so why are there still conflicts and cliques?" },
-  { id: "c5", lv: 3, zh: "合作的夥伴不積極，讓你很想生氣，怎麼辦？", en: "Your teammate isn't pulling their weight and you want to get angry. What do you do?" },
-  { id: "d4", lv: 3, zh: "感受不到仙佛在身邊，要怎麼相信？", en: "If you can't feel the Buddhas and Immortals near you, how do you believe?" },
-  { id: "d5", lv: 3, zh: "假如有一天仙佛不再臨壇，要怎麼堅持下去？", en: "If one day the Buddhas and Immortals no longer came to speak to us, how would you keep going?" }
+  { id: "1a", card: "k2gpfg9rbbq", lv: 1, zh: "人性本善還是本惡" },
+  { id: "2a", card: "d9k4jcullv1k", lv: 3, zh: "仙佛臨壇\n假如有一天仙佛不來了 要如何繼續堅持下去" },
+  { id: "2b", card: "x0re95yw4ohf", lv: 1, zh: "為何能夠如此相信某個宗教？" },
+  { id: "3a", card: "glu1iz14d5n71", lv: 3, zh: "每次仙佛臨壇的時候，都會覺得很像假的，因為沒有感受到仙佛在身邊的感覺，但這卻又是真真實實假不了的，直到看到三才比著仙佛的手勢，才真真切切相信" },
+  { id: "3b", card: "g6w1gm1j78su4", lv: 2, zh: "為什麼使用三寶和叩首可以讓自己更清明，常常說都在拜自己的自性佛，但其實沒甚麼感受，只知道前輩這麼說，何謂明心見性?" },
+  { id: "3c", card: "wkw4413v15ij", lv: 1, zh: "為什麼大家都慈眉善目的？" },
+  { id: "4a", card: "1v7j09s53dzhi", lv: 3, zh: "所謂的\"退志\"到底是什麼？不想去佛堂、忘記三寶、討厭道場、不再出現在佛堂算退志嗎？如果一個人雖然不在佛堂出現，他可能不喜歡佛堂這個地方，也不願意和大家一起上課。但他卻依然相信仙佛，那這算退志嗎？" },
+  { id: "4b", card: "1h3g2re1w103ia", lv: 3, zh: "我都有認真來上進階班和班期，但在行功了愿這方面卻做得比較少。\n不知道以後回理天，會不會被一筆一筆清算我的偷懶\n也不是不想做，只是自己能力所及，能做的也有限。" },
+  { id: "4c", card: "16q5y2ufoqdoq", lv: 3, zh: "如果我沒辦法一直來，會不會被說道心不夠？" },
+  { id: "5a", card: "9jbcls1e67ve2", lv: 3, zh: "工作為重，還是佛堂為重？養不活自己還要堅持嗎？" },
+  { id: "5b", card: "up9h111i67805", lv: 3, zh: "要怎麼在道務跟自己的生活中做取捨呢？\n好像來者不拒的人會被當成濫好人，但這些也是一個學習成長的機會，雖然可能會多花時間和精力，要怎麼在這些事情中做選擇呢" },
+  { id: "5c", card: "1k1vmjnjogmi5", lv: 3, zh: "既然來佛堂是為了幫助眾生，但我一直都在佛堂，反而沒有時間去照顧到我的家人，他們也是眾生，但我把時間花在其他的眾生身上，反而忽略他們，有什麼好方法可以兼顧兩邊嗎" },
+  { id: "5d", card: "12asv8u1adxmri", lv: 1, zh: "這麼多要辦的活動，有時候還要繳錢，為甚麼大家還是願意來幫忙? 出錢又出力?" },
+  { id: "6a", card: "1662sl4vj1q82", lv: 2, zh: "明明都求道了，也知道善言善行，但還是會有人說話帶刺、自我中心的對待家人。" },
+  { id: "6b", card: "1cbo47d18wava5", lv: 3, zh: "為什麼在道場那麼久，裡面的人還是有很多的自私自利、自滿、懶散、謾罵、看不起、講壞話、小團體之類的事情呢？難道不該大家一起同心嗎？\n（我自己想法是，可能是人還是人，總是會有這些考驗，目的就是要借事煉心的）\n但難道沒有什麼辦法可以減少這種互相攻擊的情況嗎" },
+  { id: "6c", card: "1gnbfqs1rthuas", lv: 2, zh: "家人的觀點一直卡住，想協助但沒有方向；舊物捨不得丟棄，偏偏那些是我不要的、已經不建議使用的物品（穿了多年磨平的舊鞋、洗爛泛黃的衣服）。" },
+  { id: "6d", card: "hfj9qk1ady7u0", lv: 3, zh: "如果因為一個人真的很不想參與佛堂的事 也不想被講成看人修 因為那人就真的很討厭 我不理他他還一直來嗆我" },
+  { id: "6e", card: "4iv3p7yjw0ld", lv: 3, zh: "有時候很想要對夥伴生氣怎麼辦? 或是我們是合作的關係，但對方很不積極。我可以用什麼樣的方法或是態度?" },
+  { id: "7a", card: "vbxlvmohr6f8", lv: 1, zh: "為什麼要吃素？為什麼要清口？要怎麼跟別人解釋？" },
+  { id: "7b", card: "1uyrexm1ssherq", lv: 2, zh: "為什麼沒有清口進階班上到一定程度就不能升班了，為什麼有些班期一定要清口了才能上" },
+  { id: "8a", card: "qls2j51spns0r", lv: 1, zh: "仙佛怎麼知道每個人在想什麼？" },
+  { id: "8b", card: "aq43o0smkvuw", lv: 2, zh: "為什麼法律主叫法律主" },
+  { id: "8c", card: "3v6wt19fygxj", lv: 3, zh: "懺悔時，懺悔自述的最後是俯伏千叩，可是只有叩五百叩首，那俯伏千叩是只這個叩首嗎？還是怎麼解釋俯伏千叩？" }
 ];
 const post = body => fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -63,6 +73,7 @@ const Q_EN = {
   "1tiquhc8ql0l": "Why does the Tao community keep asking people to make vows?",
   "hapcs16hn5rg": "My family has stereotypes about the Tao community. How do I bring it up?"
 };
+DECK.forEach(d => { d.en = Q_EN[d.card]; });
 const NAME_EN = { "道氣": "The spirit of the Tao", "道心": "A heart for the Tao", "相信/堅持": "Belief and perseverance", "道心道志": "Heart and resolve for the Tao", "道學": "Teachings of the Tao", "進階": "Moving forward", "聖凡": "Temple and daily life", "相信": "Belief", "本性": "Human nature", "感受": "What we feel", "吃素": "Being vegetarian", "功德": "Merit", "仙佛": "Buddhas and Immortals", "人事": "People and relationships", "上課": "Taking classes" };
 /* 問卷原始問題 → 問題卡（牌堆整理頁和投影畫面共用） */
 const hash = s => { let a = 2166136261, b = 5381; for (const c of s) { const n = c.codePointAt(0); a = Math.imul(a ^ n, 16777619); b = Math.imul(b, 33) ^ n; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
