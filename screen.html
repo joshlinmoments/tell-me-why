@@ -200,6 +200,7 @@ function draw() {
   const sig = v + step + "|" + h;
   if (sig !== last) {
     last = sig; $("stage").innerHTML = h;
+    document.querySelectorAll(".a .t").forEach(t => { for (let z = parseFloat(getComputedStyle(t).fontSize) / rem(); z > 1.4 && t.scrollHeight > t.clientHeight + 1; z -= .1) t.style.fontSize = z + "rem"; });
     let i = 0;   // 只有新出現的回答才有動畫
     document.querySelectorAll(".a").forEach(el => { if (!seen.has(el.dataset.a)) { el.classList.add("new"); el.style.animationDelay = i++ * .12 + "s"; seen.add(el.dataset.a); } });
   }
