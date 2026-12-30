@@ -159,9 +159,9 @@ nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0
 #over .big{width:58rem;margin-top:20rem;--sf:4.6rem}
 #over .letter{width:88rem;height:60rem;background:#faf5ea linear-gradient(100deg,rgba(150,120,70,.07),transparent 30%,transparent 70%,rgba(150,120,70,.08));color:#25221c;padding:4.4rem 9rem;overflow:auto;outline:none;box-shadow:0 3rem 6rem -1rem #000;display:flex;flex-direction:column;border-left:.3rem solid #b93527}
 #over .letter h2{font-size:3.6rem;letter-spacing:.08em;margin:auto 0 0}
-#over .letter p.en.ce{font-size:2.4rem;color:#4d483d;margin-bottom:auto}
+#over .letter p.en.ce{font-size:2rem;color:#4d483d;margin-bottom:auto}
 #over .letter div{font-family:"Noto Serif TC",serif;line-height:1.8;margin:2rem 0 auto}
-#over .letter p.en{font-size:.86em;line-height:1.5;color:#3d392f}#over .letter div p+p{margin-top:.7em}
+#over .letter p.en{font-size:.66em;line-height:1.5;color:#3d392f}#over .letter p.by{font-size:.66em;line-height:1.5;color:#8d2a1e;text-align:right;letter-spacing:.06em}#over .letter p.by.en{font-size:.52em;letter-spacing:0}#over .letter div p.by+p.by{margin-top:.1em}#over .letter div p:not(.by)+p.by{margin-top:1.3em}#over .letter div p+p{margin-top:.7em}
 #over .letter{position:relative;cursor:pointer}#over .letter .pn{position:absolute;right:3rem;bottom:2rem;font-size:1.7rem;color:#6d6656}
 #over .letter p{min-height:1em;overflow-wrap:anywhere}
 .drop #table::after{content:"放開就會把照片放到桌上";position:absolute;inset:2rem;border:.3rem dashed var(--red);border-radius:2rem;display:grid;place-items:center;font-size:3rem;background:rgba(15,18,20,.85);z-index:30}
@@ -358,7 +358,7 @@ let lp = 0;
 const leaves = () => (plan ? plan.end.text : "").split(/^\s*-{3,}\s*$/m).map(x => x.trim()).filter(Boolean);
 function leaf(i, d = 0) {
   const o = $("over"), t = plan ? plan.end.title.trim() : "", ls = leaves(), tx = ls[i] || ""; lp = i;
-  o.innerHTML = `<div class="letter" tabindex="0"><h2>${esc(t || "結語")}</h2>${t ? "" : '<p class="en ce">Conclusion</p>'}${tx ? `<div>${tx.split("\n").map(l => `<p${/[a-z]/i.test(l) && !/[\u3400-\u9fff]/.test(l) ? ' class="en"' : ""}>${esc(l)}</p>`).join("")}</div>` : ""}${ls.length > 1 ? `<span class="pn en">${i + 1} / ${ls.length}</span>` : ""}</div>`;
+  o.innerHTML = `<div class="letter" tabindex="0"><h2>${esc(t || "結語")}</h2>${t ? "" : '<p class="en ce">Conclusion</p>'}${tx ? `<div>${tx.split("\n").map(l => `<p class="${/[a-z]/i.test(l) && !/[\u3400-\u9fff]/.test(l) ? "en" : ""}${/^——/.test(l) ? " by" : ""}">${esc(l.replace(/^——/, ""))}</p>`).join("")}</div>` : ""}${ls.length > 1 ? `<span class="pn en">${i + 1} / ${ls.length}</span>` : ""}</div>`;
   const L = o.firstChild, bd = L.querySelector("div");
   if (bd) for (let z = 3.2; z >= 1.8; z -= .1) { bd.style.fontSize = z + "rem"; if (L.scrollHeight <= L.clientHeight) break; }
   L.focus({ preventScroll: true });
