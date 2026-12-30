@@ -94,7 +94,7 @@ nav .r{margin-left:auto}
 <div id="stage"></div>
 <button type="button" id="zoom" hidden></button>
 <nav id="nav"></nav>
-<script src="deck.js?v=20261230"></script>
+<script src="deck.js?v=20261230b"></script>
 <script>
 "use strict";
 const PER = 4;
@@ -113,7 +113,7 @@ const both = a => { const d = DECK.find(x => x.id === a.qid); return d ? `${esc(
 const FILL = /^(我其實有點(不敢|想)問的是|我一直覺得很神奇的是|每次在佛堂，我都偷偷在想|就想問第二關想出來的問題)[…，：。.\s]*/;
 const tidy = t => t.replace(FILL, "").replace(/\s*\n\s*/g, "，").replace(/([，。？！…?!：])，/g, "$1").trim();
 const piles = () => (plan ? plan.piles : []).map(p => { const m = p.name.trim().match(/^(.*?)\s*[\/／]\s*([\x20-\x7e]*[A-Za-z][\x20-\x7e]*)$/), zh = m ? m[1] : p.name.trim(); return { id: p.id, zh, en: m ? m[2] : NAME_EN[zh] || "", qs: p.cards.map(c => qs.get(c)).filter(Boolean) }; }).filter(p => p.qs.length);
-const pages = () => piles().flatMap((p, i) => Array.from({ length: Math.ceil(p.qs.length / 4) }, (_, k) => ({ p, i, k, n: Math.ceil(p.qs.length / 4) })));
+const pages = () => piles().flatMap((p, i) => { const n = Math.ceil(p.qs.length / 4), per = Math.ceil(p.qs.length / n); return Array.from({ length: n }, (_, k) => ({ p, i, k, n, per })); });
 const by = a => esc(a.nick) + (a.rank ? " · " + esc(a.rank) : "");
 function draw() {
   let h = "";
@@ -128,7 +128,7 @@ function draw() {
     const ps = piles(), pg = pages(); at = Math.min(at, pg.length);
     if (!at) h = `<div class="hd"><h2>問題解答</h2><span class="en">Your questions</span></div>` + (ps.length ? `<ol class="toc ${ps.length > 14 ? "many" : ""}" style="--r:${Math.ceil(ps.length / 2)}">${ps.map((p, i) => `<li><button type="button" data-go="${pg.findIndex(x => x.i === i) + 1}"><b class="en">${i + 1}</b><span class="serif ${p.zh ? "" : "un"}">${esc(p.zh || tidy(p.qs[0].t))}</span><small class="en">${esc(p.en)}</small></button></li>`).join("")}</ol>` : `<p class="serif" style="font-size:2.2rem">${plan ? "牌堆還沒有內容" : "讀取中…"}</p>`);
     else {
-      const { p, i, k, n } = pg[at - 1], l = p.qs.slice(k * 4, k * 4 + 4);
+      const { p, i, k, n, per } = pg[at - 1], l = p.qs.slice(k * per, k * per + per);
       h = `<div class="hd"><b class="no en">${i + 1}</b><h2>${esc(p.zh)}</h2><span class="en">${esc(p.en)}</span><span class="pg">${n > 1 ? `${k + 1} / ${n}` : ""}</span></div><div class="qa n${l.length}">${l.map(c => `<button type="button" data-q="${c.id}"><span class="z">${esc(tidy(c.t))}</span>${Q_EN[c.id] ? `<span class="e en">${esc(Q_EN[c.id])}</span>` : ""}</button>`).join("")}</div>`;
     }
   } else if (v === "end") {

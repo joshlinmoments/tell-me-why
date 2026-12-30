@@ -73,6 +73,8 @@ const Q_EN = {
 const NAME_EN = { "道氣": "The spirit of the Tao", "道心": "A heart for the Tao", "相信/堅持": "Belief and perseverance", "道心道志": "Heart and resolve for the Tao", "道學": "Teachings of the Tao", "進階": "Moving forward", "聖凡": "Temple and daily life", "相信": "Belief", "本性": "Human nature", "感受": "What we feel", "吃素": "Being vegetarian", "功德": "Merit", "仙佛": "Buddhas and Immortals", "人事": "People and relationships", "上課": "Taking classes" };
 /* 問卷原始問題 → 問題卡（牌堆整理頁和投影畫面共用） */
 const hash = s => { let a = 2166136261, b = 5381; for (const c of s) { const n = c.codePointAt(0); a = Math.imul(a ^ n, 16777619); b = Math.imul(b, 33) ^ n; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+// 顯示時的文字修改（試算表裡的原文不變）
+const shown_ = t => t.replace("對賢德的夥伴", "對夥伴");
 function readCards(d) {
   const m = new Map(), tail = s => s.replace(/\s+/g, "").slice(-40);
   const rows = [...d.items].reverse();
@@ -81,7 +83,7 @@ function readCards(d) {
     // 同一個人在兩關寫了同一題，只留一張
     if (i.src === "問點傳師" && tail(t).length === 40 && rows.some(x => x !== i && x.src !== i.src && x.nick === i.nick && tail(x.t) === tail(t))) continue;
     const who = i.nick + (i.rank ? "・" + i.rank : "");
-    if (m.has(id)) m.get(id).who += "、" + who; else m.set(id, { id, t, who });
+    if (m.has(id)) m.get(id).who += "、" + who; else m.set(id, { id, t: shown_(t), who });
   }
   [...d.cards].sort((a, b) => b.yes / (b.yes + b.no || 1) - a.yes / (a.yes + a.no || 1)).forEach(c => m.set(hash(c.q), { id: hash(c.q), t: c.q, who: `滑卡・${c.yes + c.no} 人中有 ${c.yes} 人也想問` }));
   return m;
