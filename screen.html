@@ -61,18 +61,19 @@ body:not(.home) .clouds{opacity:.16}
 #zoom.long .t{font-size:3.1rem}
 #zoom .q .en{color:var(--eng);font-size:2.7rem}#zoom.eng .t{font-family:var(--ef);font-weight:500;line-height:1.4}
 #zoom .by{font-size:2rem;color:var(--soft);margin-top:2.4rem}
-nav{position:fixed;left:0;right:0;bottom:0;height:5rem;border-top:1px solid var(--line);padding:0 6rem;display:flex;align-items:center;gap:.6rem;font-size:1.35rem;color:var(--soft)}
-nav button{padding:.5rem 1.4rem;border-radius:2rem;border:1px solid transparent}
-nav button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
-nav .r{margin-left:auto}
-.off{color:var(--red)}
+nav{position:fixed;left:4.4rem;bottom:.6rem;height:3.6rem;display:flex;align-items:center;z-index:6}
+nav button{width:3.4rem;height:3.6rem;display:grid;place-items:center}
+nav button::before{content:"";width:1.1rem;height:1.1rem;border-radius:50%;background:#4a5259;transition:background .3s,box-shadow .3s}
+nav button:hover::before{background:var(--soft)}
+nav button[aria-pressed=true]::before{background:var(--red);box-shadow:0 0 1.2rem rgba(238,122,104,.75)}
+nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0 .2rem var(--red)}
 
 .a.new{animation:land .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes land{from{opacity:0;transform:translateY(5rem) rotate(-2deg) scale(.94)}}
 .chips{display:flex;gap:.8rem;margin-left:auto;font-size:1.5rem;color:var(--soft)}
 .chips button{border:1px solid var(--line);border-radius:3rem;padding:.4rem 1.6rem}
 .chips button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
-.hd .pg{margin-left:0}
+.hd .pg{margin-left:0}.hd .back{border:1px solid var(--line);border-radius:3rem;padding:.4rem 1.6rem;font-size:1.5rem;color:var(--soft)}
 .wait{flex:1;display:grid;place-content:center;text-align:center;font-size:3.4rem}.wait small{display:block;font-size:2rem;color:var(--soft);margin-top:.6rem}
 /* 前言 */
 .pre{flex:1;display:grid;align-content:center;position:relative}
@@ -84,7 +85,7 @@ nav .r{margin-left:auto}
 @keyframes rise{from{opacity:0;transform:translateY(2rem)}}
 .late{position:absolute;right:0;bottom:1rem;text-align:center;font-size:1.4rem;color:var(--soft)}.late img{display:block;width:14rem;height:14rem;border-radius:1rem;background:#fff;padding:.8rem;image-rendering:pixelated;margin-bottom:.5rem}
 /* 桌面 */
-#table{position:absolute;left:50%;top:0;width:120rem;height:62.5rem;margin-left:-60rem;perspective:220rem}
+#table{position:absolute;left:50%;top:max(0px,calc((100% - 62.5rem)/2));width:120rem;height:62.5rem;margin-left:-60rem;perspective:220rem}
 #table .tt{position:absolute;left:6rem;top:2.6rem;display:flex;align-items:baseline;gap:1.4rem}
 #table .tt h2{font-size:3.4rem;letter-spacing:.08em}#table .tt .en{font-size:2.4rem;color:var(--eng)}#table .tt b{font:500 4rem/1 "Cormorant Garamond",serif;color:var(--red);font-variant-numeric:lining-nums}
 .act{position:absolute;right:6rem;top:2.8rem;display:flex;gap:.8rem;font-size:1.4rem;color:var(--soft)}
@@ -101,6 +102,7 @@ nav .r{margin-left:auto}
 .pile .st b{position:absolute;left:0;right:0;bottom:1.2rem;font:500 4.6rem/1 "Cormorant Garamond",serif;color:#f1eee7;font-variant-numeric:lining-nums;text-shadow:0 .2rem 1rem #000}
 .pile .nm{display:block;font-family:"Noto Serif TC",serif;font-size:2.3rem;line-height:1.3;margin-top:1.3rem;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pile .en{display:block;font-size:1.8rem;color:var(--eng);line-height:1.2;text-wrap:balance}
+.pile.ans i{background:#2a1f1f;border-color:#8a5148}.pile.ans .st b{font:400 5rem/1 "Noto Serif TC",serif;color:var(--red);bottom:auto;top:calc(50% - 2.5rem)}
 .pile.done .st{opacity:.42}.pile.done .nm{color:var(--soft)}
 .card:not(.hold):hover{translate:0 -.8rem}.card{transition:translate .3s,opacity .4s}.card.read{opacity:.5}.card.read:hover{opacity:1}
 .ft{position:absolute;inset:0;box-shadow:0 1.6rem 3rem -1.2rem #000;background:var(--card);border:1px solid #4a535a;border-radius:1.6rem;padding:1.4rem 1.9rem;display:flex;flex-direction:column;justify-content:center;gap:.9rem;text-align:start}
@@ -137,8 +139,10 @@ nav .r{margin-left:auto}
 #over .big{width:58rem;margin-top:20rem;--sf:4.6rem}
 #over .letter{width:88rem;height:60rem;background:#faf5ea linear-gradient(100deg,rgba(150,120,70,.07),transparent 30%,transparent 70%,rgba(150,120,70,.08));color:#25221c;padding:4.4rem 9rem;overflow:auto;outline:none;box-shadow:0 3rem 6rem -1rem #000;display:flex;flex-direction:column;border-left:.3rem solid #b93527}
 #over .letter h2{font-size:3.6rem;letter-spacing:.08em;margin:auto 0 0}
-#over .letter .ce{font-size:2.4rem;color:#4d483d;margin-bottom:auto}
+#over .letter p.en.ce{font-size:2.4rem;color:#4d483d;margin-bottom:auto}
 #over .letter div{font-family:"Noto Serif TC",serif;line-height:1.8;margin:2rem 0 auto}
+#over .letter p.en{font-size:.86em;line-height:1.5;color:#3d392f}#over .letter div p+p{margin-top:.7em}
+#over .letter{position:relative;cursor:pointer}#over .letter .pn{position:absolute;right:3rem;bottom:2rem;font-size:1.7rem;color:#6d6656}
 #over .letter p{min-height:1em;overflow-wrap:anywhere}
 .drop #table::after{content:"放開就會把照片放到桌上";position:absolute;inset:2rem;border:.3rem dashed var(--red);border-radius:2rem;display:grid;place-items:center;font-size:3rem;background:rgba(15,18,20,.85);z-index:30}
 #toast{position:fixed;left:50%;bottom:7rem;translate:-50% 0;background:var(--ink);color:var(--bg);font-size:1.7rem;border-radius:3rem;padding:.8rem 2.4rem;z-index:40}#toast[hidden]{display:none}
@@ -158,14 +162,14 @@ nav .r{margin-left:auto}
 <script>
 "use strict";
 const PER = 6;
-const VIEWS = [["qr", "抽卡"], ["intro", "前言"], ["all", "大家的回答"], ["qa", "問題解答"]];
+const VIEWS = [["qr", "抽卡"], ["intro", "前言"], ["qa", "桌面"]];
 let v = "qr", page = 0, tab = "", step = 0, data = { total: 0, items: [] }, rank = null, off = false, last = "", lastNav = "", plan = null, qs = new Map();
 const seen = new Set();
 const $ = id => document.getElementById(id);
 const nav = () => {
-  const h = VIEWS.map(([k, t], i) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${i} ${t}</button>`).join("")
-    + `<span class="r">${off ? '<span class="off">連線中斷，重試中</span>' : ""}</span><button type="button" data-p="-1" aria-label="上一頁">←</button><button type="button" data-p="1" aria-label="下一頁">→</button><button type="button" id="fs">全螢幕 F</button>`;
+  const on = v === "all" ? "qa" : v, h = VIEWS.map(([k, t]) => `<button type="button" data-v="${k}" aria-label="${t}" aria-pressed="${k === on}"></button>`).join("");
   if (h !== lastNav) { lastNav = h; $("nav").innerHTML = h; }
+  $("nav").classList.toggle("off", off);
 };
 const list = () => tab ? data.items.filter(a => (a.qid || "")[0] === tab) : data.items;
 const isLong = a => a.text.length > (a.lang === "English" ? 120 : 52);
@@ -192,10 +196,10 @@ function draw() {
   } else {
     const l = list(), n = Math.max(1, Math.ceil(l.length / PER));
     page = Math.min(page, n - 1);
-    h = `<div class="hd"><h2>大家的回答</h2><span class="en">What we said</span><span class="chips"><button type="button" data-tab="" aria-pressed="${!tab}">全部 ${data.items.length}</button>${THEMES.map(t => `<button type="button" data-tab="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]} ${data.items.filter(a => (a.qid || "")[0] === t[0]).length}</button>`).join("")}</span><span class="pg">${n > 1 ? `${page + 1} / ${n}` : ""}</span></div>`;
+    h = `<div class="hd"><h2>大家的回答</h2><span class="en">What we said</span><span class="chips"><button type="button" data-tab="" aria-pressed="${!tab}">全部 ${data.items.length}</button>${THEMES.map(t => `<button type="button" data-tab="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]} ${data.items.filter(a => (a.qid || "")[0] === t[0]).length}</button>`).join("")}</span><button type="button" class="back" data-v="qa">回到桌面</button><span class="pg">${n > 1 ? `${page + 1} / ${n}` : ""}</span></div>`;
     const now = l.slice(page * PER, page * PER + PER);
     h += now.length ? `<div class="grid ${now.length === 1 ? "one" : ""}">${now.map(a => `<button type="button" class="a ${isLong(a) ? "long" : ""} ${a.lang === "English" ? "eng" : ""}" data-a="${esc(a.id)}"><div class="q">${ask(a)}</div><div class="t">${esc(a.text)}</div><div class="by">${by(a)}</div></button>`).join("")}</div>`
-      : `<div class="wait serif">等大家的回答<small>已收到 ${data.total} 則</small></div>`;
+      : `<div class="wait serif">${tab && data.items.length ? "這個主題還沒有回答" : "等大家的回答"}<small class="en">${tab && data.items.length ? "Nothing here yet" : "Waiting for your answers"}</small></div>`;
   }
   const sig = v + step + "|" + h;
   if (sig !== last) {
@@ -209,8 +213,8 @@ function draw() {
 
 /* ---------- 問題解答：可以親手操作的桌面 ---------- */
 let mem = { pos: {}, done: [] };
-try { mem = { ...mem, ...JSON.parse(localStorage.getItem("why-table") || "{}") }; } catch (e) {}
-const saveMem = () => { try { localStorage.setItem("why-table", JSON.stringify(mem)); } catch (e) {} };
+try { mem = { ...mem, ...JSON.parse(localStorage.getItem("why-table2") || "{}") }; } catch (e) {}
+const saveMem = () => { try { localStorage.setItem("why-table2", JSON.stringify(mem)); } catch (e) {} };
 let cur = null, focus = null, letter = false, tsig = "", photos = [], hold = null, busy = false;
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -228,11 +232,12 @@ function table(force) {
   const ps = piles(); if (cur && !pileNow()) cur = null;
   let h = "";
   if (!cur) {
-    const n = ps.length, cols = n <= 8 ? 4 : n <= 10 ? 5 : Math.ceil(n / 2), cw = (photos.some(x => !x.pile) ? 84 : 110) / cols, w = Math.min(13, cw * .72), rows = Math.max(1, Math.ceil(n / cols)), rh = 53 / Math.max(2, rows);
-    h = `<div class="tt"><h2>問題解答</h2><span class="en">Your questions</span></div><div class="act"><button type="button" data-t="photo">＋ 照片</button><button type="button" data-t="tidy">重新擺好</button></div>`;
+    const n = ps.length + 1, cols = n <= 8 ? 4 : n <= 10 ? 5 : Math.ceil(n / 2), cw = (photos.some(x => !x.pile) ? 84 : 110) / cols, w = Math.min(13, cw * .72), rows = Math.max(1, Math.ceil(n / cols)), rh = 53 / Math.max(2, rows);
+    h = `<div class="tt"><h2>道場的十萬個為什麼</h2><span class="en">Tell Me Why</span></div><div class="act"><button type="button" data-t="photo">＋ 照片</button><button type="button" data-t="tidy">重新擺好</button></div>`;
     if (!plan || !qs.size) h += `<div class="wait serif" style="height:100%">讀取中…</div>`;
-    h += ps.map((p, i) => { const done = things(p).every(t => isDone(t.k)), k = "s:" + p.id;
-      return `<div class="it pile ${done ? "done" : ""}" role="button" tabindex="0" data-k="${k}" ${box(k, 5 + (i % cols) * cw, 9.5 + Math.floor(i / cols) * rh, cw - 1)}><span class="st" style="width:${w}rem;height:${w * 1.3}rem"><i></i><i></i><i></i><b>${i + 1}</b></span><span class="nm">${esc(p.zh || tidy(p.qs[0].t))}</span><span class="en">${esc(p.en)}</span></div>`; }).join("");
+    const cell = (id, name, en, mark, i, done, extra = "") => `<div class="it pile ${extra} ${done ? "done" : ""}" role="button" tabindex="0" data-k="s:${id}" ${box("s:" + id, 5 + (i % cols) * cw, 9.5 + Math.floor(i / cols) * rh, cw - 1)}><span class="st" style="width:${w}rem;height:${w * 1.3}rem"><i></i><i></i><i></i><b>${mark}</b></span><span class="nm">${esc(name)}</span><span class="en">${esc(en)}</span></div>`;
+    h += cell("ans", "大家的回答", "What we said", "答", 0, isDone("ans"), "ans");
+    h += ps.map((p, i) => { return cell(p.id, p.zh || tidy(p.qs[0].t), p.en, i + 1, i + 1, things(p).every(t => isDone(t.k))); }).join("");
     h += photos.filter(x => !x.pile).map((x, i) => photoHtml(x, 92 + (i % 2) * 9.5, 9 + (i % 6) * 4.4, 14, 12, tilt(i))).join("");
   } else {
     const i = ps.findIndex(x => x.id === cur), p = ps[i], l = things(p), n = l.length, rows = n > 4 ? 2 : 1, cols = Math.ceil(n / rows), gap = 2.4, H = rows === 2 ? 23.5 : 38, w = Math.min(rows === 2 ? 26 : 29, (108 - gap * (cols - 1)) / cols);
@@ -251,6 +256,7 @@ const byKey = k => els().find(e => e.dataset.k === k);
 const mid = r => [r.left + r.width / 2, r.top + r.height / 2];
 let from = null;
 function openPile(id) {
+  if (id === "ans") { if (busy) return; if (!isDone("ans")) { mem.done.push("ans"); saveMem(); } seen.clear(); tab = ""; page = 0; v = "all"; return draw(); }
   const el = byKey("s:" + id); if (busy || !el) return;
   const c = mid(el.querySelector(".st").getBoundingClientRect()); from = c; cur = id; table(true);
   els().forEach((e, i) => { const m = mid(e.getBoundingClientRect()); go(e, [{ transform: `translate(${c[0] - m[0]}px,${c[1] - m[1]}px) scale(.4) rotate(${i % 2 ? 10 : -10}deg)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], 850, i * 110); });
@@ -300,7 +306,7 @@ async function openLetter() {
   if (busy || letter) return;
   const el = $("mail"); if (!el) return;
   busy = true; letter = true;
-  const o = $("over"), e = plan ? plan.end : { title: "", text: "" }, tx = e.text.trim(), lines = tx.split("\n"), r = el.querySelector(".envl").getBoundingClientRect();
+  const o = $("over"), e = plan ? plan.end : { title: "", text: "" }, r = el.querySelector(".envl").getBoundingClientRect();
   o.innerHTML = `<div class="big"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></div>`;
   o.hidden = false; el.style.visibility = "hidden";
   const big = o.firstChild, q = big.getBoundingClientRect(), a = mid(r), b = mid(q), wait = ms => new Promise(f => setTimeout(f, calm ? 0 : ms));
@@ -309,12 +315,27 @@ async function openLetter() {
   big.firstChild.classList.add("open"); await wait(1500);
   go(big, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(14rem)" }], 500, 0, "ease-in");
   await wait(420);
-  o.innerHTML = `<div class="letter" tabindex="0"><h2>${esc(e.title.trim() || "結語")}</h2>${e.title.trim() ? "" : '<p class="en ce">Conclusion</p>'}${tx ? `<div>${lines.map(l => `<p${/[a-z]/i.test(l) && !/[\u3400-\u9fff]/.test(l) ? ' class="en"' : ""}>${esc(l)}</p>`).join("")}</div>` : ""}</div>`;
-  const L = o.firstChild, bd = L.querySelector("div"); L.scrollTop = 0;
-  if (bd) for (let z = 3; z >= 1.8; z -= .1) { bd.style.fontSize = z + "rem"; if (L.scrollHeight <= L.clientHeight) break; } L.focus({ preventScroll: true });
-  go(L, [{ transform: "translateY(-6rem) scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], 700);
-  L.querySelectorAll("h2,p").forEach((x, i) => go(x, [{ opacity: 0, transform: "translateY(1.2rem)" }, { opacity: 1, transform: "none" }], 900, 450 + Math.min(i, 14) * 260, "ease"));
+  leaf(0);
   busy = false;
+}
+// 信紙：內容裡單獨一行 --- 就換頁
+let lp = 0;
+const leaves = () => (plan ? plan.end.text : "").split(/^\s*-{3,}\s*$/m).map(x => x.trim()).filter(Boolean);
+function leaf(i, d = 0) {
+  const o = $("over"), t = plan ? plan.end.title.trim() : "", ls = leaves(), tx = ls[i] || ""; lp = i;
+  o.innerHTML = `<div class="letter" tabindex="0"><h2>${esc(t || "結語")}</h2>${t ? "" : '<p class="en ce">Conclusion</p>'}${tx ? `<div>${tx.split("\n").map(l => `<p${/[a-z]/i.test(l) && !/[\u3400-\u9fff]/.test(l) ? ' class="en"' : ""}>${esc(l)}</p>`).join("")}</div>` : ""}${ls.length > 1 ? `<span class="pn en">${i + 1} / ${ls.length}</span>` : ""}</div>`;
+  const L = o.firstChild, bd = L.querySelector("div");
+  if (bd) for (let z = 3.2; z >= 1.8; z -= .1) { bd.style.fontSize = z + "rem"; if (L.scrollHeight <= L.clientHeight) break; }
+  L.focus({ preventScroll: true });
+  go(L, [{ transform: d ? `translateX(${d * 8}rem)` : "translateY(-6rem) scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], d ? 450 : 700);
+  L.querySelectorAll(d ? "div p" : "h2,p").forEach((x, i) => go(x, [{ opacity: 0, transform: "translateY(1.2rem)" }, { opacity: 1, transform: "none" }], 900, (d ? 250 : 450) + Math.min(i, 14) * 260, "ease"));
+}
+function flip(d) {
+  if (!letter || busy) return;
+  const L = $("over").firstChild, more = L.scrollHeight - L.clientHeight - L.scrollTop > 4;
+  if (d > 0 && more) L.scrollBy({ top: innerHeight * .4, behavior: "smooth" });
+  else if (leaves()[lp + d] !== undefined) leaf(lp + d, d);
+  else if (d < 0) closeLetter();
 }
 function closeLetter() { if (!letter || busy) return; letter = false; $("over").hidden = true; $("over").innerHTML = ""; const el = $("mail"); if (el) el.style.visibility = ""; table(); }
 const shut = async () => { if (letter) closeLetter(); else if (focus) { await unspot(); table(); } };
@@ -322,14 +343,15 @@ const shut = async () => { if (letter) closeLetter(); else if (focus) { await un
 // → 可以一路按到底：翻下一張 → 收牌 → 下一堆 → 拆信
 async function walk(d) {
   if (busy) return;
-  if (letter) { if (d < 0) closeLetter(); else $("over").firstChild.scrollBy({ top: innerHeight * .4, behavior: "smooth" }); return; }
+  if (letter) return flip(d);
   if (focus && !cur) return shut();
   if (cur) {
     const l = things(pileNow()).map(t => t.k), i = focus ? l.indexOf(focus) + d : d > 0 ? l.findIndex(k => !isDone(k)) : -1;
     if (focus) { if (l[i]) { await unspot(true); return spot(l[i], true); } await unspot(); return home(); }
     return l[i] ? spot(l[i]) : home();
   }
-  if (d < 0) return;
+  if (d < 0) return show("intro");
+  if (data.items.length && !isDone("ans")) return openPile("ans");
   const p = piles().find(x => !things(x).every(t => isDone(t.k)));
   p ? openPile(p.id) : openLetter();
 }
@@ -392,13 +414,17 @@ const show = k => {
 const turn = d => {
   if (!$("zoom").hidden) return;
   if (v === "qa") return walk(d);
-  if (v === "intro") { step = Math.max(0, Math.min(1, step + d)); return draw(); }
-  if (v === "all") { page = Math.max(0, Math.min(Math.max(1, Math.ceil(list().length / PER)) - 1, page + d)); draw(); }
+  if (v === "qr") return d > 0 && show("intro");
+  if (v === "intro") { const s = step + d; if (s < 0) return show("qr"); if (s > 1) return show("qa"); step = s; return draw(); }
+  const n = Math.max(1, Math.ceil(list().length / PER)), p = page + d;
+  if (p < 0 || p >= n) return show("qa");
+  page = p; draw();
 };
 const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
 document.addEventListener("click", async e => {
   if (e.target.closest("#over") && !e.target.closest("button,input,.letter")) return shut();
-  const b = e.target.closest("button"); if (!b) return;
+  if (e.target.closest(".letter")) return flip(1);
+  const b = e.target.closest("button"); if (!b) { if (v === "intro") turn(1); return; }
   const d = b.dataset;
   if (b.id === "zoom") b.hidden = true;
   else if (b.id === "fs") full();
@@ -416,10 +442,10 @@ document.addEventListener("click", async e => {
 addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.matches("input")) { if (e.key === "Enter" || e.key === "Escape") e.target.blur(); return; }
-  if (/^[0-3]$/.test(e.key)) show(VIEWS[+e.key][0]);
+  if (/^[0-2]$/.test(e.key)) show(VIEWS[+e.key][0]);
   else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); turn(1); }
   else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); turn(-1); }
-  else if (e.key === "Escape") { if (!$("zoom").hidden) $("zoom").hidden = true; else if (focus || letter) shut(); else if (cur) home(); }
+  else if (e.key === "Escape") { if (!$("zoom").hidden) $("zoom").hidden = true; else if (focus || letter) shut(); else if (cur) home(); else if (v === "all") show("qa"); }
   else if ((e.key === "Enter" || e.key === " ") && e.target.matches(".it")) { e.preventDefault(); act(e.target.dataset.k); }
   else if (e.key === "f" || e.key === "F") full();
 });

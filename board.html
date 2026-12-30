@@ -116,7 +116,7 @@ select{background:var(--card);border:1px solid var(--line);border-radius:99px;mi
 <main>
  <section id="tray"><h2>還沒分類 <span id="left"></span></h2><p>拖到另一張卡上就會疊成一堆。點一下看全文。手機請長按再拖。</p><div id="cards"></div></section>
  <section id="board"><h2>我的牌堆</h2><p class="lead">抓著牌堆拖曳，可以調整順序。投影畫面的「問題解答」會照這個順序，便利貼不會投影。</p><div id="piles"></div>
-  <div class="endbox"><h2>結語的一封信</h2><p class="lead" style="margin:2px 0 0">投影時會從信封裡抽出來。約 300 字以內可以一頁看完，更長按 → 往下捲，也可以留白。</p><input id="et" maxlength="60" aria-label="結尾標題" placeholder="標題（留白會顯示「結語」）"><textarea id="ex" maxlength="1500" aria-label="結尾內容" placeholder="想留給大家的一段話"></textarea></div></section>
+  <div class="endbox"><h2>結語的一封信</h2><p class="lead" style="margin:2px 0 0">投影時會從信封裡抽出來。要分頁就在中間單獨打一行 ---，也可以留白。</p><input id="et" maxlength="60" aria-label="結尾標題" placeholder="標題（留白會顯示「結語」）"><textarea id="ex" maxlength="1500" aria-label="結尾內容" placeholder="想留給大家的一段話"></textarea></div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div id="dt"></div><div id="db"></div><label class="chk"><input type="checkbox" id="offc">投影時不要顯示這張</label><div class="dr"><label for="to">放到</label><select id="to"></select><button type="button" class="pill" id="close">關閉</button></div></dialog>
 <script src="deck.js?v=20261230b"></script>
