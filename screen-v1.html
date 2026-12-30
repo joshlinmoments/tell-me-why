@@ -119,7 +119,7 @@ function draw() {
   let h = "";
   document.body.classList.toggle("home", v === "qr" || v === "end");
   if (v === "qr") {
-    h = `<div class="lobby"><div><div class="en sub">100,000 WHYS OF THE DAO</div><div class="en big">TELL ME<br>WHY</div><h1>道場的十萬個為什麼</h1><ol><li>1. 掃 QR code<span>Scan the code</span></li><li>2. 抽三張，挑一張<span>Draw three, pick one</span></li><li>3. 寫下你的回答<span>Write your answer</span></li></ol><p class="got">已收到 <b>${data.total}</b> 則回答</p></div>
+    h = `<div class="lobby"><div><div class="en sub">100,000 WHYS OF THE DAO</div><div class="en big">TELL ME<br>WHY</div><h1>道場的十萬個為什麼</h1><ol><li>1. 掃 QR code<span>Scan the code</span></li><li>2. 抽兩張，挑一張<span>Draw two, pick one</span></li><li>3. 寫下你的回答<span>Write your answer</span></li></ol><p class="got">已收到 <b>${data.total}</b> 則回答</p></div>
       <div class="arch"><div class="qr"><img src="qr-card.png" alt="抽卡網站 QR code"><p>joshlinmoments.github.io/tell-me-why/card.html</p></div></div></div>`;
   } else if (v === "rank") {
     const top = rank ? rank.map(c => ({ ...c, n: c.yes + c.no })).filter(c => c.n).sort((a, b) => b.yes / b.n - a.yes / a.n || b.yes - a.yes).slice(0, 5) : null;

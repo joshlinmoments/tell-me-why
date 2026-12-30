@@ -54,8 +54,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--red)}
 .chip[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--tint)}
 .fan{position:relative;height:310px;margin:10px 0 0;width:100%;background:none;border:0;display:block}
 .fan i{position:absolute;left:50%;top:22px;width:164px;height:250px;margin-left:-82px;border-radius:82px 82px 14px 14px;background:#1d2a33 url(hero.jpg) 50% 0/cover;border:1px solid #59636b;box-shadow:0 14px 34px -10px #000;transform-origin:50% 120%;transition:transform .35s}
-.fan i:nth-child(1){transform:rotate(-14deg)}.fan i:nth-child(3){transform:rotate(14deg)}
-.fan:active i:nth-child(1){transform:rotate(-19deg)}.fan:active i:nth-child(3){transform:rotate(19deg)}
+.fan i:nth-child(1){transform:rotate(-9deg)}.fan i:nth-child(2){transform:rotate(9deg)}
+.fan:active i:nth-child(1){transform:rotate(-14deg)}.fan:active i:nth-child(2){transform:rotate(14deg)}
 .q{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px;animation:deal .5s ease both}
 .q small{display:block;color:var(--red);font-size:13px;margin-bottom:4px}
 .q span{display:block;white-space:pre-line;font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.55}
@@ -81,11 +81,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--red)}
 "use strict";
 const T = {
   zh: { lt: "English", hi: "先認識一下", hiH: "抽到的題目會依你的道場資歷而不同。", nick: "我的名字或暱稱", ph: "可以跟課前問卷一樣", rank: "道場資歷", next: "去抽卡",
-    draw: "抽三張問題卡", drawH: "點一下牌，翻開你的三張題目。", drawB: "翻開", pick: "挑一張來回答", pickH: "選你最有感覺的那一張。答不出來也沒關係，可以換一組。", again: "換一組",
+    draw: "抽兩張問題卡", drawH: "點一下牌，翻開你的兩張題目。", drawB: "翻開", pick: "挑一張來回答", pickH: "選你最有感覺的那一張。答不出來也沒關係，可以換一組。", again: "換一組",
     ans: "你會怎麼回答？", ansPh: "一兩句就好，沒有標準答案", note: "送出後會直接出現在大螢幕，請不要寫出別人的名字。", send: "送出", sending: "送出中…", back: "換一張",
     err: "網路好像不太穩，內容還在，請再按一次送出。", done: "收到了，謝謝你", doneH: "請看大螢幕，等一下我們一起來解答。", more: "再抽一次", max: 120 },
   en: { lt: "中文", hi: "Nice to meet you", hiH: "Your cards depend on your connection to the Tao.", nick: "Your name or nickname", ph: "Same as the survey, if you like", rank: "Your connection to the Tao", next: "Draw my cards",
-    draw: "Draw three cards", drawH: "Tap the cards to turn over your three questions.", drawB: "Turn them over", pick: "Pick one to answer", pickH: "Choose the one that speaks to you. If you're stuck, draw again.", again: "Draw again",
+    draw: "Draw two cards", drawH: "Tap the cards to turn over your two questions.", drawB: "Turn them over", pick: "Pick one to answer", pickH: "Choose the one that speaks to you. If you're stuck, draw again.", again: "Draw again",
     ans: "What would you say?", ansPh: "One or two sentences. There's no right answer.", note: "Your answer will appear on the big screen right away. Please don't name other people.", send: "Submit", sending: "Sending…", back: "Choose another",
     err: "The connection seems unstable. Your answer is still here. Please tap Submit again.", done: "Got it, thank you", doneH: "Look up at the big screen. We'll work through these together.", more: "Draw another", max: 260 }
 };
@@ -107,11 +107,11 @@ const deal = () => {
   const lv = (RANKS[st.lang].find(r => r[0] === st.rank) || [, , 1])[2];
   const pool = DECK.filter(d => d.lv === lv || (lv === 2 && d.lv === 1)).map(d => ({ d, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.d);
   let fresh = pool.filter(d => !st.seen.includes(d.id));
-  if (fresh.length < 3) { st.seen = []; fresh = [...fresh, ...pool.filter(d => !fresh.includes(d))]; }
+  if (fresh.length < 2) { st.seen = []; fresh = [...fresh, ...pool.filter(d => !fresh.includes(d))]; }
   // 盡量抽到不同主題
   const hand = [];
-  for (const d of fresh) if (hand.length < 3 && !hand.some(h => h.id[0] === d.id[0])) hand.push(d);
-  for (const d of fresh) if (hand.length < 3 && !hand.includes(d)) hand.push(d);
+  for (const d of fresh) if (hand.length < 2 && !hand.some(h => h.id[0] === d.id[0])) hand.push(d);
+  for (const d of fresh) if (hand.length < 2 && !hand.includes(d)) hand.push(d);
   st.hand = hand.map(d => d.id); st.seen = [...st.seen, ...st.hand];
 };
 const go = step => { st.step = step; save(); draw(); scrollTo(0, 0); };
@@ -131,7 +131,7 @@ function draw() {
       <div class="lb">${t.rank}</div><div class="chips">${RANKS[st.lang].map(r => `<button type="button" class="chip" data-rank="${r[0]}" aria-pressed="${r[0] === st.rank}">${esc(r[1])}</button>`).join("")}</div>
       <button type="button" class="go" data-go="deck" ${st.rank ? "" : "disabled"}>${t.next}</button></section>`;
   } else if (st.step === "deck") {
-    view.innerHTML = `<section class="c"><h2>${t.draw}</h2><p class="hint">${t.drawH}</p><button type="button" class="fan" data-deal aria-label="${t.drawB}"><i></i><i></i><i></i></button><button type="button" class="go" data-deal>${t.drawB}</button></section>`;
+    view.innerHTML = `<section class="c"><h2>${t.draw}</h2><p class="hint">${t.drawH}</p><button type="button" class="fan" data-deal aria-label="${t.drawB}"><i></i><i></i></button><button type="button" class="go" data-deal>${t.drawB}</button></section>`;
   } else if (st.step === "pick") {
     view.innerHTML = `<section><h2>${t.pick}</h2><p class="hint">${t.pickH}</p><div>${st.hand.map(id => `<button type="button" class="q" data-q="${id}"><small>${theme(id)}</small><span>${esc(card(id)[st.lang])}</span></button>`).join("")}</div><button type="button" class="go alt" data-deal>${t.again}</button></section>`;
   } else if (st.step === "answer") {
