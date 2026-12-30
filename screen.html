@@ -45,7 +45,7 @@ body:not(.home) .clouds{opacity:.16}
 .a .t{font-family:"Noto Serif TC",serif;font-size:2.15rem;line-height:1.5;overflow-wrap:anywhere}
 .a.long .t{font-size:1.7rem;line-height:1.45}
 .a.eng .q{font-family:var(--ef);font-weight:500;font-size:1.8rem;line-height:1.35}
-.a.eng .t{font-family:var(--ef);font-weight:500;font-size:2.3rem;line-height:1.4}.a.eng.long .t{font-size:1.85rem;line-height:1.35}.a .t{min-height:0;overflow:hidden}.a .q,.a .by{flex:none}
+.a.eng .t{font-family:var(--ef);font-weight:500;font-size:2.3rem;line-height:1.4}.a.eng.long .t{font-size:1.85rem;line-height:1.35}.a .t{min-height:0;overflow:hidden}.a .q,.a .by{flex:none}.a .t.cut{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 .a .by{margin-top:auto;padding-top:.6rem;color:var(--soft);font-size:1.4rem}
 .qs{list-style:none;padding:0;font-size:2.15rem}
 .qs li{font-family:"Noto Serif TC",serif;padding:.75rem 0;border-top:1px solid var(--line);line-height:1.4}
@@ -110,9 +110,9 @@ nav .r{margin-left:auto}
 .photo:hover{scale:1.04}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .photo span{position:absolute;left:.8rem;right:.8rem;bottom:.35rem;font:400 1.3rem/1.5 "Noto Serif TC",serif;color:#33302a;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mail{filter:drop-shadow(0 1.6rem 2rem rgba(0,0,0,.8))}
-.mail .sh{display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.mail:hover .sh{transform:translateY(-1rem) rotate(-1.5deg)}
-.mail .nm{display:block;text-align:center;font-family:"Noto Serif TC",serif;font-size:2.1rem;margin-top:1.2rem;letter-spacing:.06em}
+.nook{position:absolute;right:0;bottom:0;width:30rem;height:24rem;overflow:hidden;pointer-events:none;z-index:4}
+.mail{position:absolute;right:2.5rem;bottom:2.5rem;width:21rem;padding:0;pointer-events:auto;transform:translate(17.5rem,11.5rem) rotate(-14deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 .8rem 1.4rem rgba(0,0,0,.7))}
+.mail:hover,.mail:focus-visible{transform:rotate(-3deg)}
 .envl{position:relative;display:block;aspect-ratio:3/2;background:#d9cfb9;border-radius:.6rem}
 .envl .pk{position:absolute;inset:0;border-radius:.6rem;background:linear-gradient(to top right,#e8dfcb 49.7%,transparent 50%),linear-gradient(to top left,#e3d9c3 49.7%,transparent 50%);z-index:2}
 .envl .fl{position:absolute;left:0;right:0;top:0;height:58%;background:#efe7d5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:3;transition:transform .7s ease}
@@ -200,7 +200,7 @@ function draw() {
   const sig = v + step + "|" + h;
   if (sig !== last) {
     last = sig; $("stage").innerHTML = h;
-    document.querySelectorAll(".a .t").forEach(t => { for (let z = parseFloat(getComputedStyle(t).fontSize) / rem(); z > 1.4 && t.scrollHeight > t.clientHeight + 1; z -= .1) t.style.fontSize = z + "rem"; });
+    document.querySelectorAll(".a .t").forEach(t => { for (let z = parseFloat(getComputedStyle(t).fontSize) / rem(); z > 1.4 && t.scrollHeight > t.clientHeight + 1; z -= .1) t.style.fontSize = z + "rem"; t.classList.toggle("cut", t.scrollHeight > t.clientHeight + 1); });
     let i = 0;   // 只有新出現的回答才有動畫
     document.querySelectorAll(".a").forEach(el => { if (!seen.has(el.dataset.a)) { el.classList.add("new"); el.style.animationDelay = i++ * .12 + "s"; seen.add(el.dataset.a); } });
   }
@@ -228,13 +228,12 @@ function table(force) {
   const ps = piles(); if (cur && !pileNow()) cur = null;
   let h = "";
   if (!cur) {
-    const n = ps.length, cols = n <= 8 ? 4 : n <= 10 ? 5 : Math.ceil(n / 2), cw = 84 / cols, w = Math.min(13, cw * .72), rows = Math.max(1, Math.ceil(n / cols)), rh = 53 / Math.max(2, rows);
+    const n = ps.length, cols = n <= 8 ? 4 : n <= 10 ? 5 : Math.ceil(n / 2), cw = (photos.some(x => !x.pile) ? 84 : 110) / cols, w = Math.min(13, cw * .72), rows = Math.max(1, Math.ceil(n / cols)), rh = 53 / Math.max(2, rows);
     h = `<div class="tt"><h2>問題解答</h2><span class="en">Your questions</span></div><div class="act"><button type="button" data-t="photo">＋ 照片</button><button type="button" data-t="tidy">重新擺好</button></div>`;
     if (!plan || !qs.size) h += `<div class="wait serif" style="height:100%">讀取中…</div>`;
     h += ps.map((p, i) => { const done = things(p).every(t => isDone(t.k)), k = "s:" + p.id;
       return `<div class="it pile ${done ? "done" : ""}" role="button" tabindex="0" data-k="${k}" ${box(k, 5 + (i % cols) * cw, 9.5 + Math.floor(i / cols) * rh, cw - 1)}><span class="st" style="width:${w}rem;height:${w * 1.3}rem"><i></i><i></i><i></i><b>${i + 1}</b></span><span class="nm">${esc(p.zh || tidy(p.qs[0].t))}</span><span class="en">${esc(p.en)}</span></div>`; }).join("");
     h += photos.filter(x => !x.pile).map((x, i) => photoHtml(x, 92 + (i % 2) * 9.5, 9 + (i % 6) * 4.4, 14, 12, tilt(i))).join("");
-    h += `<div class="it mail" role="button" tabindex="0" data-k="mail" ${box("mail", 93, 42, 19)}><span class="sh"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></span><span class="nm">結語的一封信</span></div>`;
   } else {
     const i = ps.findIndex(x => x.id === cur), p = ps[i], l = things(p), n = l.length, rows = n > 4 ? 2 : 1, cols = Math.ceil(n / rows), gap = 2.4, H = rows === 2 ? 23.5 : 38, w = Math.min(rows === 2 ? 26 : 29, (108 - gap * (cols - 1)) / cols);
     h = `<div class="tt"><b>${i + 1}</b><h2>${esc(p.zh)}</h2><span class="en">${esc(p.en)}</span></div><div class="act"><button type="button" data-t="photo">＋ 照片</button><button type="button" data-t="home">回到桌面</button></div>`;
@@ -245,7 +244,7 @@ function table(force) {
     }).join("");
   }
   if (!force && h === tsig && $("table")) return;
-  tsig = h; last = ""; $("stage").innerHTML = `<div id="table">${h}</div>`;
+  tsig = h; last = ""; $("stage").innerHTML = `<div id="table">${h}</div>` + (cur ? "" : `<div class="nook"><button type="button" class="mail" id="mail" data-t="mail" aria-label="拆開結語"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></button></div>`);
 }
 const els = () => [...document.querySelectorAll("#table .it")];
 const byKey = k => els().find(e => e.dataset.k === k);
@@ -299,7 +298,7 @@ function unspot(fast) {
 // 結語：拆開信封，抽出信紙
 async function openLetter() {
   if (busy || letter) return;
-  const el = byKey("mail"); if (!el) return;
+  const el = $("mail"); if (!el) return;
   busy = true; letter = true;
   const o = $("over"), e = plan ? plan.end : { title: "", text: "" }, tx = e.text.trim(), lines = tx.split("\n"), r = el.querySelector(".envl").getBoundingClientRect();
   o.innerHTML = `<div class="big"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></div>`;
@@ -317,7 +316,7 @@ async function openLetter() {
   L.querySelectorAll("h2,p").forEach((x, i) => go(x, [{ opacity: 0, transform: "translateY(1.2rem)" }, { opacity: 1, transform: "none" }], 900, 450 + Math.min(i, 14) * 260, "ease"));
   busy = false;
 }
-function closeLetter() { if (!letter || busy) return; letter = false; $("over").hidden = true; $("over").innerHTML = ""; const el = byKey("mail"); if (el) el.style.visibility = ""; table(); }
+function closeLetter() { if (!letter || busy) return; letter = false; $("over").hidden = true; $("over").innerHTML = ""; const el = $("mail"); if (el) el.style.visibility = ""; table(); }
 const shut = async () => { if (letter) closeLetter(); else if (focus) { await unspot(); table(); } };
 
 // → 可以一路按到底：翻下一張 → 收牌 → 下一堆 → 拆信
@@ -374,7 +373,7 @@ document.addEventListener("pointermove", e => {
   hold.p = [Math.max(-4, Math.min(112, hold.l + dx / rem())), Math.max(0, Math.min(54, hold.t + dy / rem()))];
   hold.el.style.left = hold.p[0] + "rem"; hold.el.style.top = hold.p[1] + "rem";
 });
-const act = k => k === "mail" ? openLetter() : k[0] === "s" ? openPile(k.slice(2)) : spot(k);
+const act = k => k[0] === "s" ? openPile(k.slice(2)) : spot(k);
 document.addEventListener("pointerup", e => {
   if (!hold || e.pointerId !== hold.id) return;
   const h = hold; hold = null; h.el.classList.remove("hold");
@@ -408,6 +407,7 @@ document.addEventListener("click", async e => {
   else if ("tab" in d) { tab = d.tab; page = 0; draw(); }
   else if (d.t === "photo") $("pick").click();
   else if (d.t === "home") home();
+  else if (d.t === "mail") openLetter();
   else if (d.t === "close") shut();
   else if (d.t === "tidy") { mem = { pos: {}, done: [] }; saveMem(); table(true); }
   else if (d.t === "del") { const id = focus.slice(2); if (!confirm("要移除這張照片嗎？")) return; await unspot(true); photos = photos.filter(x => x.id !== id); store("delete", id); table(true); }
