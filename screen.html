@@ -22,8 +22,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 #thread{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #thread path{fill:none;stroke:var(--red);stroke-width:1.4;opacity:.8;vector-effect:non-scaling-stroke}
 .clouds{position:fixed;right:-7rem;bottom:1rem;width:66rem;aspect-ratio:3/2;z-index:-1;pointer-events:none;background:var(--ink);opacity:.45;-webkit-mask:url(clouds.png) center/contain no-repeat;mask:url(clouds.png) center/contain no-repeat}
-body:not(.home) #thread{display:none}
-body:not(.home) .clouds{opacity:.16}
+#thread .t2{display:none}
+body:not(.home):not(.desk) #thread,.desk #thread .t1{display:none}.desk #thread .t2{display:inline}
+body:not(.home):not(.desk) .clouds{opacity:.16}
+.moon{position:absolute;right:6rem;top:9.6rem;width:24rem;height:52.9rem;border-radius:12rem 12rem 0 0;background:#1d2a33 url(hero.jpg) 50% 0/cover;pointer-events:none}
 .lobby{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6rem;align-items:center}
 .arch{width:44rem;height:56.5rem;border-radius:22rem 22rem 0 0;background:#1d2a33 url(hero.jpg) 50% 0/cover;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2.4rem}
 .lobby .big{font-family:"Cormorant Garamond",serif;font-size:11rem;line-height:.92;letter-spacing:.05em}
@@ -38,23 +40,11 @@ body:not(.home) .clouds{opacity:.16}
 .hd{display:flex;align-items:baseline;gap:1.6rem;margin-bottom:2rem}
 .hd h2{font-size:4rem;letter-spacing:.08em}.hd .en{font-size:2.6rem;color:var(--eng)}
 .hd .pg{margin-left:auto;font-size:1.6rem;color:var(--soft)}
-.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:1.6rem;min-height:0}
-.grid.one{grid-template-columns:1fr}
-.a{background:var(--card);border:1px solid var(--line);border-radius:1.6rem;padding:1.8rem 2.2rem;text-align:start;display:flex;flex-direction:column;overflow:hidden}
-.a .q{font-size:1.5rem;color:var(--red);line-height:1.45;margin-bottom:.7rem}
-.a .t{font-family:"Noto Serif TC",serif;font-size:2.15rem;line-height:1.5;overflow-wrap:anywhere}
-.a.long .t{font-size:1.7rem;line-height:1.45}
-.a.eng .q{font-family:var(--ef);font-weight:500;font-size:1.8rem;line-height:1.35}
-.a.eng .t{font-family:var(--ef);font-weight:500;font-size:2.3rem;line-height:1.4}.a.eng.long .t{font-size:1.85rem;line-height:1.35}.a .t{min-height:0;overflow:hidden}.a .q,.a .by{flex:none}.a .t.cut{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
-.a .by{margin-top:auto;padding-top:.6rem;color:var(--soft);font-size:1.4rem}
-.qs{list-style:none;padding:0;font-size:2.15rem}
-.qs li{font-family:"Noto Serif TC",serif;padding:.75rem 0;border-top:1px solid var(--line);line-height:1.4}
-.qs small{display:block;font-family:"Cormorant Garamond",serif;font-size:1.65rem;color:var(--soft)}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:0 2rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line)}
 .bar p{font-family:"Noto Serif TC",serif;font-size:2.1rem;line-height:1.4}
 .bar em{font-style:normal;font-size:2.6rem;color:var(--red);text-align:right;grid-row:span 2}
 .bar div{height:.5rem;background:var(--line);border-radius:1rem;margin-top:.5rem}.bar i{display:block;height:100%;background:var(--red);border-radius:1rem}
-#zoom{position:fixed;inset:0;background:var(--bg);z-index:5;padding:7rem 12rem;display:flex;flex-direction:column;justify-content:center;width:100%;text-align:start}
+#zoom{position:fixed;inset:0;background:var(--bg);z-index:30;padding:7rem 12rem;display:flex;flex-direction:column;justify-content:center;width:100%;text-align:start}
 #zoom[hidden]{display:none}
 #zoom .q{font-size:2.4rem;color:var(--red);margin-bottom:2.4rem;line-height:1.45}
 #zoom .t{font-family:"Noto Serif TC",serif;font-size:4.2rem;line-height:1.5;overflow-wrap:anywhere}
@@ -68,11 +58,6 @@ nav button:hover::before{background:var(--soft)}
 nav button[aria-pressed=true]::before{background:var(--red);box-shadow:0 0 1.2rem rgba(238,122,104,.75)}
 nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0 .2rem var(--red)}
 
-.a.new{animation:land .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes land{from{opacity:0;transform:translateY(5rem) rotate(-2deg) scale(.94)}}
-.chips{display:flex;gap:.8rem;margin-left:auto;font-size:1.5rem;color:var(--soft)}
-.chips button{border:1px solid var(--line);border-radius:3rem;padding:.4rem 1.6rem}
-.chips button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
 .hd .pg{margin-left:0}.hd .back{border:1px solid var(--line);border-radius:3rem;padding:.4rem 1.6rem;font-size:1.5rem;color:var(--soft)}
 .wait{flex:1;display:grid;place-content:center;text-align:center;font-size:3.4rem}.wait small{display:block;font-size:2rem;color:var(--soft);margin-top:.6rem}
 /* 前言 */
@@ -84,12 +69,20 @@ nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0
 .pre .tr{font-size:2.9rem;line-height:1.45;color:var(--eng);max-width:84rem;margin-top:2.6rem}
 @keyframes rise{from{opacity:0;transform:translateY(2rem)}}
 .late{position:absolute;right:0;bottom:1rem;text-align:center;font-size:1.4rem;color:var(--soft)}.late img{display:block;width:14rem;height:14rem;border-radius:1rem;background:#fff;padding:.8rem;image-rendering:pixelated;margin-bottom:.5rem}
+/* 每堆的背景 */
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;opacity:0;transition:opacity 1s}
+#bg.on{opacity:1}
+#bg i{position:absolute;inset:0;background:50% 50%/cover;filter:brightness(.62);animation:drift 60s ease-in-out infinite alternate}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,14,.72),rgba(10,12,14,.12) 26%,rgba(10,12,14,.12) 70%,rgba(10,12,14,.7))}
+@keyframes drift{to{transform:scale(1.09)}}
+.inpile .clouds{opacity:0!important}
+.inpile .card .ft{background:rgba(21,26,29,.9)}
 /* 桌面 */
 #table{position:absolute;left:50%;top:max(0px,calc((100% - 62.5rem)/2));width:120rem;height:62.5rem;margin-left:-60rem;perspective:220rem}
 #table .tt{position:absolute;left:6rem;top:2.6rem;display:flex;align-items:baseline;gap:1.4rem}
-#table .tt h2{font-size:3.4rem;letter-spacing:.08em}#table .tt .en{font-size:2.4rem;color:var(--eng)}#table .tt b{font:500 4rem/1 "Cormorant Garamond",serif;color:var(--red);font-variant-numeric:lining-nums}
-.act{position:absolute;right:6rem;top:2.8rem;display:flex;gap:.8rem;font-size:1.4rem;color:var(--soft)}
-.act button{border:1px solid var(--line);border-radius:3rem;padding:.5rem 1.6rem}.act button:hover{border-color:var(--ink);color:var(--ink)}
+#table .tt h2{font-size:3.4rem;letter-spacing:.08em}#table .tt .en{font-size:2.4rem;color:var(--eng)}#table .tt .brand{font:500 3.9rem/1 "Cormorant Garamond",serif;letter-spacing:.05em}#table .tt b{font:500 4rem/1 "Cormorant Garamond",serif;color:var(--red);font-variant-numeric:lining-nums}
+.act{position:absolute;right:6rem;top:2.2rem;display:flex;gap:.9rem;color:var(--eng)}
+.ic{width:4.6rem;height:4.6rem;border:1px solid #59636b;border-radius:50%;display:grid;place-items:center;background:rgba(15,18,20,.6)}.ic svg{width:2.2rem;height:2.2rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.act button:hover{border-color:var(--ink);color:var(--ink)}
 .it{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;z-index:1}
 .it:hover{z-index:3}.it.hold{cursor:grabbing;z-index:9}
 .pile{text-align:center}
@@ -102,18 +95,21 @@ nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0
 .pile .st b{position:absolute;left:0;right:0;bottom:1.2rem;font:500 4.6rem/1 "Cormorant Garamond",serif;color:#f1eee7;font-variant-numeric:lining-nums;text-shadow:0 .2rem 1rem #000}
 .pile .nm{display:block;font-family:"Noto Serif TC",serif;font-size:2.3rem;line-height:1.3;margin-top:1.3rem;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pile .en{display:block;font-size:1.8rem;color:var(--eng);line-height:1.2;text-wrap:balance}
-.pile.ans i{background:#2a1f1f;border-color:#8a5148}.pile.ans .st b{font:400 5rem/1 "Noto Serif TC",serif;color:var(--red);bottom:auto;top:calc(50% - 2.5rem)}
 .pile.done .st{opacity:.42}.pile.done .nm{color:var(--soft)}
-.card:not(.hold):hover{translate:0 -.8rem}.card{transition:translate .3s,opacity .4s}.card.read{opacity:.5}.card.read:hover{opacity:1}
+.card:not(.hold):hover{translate:0 -.8rem}.card{transition:translate .3s,opacity .4s}.card .n{position:absolute;right:-.9rem;top:-.9rem;min-width:3rem;height:3rem;padding:0 .8rem;border-radius:2rem;background:var(--red);color:#1a0e0c;font:600 1.7rem/3rem var(--ef);text-align:center}.card.read .ft>*{opacity:.55}.card.read:hover .ft>*{opacity:1}
 .ft{position:absolute;inset:0;box-shadow:0 1.6rem 3rem -1.2rem #000;background:var(--card);border:1px solid #4a535a;border-radius:1.6rem;padding:1.4rem 1.9rem;display:flex;flex-direction:column;justify-content:center;gap:.9rem;text-align:start}
 .ft .z{font-family:"Noto Serif TC",serif;font-size:2rem;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--cl,7);overflow:hidden;overflow-wrap:anywhere}
 .ft .en{font-size:1.9rem;line-height:1.28;color:var(--eng);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--ce,5);overflow:hidden}
+.verse{background:#efe6d2;color:#2a251b;border-left:.4rem solid #b93527;padding:1.2rem 1.4rem;display:flex;flex-direction:column;box-shadow:0 1.6rem 3rem -1rem #000;transition:scale .3s;overflow:hidden}
+.verse:hover{scale:1.04}
+.verse p{font:400 1.65rem/1.55 "Noto Serif TC",serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--vl,4);overflow:hidden;overflow-wrap:anywhere;margin:auto 0}
+.verse small{font:400 1.3rem/1.4 "Noto Serif TC",serif;color:#8d2a1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .photo{background:#f3efe6;padding:.8rem .8rem 2.6rem;box-shadow:0 1.6rem 3rem -1rem #000;transition:scale .3s}
 .photo:hover{scale:1.04}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .photo span{position:absolute;left:.8rem;right:.8rem;bottom:.35rem;font:400 1.3rem/1.5 "Noto Serif TC",serif;color:#33302a;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nook{position:absolute;right:0;bottom:0;width:30rem;height:24rem;overflow:hidden;pointer-events:none;z-index:4}
-.mail{position:absolute;right:2.5rem;bottom:2.5rem;width:21rem;padding:0;pointer-events:auto;transform:translate(17.5rem,11.5rem) rotate(-14deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 .8rem 1.4rem rgba(0,0,0,.7))}
+.nook{position:absolute;right:0;bottom:0;width:30rem;height:26rem;overflow:hidden;pointer-events:none;z-index:4}
+.mail{position:absolute;right:2.5rem;bottom:5rem;width:21rem;padding:0;pointer-events:auto;transform:translate(16.5rem,0) rotate(-9deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 .8rem 1.4rem rgba(0,0,0,.7))}
 .mail:hover,.mail:focus-visible{transform:rotate(-3deg)}
 .envl{position:relative;display:block;aspect-ratio:3/2;background:#d9cfb9;border-radius:.6rem}
 .envl .pk{position:absolute;inset:0;border-radius:.6rem;background:linear-gradient(to top right,#e8dfcb 49.7%,transparent 50%),linear-gradient(to top left,#e3d9c3 49.7%,transparent 50%);z-index:2}
@@ -121,7 +117,7 @@ nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0
 .envl .seal{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;translate:-50% -45%;border-radius:50%;background:#b93527;color:#f6e9df;display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-size:var(--sf,1.7rem);z-index:4;box-shadow:0 .3rem .8rem rgba(60,10,5,.5);transition:opacity .35s,scale .35s}
 .envl .sheet{position:absolute;left:5%;right:5%;top:6%;height:88%;background:#faf5ea;z-index:1;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .envl.open .fl{transform:rotateX(180deg);z-index:0}.envl.open .seal{opacity:0;scale:1.4}.envl.open .sheet{transform:translateY(-62%)}
-#over{position:fixed;inset:0;z-index:20;display:grid;place-items:center;perspective:220rem;background:rgba(8,10,12,.86)}
+#over{position:fixed;inset:0;z-index:20;display:grid;place-items:center;perspective:220rem;background:rgba(8,10,12,.78)}
 #over[hidden]{display:none}
 #over .panel{position:relative;width:106rem;height:56rem}
 #over .panel>*{position:absolute;inset:0;border-radius:2.4rem}
@@ -129,13 +125,37 @@ nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0
 #over .face .no{position:absolute;left:6rem;top:3rem;font-size:1.9rem;color:var(--red);letter-spacing:.08em}
 #over .face .z{font-family:"Noto Serif TC",serif;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 #over .face .e{font-size:3.3rem;line-height:1.4;color:#e4e5e4}
+/* 題目下方的回答 */
+#over .panel.has{width:112rem;height:61rem}
+#over .has .face{justify-content:flex-start;padding:5.6rem 4rem 2rem;gap:1.6rem}
+#over .has .face .no{left:4rem;top:2.2rem}
+#over .has .face .z{line-height:1.45;flex:none}#over .has .face .e{font-size:2.4rem;line-height:1.32;flex:none}
+#over .rs{flex:1;min-height:0;overflow:auto;border-top:1px solid #4a535a;padding-top:1.6rem;scrollbar-width:thin;scrollbar-color:#59636b transparent}
+#over .rs div{columns:3;column-gap:1.4rem}#over .rs.one div{columns:1}#over .rs.two div{columns:2}
+#over .rs button{display:block;width:100%;break-inside:avoid;text-align:start;background:#262d32;border-radius:1.2rem;padding:1.3rem 1.6rem;margin-bottom:1.4rem}
+#over .rs b{display:block;font:400 2.2rem/1.5 "Noto Serif TC",serif;overflow-wrap:anywhere}
+#over .rs .eng b{font:500 2.2rem/1.38 var(--ef)}
+#over .rs small{display:block;font-size:1.5rem;color:var(--soft);margin-top:.5rem}
+/* 經典聖訓 */
+#over .scr{width:104rem;max-height:60rem;overflow:auto;background:#efe6d2;color:#25201a;border-left:.5rem solid #b93527;padding:5rem 7rem;display:flex;flex-direction:column;gap:2rem}
+#over .scr>*{position:static}
+#over .scr .so{font:400 2.4rem/1.4 "Noto Serif TC",serif;color:#8d2a1e;letter-spacing:.08em}
+#over .scr .tx{font-family:"Noto Serif TC",serif;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+#over .scr .te{font:500 2.7rem/1.45 var(--ef);color:#3b352a;white-space:pre-wrap;overflow-wrap:anywhere}
+#over .form{width:84rem;max-height:65rem;overflow:auto;background:#171c1f;border:1px solid #59636b;border-radius:2rem;padding:2.4rem 3.6rem;display:grid;gap:.9rem;font-size:1.6rem}
+#over .form h2{font-size:2.6rem}
+#over .form label{display:grid;gap:.4rem;color:var(--soft)}
+#over .form input,#over .form textarea{font:400 1.9rem/1.6 "Noto Sans TC",sans-serif;color:var(--ink);background:#0f1214;border:1px solid var(--line);border-radius:1rem;padding:.8rem 1.2rem;width:100%;resize:vertical}
+#over .form textarea{height:10.5rem}
+#over .form .row{display:flex;gap:1rem;align-items:center}#over .form .row span{color:var(--soft);font-size:1.5rem;flex:1}
+#over .form button{border:1px solid #59636b;border-radius:3rem;padding:.7rem 2rem}#over .form .ok{background:var(--red);border-color:var(--red);color:#1a0e0c}
+#over .form button:disabled{opacity:.5}
 #over figure{margin:0;display:flex;flex-direction:column;align-items:center;background:#f3efe6;padding:1.4rem 1.4rem 1rem;max-width:112rem}
 #over figure img,#over figure input{border-radius:0!important}
 #over figure img{display:block;max-width:108rem;max-height:54rem}
 #over figure input{width:100%;border:0;background:none;text-align:center;font:400 2.2rem/1.6 "Noto Serif TC",serif;color:#2b2822;margin-top:.6rem}#over figure input:focus{outline:none}
 #over figure input::placeholder{color:transparent}#over figure:hover input::placeholder{color:#8a8375}
 #over .tools{position:fixed;right:3rem;bottom:2rem;display:flex;gap:.8rem;font-size:1.4rem;color:var(--soft);opacity:.25;transition:opacity .3s}#over .tools:hover,#over .tools:focus-within{opacity:1}
-#over .tools button{border:1px solid var(--line);border-radius:3rem;padding:.6rem 1.6rem;background:var(--bg)}
 #over .big{width:58rem;margin-top:20rem;--sf:4.6rem}
 #over .letter{width:88rem;height:60rem;background:#faf5ea linear-gradient(100deg,rgba(150,120,70,.07),transparent 30%,transparent 70%,rgba(150,120,70,.08));color:#25221c;padding:4.4rem 9rem;overflow:auto;outline:none;box-shadow:0 3rem 6rem -1rem #000;display:flex;flex-direction:column;border-left:.3rem solid #b93527}
 #over .letter h2{font-size:3.6rem;letter-spacing:.08em;margin:auto 0 0}
@@ -150,8 +170,9 @@ nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0
 </style>
 </head>
 <body>
-<svg id="thread" aria-hidden="true" viewBox="0 0 1920 1080" preserveAspectRatio="none"><path d="M1010 0C1090 130 900 200 985 330S1150 480 1040 610 930 800 1060 880 1200 930 1230 1000"/></svg>
+<svg id="thread" aria-hidden="true" viewBox="0 0 1920 1080" preserveAspectRatio="none"><path d="M1010 0C1090 130 900 200 985 330S1150 480 1040 610 930 800 1060 880 1200 930 1230 1000" class="t1"/><path d="M1392 0C1462 110 1330 210 1404 340S1462 540 1396 650 1372 830 1470 900 1660 850 1920 905" class="t2"/></svg>
 <div class="clouds" aria-hidden="true"></div>
+<div id="bg" aria-hidden="true"></div>
 <div id="stage"></div>
 <button type="button" id="zoom" hidden></button>
 <div id="over" hidden></div>
@@ -161,19 +182,22 @@ nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0
 <script src="deck.js?v=20261230b"></script>
 <script>
 "use strict";
-const PER = 6;
+const DIM = "rgba(8,10,12,.78)";
+// 抽卡題目 → 牌堆裡的題目；回答會出現在那一題下面
+const CARD_OF = { a1: ["di7cbc2v1x8c"], a2: ["1stkxro1af8xcc"], a3: ["vbxlvmohr6f8", "1efqfme1cijr5e"], a4: ["wkw4413v15ij"], a5: ["zih3a39ux7ih"], a6: ["1tiquhc8ql0l"], a7: ["8hhaax157n4id"], b1: ["12asv8u1adxmri"], b2: ["9jbcls1e67ve2", "1k1vmjnjogmi5"], b3: ["16q5y2ufoqdoq"], b4: ["1h3g2re1w103ia"], b5: ["up9h111i67805"], c1: ["k2gpfg9rbbq"], c2: ["hapcs16hn5rg"], c3: ["1662sl4vj1q82"], c4: ["1cbo47d18wava5"], c5: ["4iv3p7yjw0ld"], d1: ["1woyvlc7f4yn2"], d2: ["x0re95yw4ohf"], d3: ["qls2j51spns0r"], d4: ["glu1iz14d5n71"], d5: ["d9k4jcullv1k"] };
+const replies = id => data.items.filter(a => (CARD_OF[a.qid] || []).includes(id));
+const BG = [["本性", "nature"], ["相信", "faith"], ["感受", "feel"], ["道心", "heart"], ["聖凡", "life"], ["人事", "people"], ["素", "veg"], ["仙佛", "sacred"]];
+const bgOf = p => (BG.find(b => p.zh.includes(b[0])) || BG[Math.max(0, piles().findIndex(x => x.id === p.id)) % BG.length])[1];
+const SVG = { home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', photo: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4"/>', verse: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>', tidy: '<path d="M20 12a8 8 0 1 1-2.5-5.800M20 3v4.5h-4.5"/>', edit: '<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/>', del: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>' };
+const ic = (t, name) => `<button type="button" class="ic" data-t="${t}" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true">${SVG[t]}</svg></button>`;
 const VIEWS = [["qr", "抽卡"], ["intro", "前言"], ["qa", "桌面"]];
-let v = "qr", page = 0, tab = "", step = 0, data = { total: 0, items: [] }, rank = null, off = false, last = "", lastNav = "", plan = null, qs = new Map();
-const seen = new Set();
+let v = "qr", step = 0, data = { total: 0, items: [] }, rank = null, off = false, last = "", lastNav = "", plan = null, qs = new Map();
 const $ = id => document.getElementById(id);
 const nav = () => {
-  const on = v === "all" ? "qa" : v, h = VIEWS.map(([k, t]) => `<button type="button" data-v="${k}" aria-label="${t}" aria-pressed="${k === on}"></button>`).join("");
+  const h = VIEWS.map(([k, t]) => `<button type="button" data-v="${k}" aria-label="${t}" aria-pressed="${k === v}"></button>`).join("");
   if (h !== lastNav) { lastNav = h; $("nav").innerHTML = h; }
   $("nav").classList.toggle("off", off);
 };
-const list = () => tab ? data.items.filter(a => (a.qid || "")[0] === tab) : data.items;
-const isLong = a => a.text.length > (a.lang === "English" ? 120 : 52);
-const ask = a => { const d = DECK.find(x => x.id === a.qid); return esc(d ? (a.lang === "English" ? d.en : d.zh) : a.q); };
 const both = a => { const d = DECK.find(x => x.id === a.qid); return d ? `${esc(d.zh)}<br><span class="en">${esc(d.en)}</span>` : esc(a.q); };
 const by = a => esc(a.nick) + (a.rank ? " · " + esc(a.rank) : "");
 const FILL = /^(我其實有點(不敢|想)問的是|我一直覺得很神奇的是|每次在佛堂，我都偷偷在想|就想問第二關想出來的問題)[…，：。.\s]*/;
@@ -183,7 +207,7 @@ const piles = () => (plan ? plan.piles : []).map(p => { const m = p.name.trim().
 function draw() {
   let h = "";
   document.body.classList.toggle("home", v === "qr");
-  if (v === "qa") { nav(); return table(); }
+  if (v === "qa") { nav(); fill(); return table(); }
   if (v === "qr") {
     h = `<div class="lobby"><div><div class="en sub">100,000 WHYS OF THE DAO</div><div class="en big">TELL ME<br>WHY</div><h1>道場的十萬個為什麼</h1><ol><li>1. 掃 QR code<span>Scan the code</span></li><li>2. 抽三張，挑一張<span>Draw three, pick one</span></li><li>3. 寫下你的回答<span>Write your answer</span></li></ol><p class="got">已收到 <b>${data.total}</b> 則回答</p></div>
       <div class="arch"><div class="qr"><img src="qr-card.png" alt="抽卡網站 QR code"><p>joshlinmoments.github.io/tell-me-why/card.html</p></div></div></div>`;
@@ -193,20 +217,10 @@ function draw() {
   } else if (v === "intro") {
     const top = rank ? rank.map(c => ({ ...c, n: c.yes + c.no })).filter(c => c.n).sort((a, b) => b.yes / b.n - a.yes / a.n || b.yes - a.yes).slice(0, 5) : null;
     h = `<div class="hd"><h2>大家最想問的</h2><span class="en">What we wonder most</span></div>` + (top ? top.map(c => { const p = Math.round(c.yes / c.n * 100), en = Q_EN[hash(c.q)]; return `<div class="bar"><p>${esc(c.q)}${en ? `<small class="en" style="display:block;color:var(--eng);font-size:2.1rem;line-height:1.35">${esc(en)}</small>` : ""}</p><em class="en">${p}%</em><div><i style="width:${p}%"></i></div></div>`; }).join("") : `<p class="serif" style="font-size:2.2rem">讀取中…</p>`);
-  } else {
-    const l = list(), n = Math.max(1, Math.ceil(l.length / PER));
-    page = Math.min(page, n - 1);
-    h = `<div class="hd"><h2>大家的回答</h2><span class="en">What we said</span><span class="chips"><button type="button" data-tab="" aria-pressed="${!tab}">全部 ${data.items.length}</button>${THEMES.map(t => `<button type="button" data-tab="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]} ${data.items.filter(a => (a.qid || "")[0] === t[0]).length}</button>`).join("")}</span><button type="button" class="back" data-v="qa">回到桌面</button><span class="pg">${n > 1 ? `${page + 1} / ${n}` : ""}</span></div>`;
-    const now = l.slice(page * PER, page * PER + PER);
-    h += now.length ? `<div class="grid ${now.length === 1 ? "one" : ""}">${now.map(a => `<button type="button" class="a ${isLong(a) ? "long" : ""} ${a.lang === "English" ? "eng" : ""}" data-a="${esc(a.id)}"><div class="q">${ask(a)}</div><div class="t">${esc(a.text)}</div><div class="by">${by(a)}</div></button>`).join("")}</div>`
-      : `<div class="wait serif">${tab && data.items.length ? "這個主題還沒有回答" : "等大家的回答"}<small class="en">${tab && data.items.length ? "Nothing here yet" : "Waiting for your answers"}</small></div>`;
   }
   const sig = v + step + "|" + h;
   if (sig !== last) {
     last = sig; $("stage").innerHTML = h;
-    document.querySelectorAll(".a .t").forEach(t => { for (let z = parseFloat(getComputedStyle(t).fontSize) / rem(); z > 1.4 && t.scrollHeight > t.clientHeight + 1; z -= .1) t.style.fontSize = z + "rem"; t.classList.toggle("cut", t.scrollHeight > t.clientHeight + 1); });
-    let i = 0;   // 只有新出現的回答才有動畫
-    document.querySelectorAll(".a").forEach(el => { if (!seen.has(el.dataset.a)) { el.classList.add("new"); el.style.animationDelay = i++ * .12 + "s"; seen.add(el.dataset.a); } });
   }
   nav();
 }
@@ -215,7 +229,7 @@ function draw() {
 let mem = { pos: {}, done: [] };
 try { mem = { ...mem, ...JSON.parse(localStorage.getItem("why-table2") || "{}") }; } catch (e) {}
 const saveMem = () => { try { localStorage.setItem("why-table2", JSON.stringify(mem)); } catch (e) {} };
-let cur = null, focus = null, letter = false, tsig = "", photos = [], hold = null, busy = false;
+let cur = null, focus = null, letter = false, form = null, tsig = "", photos = [], hold = null, busy = false;
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const go = (el, frames, ms, delay = 0, ease = "cubic-bezier(.2,.8,.2,1)") => el.animate(frames, { duration: calm ? 1 : ms, delay: calm ? 0 : delay, easing: ease, fill: "backwards" });
@@ -224,39 +238,40 @@ const things = p => [...p.qs.map(c => ({ k: "q:" + c.id, c })), ...photos.filter
 const isDone = k => mem.done.includes(k);
 const at = (k, x, y) => { const m = mem.pos[(cur || "") + k]; return m || [x, y]; };
 const box = (k, x, y, w, h, extra = "") => { const [l, t] = at(k, x, y); return `style="left:${l}rem;top:${t}rem;width:${w}rem;${h ? `height:${h}rem;` : ""}${extra}"`; };
-const photoHtml = (x, l, t, w, h, r) => `<div class="it photo" role="button" tabindex="0" aria-label="照片 ${esc(x.cap)}" data-k="p:${x.id}" ${box("p:" + x.id, l, t, w, h, `rotate:${r}deg`)}><img src="${x.url}" alt="">${x.cap ? `<span>${esc(x.cap)}</span>` : ""}</div>`;
+const photoHtml = (x, l, t, w, h, r) => x.text !== undefined ? `<div class="it verse" role="button" tabindex="0" aria-label="經典聖訓 ${esc(x.src)}" data-k="p:${x.id}" ${box("p:" + x.id, l, t, w, h, `rotate:${r / 2}deg;--vl:${Math.max(2, Math.floor((h - 5) / 2.6))}`)}><p>${esc(x.text)}</p><small>${esc(x.src)}</small></div>` : `<div class="it photo" role="button" tabindex="0" aria-label="照片 ${esc(x.cap)}" data-k="p:${x.id}" ${box("p:" + x.id, l, t, w, h, `rotate:${r}deg`)}><img src="${x.url}" alt="">${x.cap ? `<span>${esc(x.cap)}</span>` : ""}</div>`;
 const tilt = i => [-3, 2.4, -1.6, 3.2, -2.4, 1.4][i % 6];
 
 function table(force) {
-  if (hold || focus || letter || busy) return;
+  if (hold || focus || letter || busy || form) return;
   const ps = piles(); if (cur && !pileNow()) cur = null;
   let h = "";
   if (!cur) {
-    const n = ps.length + 1, cols = n <= 8 ? 4 : n <= 10 ? 5 : Math.ceil(n / 2), cw = (photos.some(x => !x.pile) ? 84 : 110) / cols, w = Math.min(13, cw * .72), rows = Math.max(1, Math.ceil(n / cols)), rh = 53 / Math.max(2, rows);
-    h = `<div class="tt"><h2>道場的十萬個為什麼</h2><span class="en">Tell Me Why</span></div><div class="act"><button type="button" data-t="photo">＋ 照片</button><button type="button" data-t="tidy">重新擺好</button></div>`;
+    const n = ps.length, cols = n <= 8 ? 4 : n <= 10 ? 5 : Math.ceil(n / 2), cw = 83 / cols, w = Math.min(13, cw * .72), rows = Math.max(1, Math.ceil(n / cols)), rh = 53 / Math.max(2, rows);
+    h = `<div class="tt"><h2>道場的十萬個為什麼</h2><span class="brand">TELL ME WHY</span></div><div class="act">${ic("verse", "加經典聖訓")}${ic("photo", "加照片")}${ic("tidy", "重新擺好")}</div>`;
     if (!plan || !qs.size) h += `<div class="wait serif" style="height:100%">讀取中…</div>`;
-    const cell = (id, name, en, mark, i, done, extra = "") => `<div class="it pile ${extra} ${done ? "done" : ""}" role="button" tabindex="0" data-k="s:${id}" ${box("s:" + id, 5 + (i % cols) * cw, 9.5 + Math.floor(i / cols) * rh, cw - 1)}><span class="st" style="width:${w}rem;height:${w * 1.3}rem"><i></i><i></i><i></i><b>${mark}</b></span><span class="nm">${esc(name)}</span><span class="en">${esc(en)}</span></div>`;
-    h += cell("ans", "大家的回答", "What we said", "答", 0, isDone("ans"), "ans");
-    h += ps.map((p, i) => { return cell(p.id, p.zh || tidy(p.qs[0].t), p.en, i + 1, i + 1, things(p).every(t => isDone(t.k))); }).join("");
+    const cell = (id, name, en, mark, i, done) => `<div class="it pile ${done ? "done" : ""}" role="button" tabindex="0" data-k="s:${id}" ${box("s:" + id, 5 + (i % cols) * cw, 9.5 + Math.floor(i / cols) * rh, cw - 1)}><span class="st" style="width:${w}rem;height:${w * 1.3}rem"><i></i><i></i><i></i><b>${mark}</b></span><span class="nm">${esc(name)}</span><span class="en">${esc(en)}</span></div>`;
+    h += ps.map((p, i) => { return cell(p.id, p.zh || tidy(p.qs[0].t), p.en, i + 1, i, things(p).every(t => isDone(t.k))); }).join("");
     h += photos.filter(x => !x.pile).map((x, i) => photoHtml(x, 92 + (i % 2) * 9.5, 9 + (i % 6) * 4.4, 14, 12, tilt(i))).join("");
   } else {
     const i = ps.findIndex(x => x.id === cur), p = ps[i], l = things(p), n = l.length, rows = n > 4 ? 2 : 1, cols = Math.ceil(n / rows), gap = 2.4, H = rows === 2 ? 23.5 : 38, w = Math.min(rows === 2 ? 26 : 29, (108 - gap * (cols - 1)) / cols);
-    h = `<div class="tt"><b>${i + 1}</b><h2>${esc(p.zh)}</h2><span class="en">${esc(p.en)}</span></div><div class="act"><button type="button" data-t="photo">＋ 照片</button><button type="button" data-t="home">回到桌面</button></div>`;
+    h = `<div class="tt"><b>${i + 1}</b><h2>${esc(p.zh)}</h2><span class="en">${esc(p.en)}</span></div><div class="act">${ic("verse", "加經典聖訓")}${ic("photo", "加照片")}${ic("home", "回到桌面")}</div>`;
     h += l.map((t, j) => {
       const r = Math.floor(j / cols), inRow = Math.min(cols, n - r * cols), x = 60 - (inRow * w + (inRow - 1) * gap) / 2 + (j % cols) * (w + gap), y = rows === 2 ? 9.5 + r * (H + 2) : 13.5;
       if (t.x) return photoHtml(t.x, x + 1, y + 1, w - 2, Math.min(H - 2, w * .82), tilt(j));
-      return `<div class="it card ${isDone(t.k) ? "read" : ""}" role="button" tabindex="0" aria-label="問題卡 ${j + 1}" data-k="${t.k}" ${box(t.k, x, y, w, H, rows === 2 ? "--cl:3;--ce:4" : "--cl:7;--ce:5")}><span class="ft"><span class="z">${esc(tidy(t.c.t))}</span>${Q_EN[t.c.id] ? `<span class="en">${esc(Q_EN[t.c.id])}</span>` : ""}</span></div>`;
+      return `<div class="it card ${isDone(t.k) ? "read" : ""}" role="button" tabindex="0" aria-label="問題卡 ${j + 1}" data-k="${t.k}" ${box(t.k, x, y, w, H, rows === 2 ? "--cl:3;--ce:4" : "--cl:7;--ce:5")}><span class="ft"><span class="z">${esc(tidy(t.c.t))}</span>${Q_EN[t.c.id] ? `<span class="en">${esc(Q_EN[t.c.id])}</span>` : ""}</span>${replies(t.c.id).length ? `<span class="n" aria-label="回答數">${replies(t.c.id).length}</span>` : ""}</div>`;
     }).join("");
   }
+  const p0 = cur && pileNow(), g = $("bg"), name = p0 ? bgOf(p0) : "";
+  document.body.classList.toggle("inpile", !!p0); document.body.classList.toggle("desk", !p0); g.classList.toggle("on", !!p0);
+  if (name && g.dataset.n !== name) { g.dataset.n = name; g.innerHTML = `<i style="background-image:url(bg/${name}.jpg)"></i>`; }
   if (!force && h === tsig && $("table")) return;
-  tsig = h; last = ""; $("stage").innerHTML = `<div id="table">${h}</div>` + (cur ? "" : `<div class="nook"><button type="button" class="mail" id="mail" data-t="mail" aria-label="拆開結語"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></button></div>`);
+  tsig = h; last = ""; $("stage").innerHTML = `<div id="table">${cur ? "" : '<div class="moon"></div>'}${h}</div>` + (cur ? "" : `<div class="nook"><button type="button" class="mail" id="mail" data-t="mail" aria-label="拆開結語"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></button></div>`);
 }
 const els = () => [...document.querySelectorAll("#table .it")];
 const byKey = k => els().find(e => e.dataset.k === k);
 const mid = r => [r.left + r.width / 2, r.top + r.height / 2];
 let from = null;
 function openPile(id) {
-  if (id === "ans") { if (busy) return; if (!isDone("ans")) { mem.done.push("ans"); saveMem(); } seen.clear(); tab = ""; page = 0; v = "all"; return draw(); }
   const el = byKey("s:" + id); if (busy || !el) return;
   const c = mid(el.querySelector(".st").getBoundingClientRect()); from = c; cur = id; table(true);
   els().forEach((e, i) => { const m = mid(e.getBoundingClientRect()); go(e, [{ transform: `translate(${c[0] - m[0]}px,${c[1] - m[1]}px) scale(.4) rotate(${i % 2 ? 10 : -10}deg)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], 850, i * 110); });
@@ -274,21 +289,41 @@ function spot(k, quick) {
   const o = $("over"), t = k.slice(2), p = cur && pileNow(), r = el.getBoundingClientRect();
   focus = k; if (!isDone(k)) { mem.done.push(k); saveMem(); }
   if (k[0] === "p") {
-    const x = photos.find(a => a.id === t);
-    o.innerHTML = `<figure class="panel" style="width:auto;height:auto"><img src="${x.url}" alt="${esc(x.cap)}" style="position:static"><input style="position:static" id="cap" maxlength="60" aria-label="照片說明" placeholder="點這裡寫說明" value="${esc(x.cap)}"></figure><div class="tools"><button type="button" data-t="del">移除照片</button><button type="button" data-t="close">關閉</button></div>`;
+    const x = photos.find(a => a.id === t), m = x.text ? x.text.length : 0;
+    o.innerHTML = x.text !== undefined ? `<div class="panel scr" style="height:auto">${x.src || x.srcEn ? `<p class="so">${esc(x.src)}${x.srcEn ? ` <span class="en">${esc(x.srcEn)}</span>` : ""}</p>` : ""}<p class="tx" style="font-size:${m <= 40 ? 5 : m <= 90 ? 3.9 : m <= 180 ? 3.1 : 2.5}rem">${esc(x.text)}</p>${x.en ? `<p class="te">${esc(x.en)}</p>` : ""}</div><div class="tools">${ic("edit", "修改")}${ic("del", "移除")}${ic("close", "關閉")}</div>` : `<figure class="panel" style="width:auto;height:auto"><img src="${x.url}" alt="${esc(x.cap)}" style="position:static"><input style="position:static" id="cap" maxlength="60" aria-label="照片說明" placeholder="點這裡寫說明" value="${esc(x.cap)}"></figure><div class="tools">${ic("del", "移除照片")}${ic("close", "關閉")}</div>`;
   } else {
     const c = qs.get(t), z = c.t.replace(FILL, "").trim(), n = z.length, ps = piles();
-    o.innerHTML = `<div class="panel"><div class="face"><span class="no">${ps.findIndex(x => x.id === cur) + 1}　${esc(p.zh)}</span><div class="z" style="font-size:${n <= 26 ? 5.4 : n <= 60 ? 4.3 : n <= 100 ? 3.5 : 2.9}rem">${esc(z)}</div>${Q_EN[t] ? `<div class="e en">${esc(Q_EN[t])}</div>` : ""}</div></div>`;
+    o.innerHTML = `<div class="panel"><div class="face"><span class="no">${ps.findIndex(x => x.id === cur) + 1}　${esc(p.zh)}</span><div class="z" data-n="${n}">${esc(z)}</div>${Q_EN[t] ? `<div class="e en">${esc(Q_EN[t])}</div>` : ""}</div></div>`;
   }
   o.hidden = false; el.style.visibility = "hidden";
-  const fc = o.querySelector(".face"), fz = fc && fc.querySelector(".z");   // 太長就縮中文，英文維持大小
-  if (fz) for (let z = parseFloat(fz.style.fontSize); z > 2.2 && fc.scrollHeight > fc.clientHeight; z -= .1) fz.style.fontSize = z + "rem";
+  fill();
   const run = () => {
     const pn = o.querySelector(".panel"), q = pn.getBoundingClientRect(), a = mid(r), b = mid(q);
     go(pn, [{ transform: `translate(${a[0] - b[0]}px,${a[1] - b[1]}px) scale(${r.width / q.width},${r.height / q.height})` }, { transform: "none" }], quick ? 650 : 820);
-    if (!quick) go(o, [{ backgroundColor: "rgba(8,10,12,0)" }, { backgroundColor: "rgba(8,10,12,.86)" }], 500, 0, "ease");
+    if (!quick) go(o, [{ backgroundColor: "rgba(8,10,12,0)" }, { backgroundColor: DIM }], 500, 0, "ease");
   };
   const im = o.querySelector("img"); if (im && !im.complete) im.onload = run; else run();
+}
+// 把這一題的回答排在題目下面；新回答會自己冒出來，被收回的會消失
+function fit(pn) {
+  const f = pn.querySelector(".face"), z = f.querySelector(".z"), n = +z.dataset.n, has = pn.classList.contains("has"), e = f.querySelector(".e");
+  let q = has ? (n <= 26 ? 4 : n <= 60 ? 3.3 : 2.7) : n <= 26 ? 5.4 : n <= 60 ? 4.3 : n <= 100 ? 3.5 : 2.9;
+  const over = () => has ? z.offsetHeight + (e ? e.offsetHeight : 0) > 25 * rem() : f.scrollHeight > f.clientHeight;
+  for (z.style.fontSize = q + "rem"; q > 2 && over(); q -= .1) z.style.fontSize = q + "rem";
+}
+function fill() {
+  const pn = focus && focus[0] === "q" && $("over").querySelector(".panel"); if (!pn) return;
+  const l = replies(focus.slice(2)), f = pn.querySelector(".face"); let b = f.querySelector(".rs");
+  const key = l.map(a => a.id).join(), first = !b;
+  if (b ? b.dataset.key === key : !l.length) { if (!pn.dataset.fit) { pn.dataset.fit = 1; fit(pn); } return; }
+  pn.dataset.fit = 1; pn.classList.toggle("has", !!l.length);
+  if (!l.length) { b.remove(); return fit(pn); }
+  if (first) { b = document.createElement("div"); f.append(b); }
+  const old = new Set([...b.querySelectorAll("button")].map(x => x.dataset.a)), top = b.scrollTop;
+  b.className = "rs " + (l.length === 1 ? "one" : l.length === 2 ? "two" : ""); b.dataset.key = key;
+  b.innerHTML = "<div>" + l.map(a => `<button type="button" class="${a.lang === "English" ? "eng" : ""}" data-a="${esc(a.id)}"><b>${esc(a.text)}</b><small>${by(a)}</small></button>`).join("") + "</div>";
+  b.scrollTop = top; fit(pn);
+  [...b.querySelectorAll("button")].filter(x => !old.has(x.dataset.a)).forEach((x, i) => go(x, [{ opacity: 0, transform: "translateY(2rem)" }, { opacity: 1, transform: "none" }], 500, (first ? 500 : 0) + Math.min(i, 8) * 110));
 }
 function unspot(fast) {
   const k = focus, o = $("over"), el = byKey(k); if (!k) return Promise.resolve();
@@ -298,7 +333,7 @@ function unspot(fast) {
   if (fast || !el) { end(); return Promise.resolve(); }
   busy = true;
   const pn = o.querySelector(".panel"), q = pn.getBoundingClientRect(), r = el.getBoundingClientRect(), a = mid(r), b = mid(q);
-  go(o, [{ backgroundColor: "rgba(8,10,12,.86)" }, { backgroundColor: "rgba(8,10,12,0)" }], 380, 0, "ease");
+  go(o, [{ backgroundColor: DIM }, { backgroundColor: "rgba(8,10,12,0)" }], 380, 0, "ease");
   return go(pn, [{ transform: "none", opacity: 1 }, { opacity: 1, offset: .6 }, { transform: `translate(${a[0] - b[0]}px,${a[1] - b[1]}px) scale(${r.width / q.width},${r.height / q.height})`, opacity: 0 }], 380, 0, "ease-in").finished.then(() => { busy = false; end(); });
 }
 // 結語：拆開信封，抽出信紙
@@ -310,7 +345,7 @@ async function openLetter() {
   o.innerHTML = `<div class="big"><span class="envl"><span class="sheet"></span><span class="pk"></span><span class="fl"></span><span class="seal">問</span></span></div>`;
   o.hidden = false; el.style.visibility = "hidden";
   const big = o.firstChild, q = big.getBoundingClientRect(), a = mid(r), b = mid(q), wait = ms => new Promise(f => setTimeout(f, calm ? 0 : ms));
-  go(o, [{ backgroundColor: "rgba(8,10,12,0)" }, { backgroundColor: "rgba(8,10,12,.86)" }], 600, 0, "ease");
+  go(o, [{ backgroundColor: "rgba(8,10,12,0)" }, { backgroundColor: DIM }], 600, 0, "ease");
   await go(big, [{ transform: `translate(${a[0] - b[0]}px,${a[1] - b[1]}px) scale(${r.width / q.width})` }, { transform: "none" }], 900).finished;
   big.firstChild.classList.add("open"); await wait(1500);
   go(big, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(14rem)" }], 500, 0, "ease-in");
@@ -344,6 +379,9 @@ const shut = async () => { if (letter) closeLetter(); else if (focus) { await un
 async function walk(d) {
   if (busy) return;
   if (letter) return flip(d);
+  if (form) return;
+  const rs = focus && $("over").querySelector(".rs");
+  if (rs && d > 0 && rs.scrollHeight - rs.clientHeight - rs.scrollTop > 6) return rs.scrollBy({ top: rs.clientHeight * .85, behavior: "smooth" });
   if (focus && !cur) return shut();
   if (cur) {
     const l = things(pileNow()).map(t => t.k), i = focus ? l.indexOf(focus) + d : d > 0 ? l.findIndex(k => !isDone(k)) : -1;
@@ -351,7 +389,6 @@ async function walk(d) {
     return l[i] ? spot(l[i]) : home();
   }
   if (d < 0) return show("intro");
-  if (data.items.length && !isDone("ans")) return openPile("ans");
   const p = piles().find(x => !things(x).every(t => isDone(t.k)));
   p ? openPile(p.id) : openLetter();
 }
@@ -360,8 +397,31 @@ async function walk(d) {
 const db = new Promise((ok, no) => { const r = indexedDB.open("why-photos", 1); r.onupgradeneeded = () => r.result.createObjectStore("p", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 db.catch(() => {});
 const store = async (m, x) => { const d = await db; return new Promise((ok, no) => { const t = d.transaction("p", "readwrite"), q = t.objectStore("p")[m](x); t.oncomplete = () => ok(q.result); t.onerror = () => no(t.error); }); };
-const keepPhoto = x => store("put", { id: x.id, blob: x.blob, cap: x.cap, pile: x.pile, n: x.n });
+const keepPhoto = x => { const { url, ...y } = x; return store("put", y); };
 const toast = t => { const e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3500); };
+function openForm(x) {
+  const o = $("over"); form = x || { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), src: "", text: "", srcEn: "", en: "", pile: cur, n: Date.now() };
+  o.innerHTML = `<form class="form" autocomplete="off"><h2>經典聖訓</h2><label>出處<input id="vs" maxlength="80" placeholder="例如：道德經 第八章"></label><label>內文<textarea id="vt" maxlength="800"></textarea></label><div class="row"><button type="button" data-t="tr">翻成英文</button><span id="vm">機器翻譯只是初稿，可以直接修改</span></div><label>英文出處<input id="ve" maxlength="160"></label><label>英文內文<textarea id="vn" maxlength="2500"></textarea></label><div class="row"><span></span><button type="button" data-t="cancel">取消</button><button type="button" class="ok" data-t="save">放到桌上</button></div></form>`;
+  [["vs", "src"], ["vt", "text"], ["ve", "srcEn"], ["vn", "en"]].forEach(([i, k]) => { $(i).value = form[k]; });
+  o.hidden = false; $("vs").focus();
+}
+const closeForm = () => { form = null; $("over").hidden = true; $("over").innerHTML = ""; table(true); };
+async function saveForm() {
+  const g = i => $(i).value.trim(); if (!g("vt")) { $("vm").textContent = "請先填內文"; return $("vt").focus(); }
+  const x = { ...form, src: g("vs"), text: g("vt"), srcEn: g("ve"), en: g("vn") };
+  try { await keepPhoto(x); } catch (e) { toast("這個瀏覽器存不起來，重新整理後會消失"); }
+  photos = [...photos.filter(p => p.id !== x.id), x].sort((a, b) => a.n - b.n); closeForm();
+}
+async function translate(b) {
+  const id = form.id, src = $("vs").value.trim(), text = $("vt").value.trim(); if (!text) { $("vm").textContent = "請先填內文"; return; }
+  b.disabled = true; $("vm").textContent = "翻譯中…";
+  try {
+    const d = await post({ action: "translate", src, text }); if (!d.ok) throw 0;
+    if (!form || form.id !== id) return;
+    $("ve").value = d.src; $("vn").value = d.text; $("vm").textContent = "初稿好了，請看過再放";
+  } catch (e) { if (form && form.id === id) $("vm").textContent = "沒有翻成功，請再按一次，或直接填英文"; }
+  b.disabled = false;
+}
 async function addPhotos(files) {
   let ok = 0, bad = 0; const pile = cur;
   for (const f of files) {
@@ -375,7 +435,7 @@ async function addPhotos(files) {
   toast(bad ? `${bad} 張放不進來，請先轉成 JPG 或 PNG` : `放好了 ${ok} 張照片`);
   if (v === "qa") table();
 }
-store("getAll").then(l => { photos = l.sort((a, b) => a.n - b.n).map(x => ({ ...x, url: URL.createObjectURL(x.blob) })); if (v === "qa") table(); }).catch(() => {});
+store("getAll").then(l => { photos = l.sort((a, b) => a.n - b.n).map(x => (x.blob ? { ...x, url: URL.createObjectURL(x.blob) } : x)); if (v === "qa") table(); }).catch(() => {});
 $("pick").onchange = e => { addPhotos([...e.target.files]); e.target.value = ""; };
 addEventListener("dragover", e => { e.preventDefault(); if (v === "qa") document.body.classList.add("drop"); });
 addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("drop"); });
@@ -408,44 +468,46 @@ document.addEventListener("dragstart", e => e.preventDefault());
 /* ---------- 換頁與按鍵 ---------- */
 const show = k => {
   if (busy) return;
-  if (focus) unspot(true); letter = false; $("over").hidden = true; $("over").innerHTML = "";
-  v = k; page = 0; step = 0; cur = null; tsig = ""; $("zoom").hidden = true; if (k === "qa") loadPlan(); draw();
+  if (focus) unspot(true); document.body.classList.remove("inpile", "desk"); $("bg").classList.remove("on"); letter = false; $("over").hidden = true; $("over").innerHTML = "";
+  form = null; v = k; step = 0; cur = null; tsig = ""; $("zoom").hidden = true; if (k === "qa") loadPlan(); draw();
 };
 const turn = d => {
   if (!$("zoom").hidden) return;
   if (v === "qa") return walk(d);
   if (v === "qr") return d > 0 && show("intro");
   if (v === "intro") { const s = step + d; if (s < 0) return show("qr"); if (s > 1) return show("qa"); step = s; return draw(); }
-  const n = Math.max(1, Math.ceil(list().length / PER)), p = page + d;
-  if (p < 0 || p >= n) return show("qa");
-  page = p; draw();
 };
 const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
 document.addEventListener("click", async e => {
+  if (form && !e.target.closest("button")) return;
   if (e.target.closest("#over") && !e.target.closest("button,input,.letter")) return shut();
   if (e.target.closest(".letter")) return flip(1);
   const b = e.target.closest("button"); if (!b) { if (v === "intro") turn(1); return; }
   const d = b.dataset;
   if (b.id === "zoom") b.hidden = true;
-  else if (b.id === "fs") full();
   else if (d.v) show(d.v);
-  else if (d.p) turn(+d.p);
-  else if ("tab" in d) { tab = d.tab; page = 0; draw(); }
   else if (d.t === "photo") $("pick").click();
+  else if (d.t === "verse") openForm();
+  else if (d.t === "edit") { const x = photos.find(p => p.id === focus.slice(2)); await unspot(true); openForm(x); }
+  else if (d.t === "cancel") closeForm();
+  else if (d.t === "save") saveForm();
+  else if (d.t === "tr") translate(b);
   else if (d.t === "home") home();
   else if (d.t === "mail") openLetter();
   else if (d.t === "close") shut();
   else if (d.t === "tidy") { mem = { pos: {}, done: [] }; saveMem(); table(true); }
-  else if (d.t === "del") { const id = focus.slice(2); if (!confirm("要移除這張照片嗎？")) return; await unspot(true); photos = photos.filter(x => x.id !== id); store("delete", id); table(true); }
+  else if (d.t === "del") { const id = focus.slice(2); if (!confirm("要移除這一張嗎？")) return; await unspot(true); photos = photos.filter(x => x.id !== id); store("delete", id); table(true); }
   else if (d.a) { const a = data.items.find(x => x.id === d.a); if (a) { const z = $("zoom"); z.className = (a.text.length > (a.lang === "English" ? 170 : 75) ? "long" : "") + (a.lang === "English" ? " eng" : ""); z.dataset.id = a.id; z.innerHTML = `<div class="q">${both(a)}</div><div class="t">${esc(a.text)}</div><div class="by">${by(a)}</div>`; z.hidden = false; go(z, [{ opacity: 0, transform: "scale(.95)" }, { opacity: 1, transform: "none" }], 350); } }
 });
 addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.target.matches("input")) { if (e.key === "Enter" || e.key === "Escape") e.target.blur(); return; }
+  if (form && e.key === "Escape") return closeForm();
+  if (e.target.matches("input,textarea")) { if (e.target.id === "cap" && (e.key === "Enter" || e.key === "Escape")) e.target.blur(); return; }
+  if (form) return;
   if (/^[0-2]$/.test(e.key)) show(VIEWS[+e.key][0]);
   else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); turn(1); }
   else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); turn(-1); }
-  else if (e.key === "Escape") { if (!$("zoom").hidden) $("zoom").hidden = true; else if (focus || letter) shut(); else if (cur) home(); else if (v === "all") show("qa"); }
+  else if (e.key === "Escape") { if (!$("zoom").hidden) $("zoom").hidden = true; else if (focus || letter) shut(); else if (cur) home(); }
   else if ((e.key === "Enter" || e.key === " ") && e.target.matches(".it")) { e.preventDefault(); act(e.target.dataset.k); }
   else if (e.key === "f" || e.key === "F") full();
 });
@@ -460,6 +522,8 @@ const poll = async () => {
   } catch (e) { off = true; }
   draw(); setTimeout(poll, 4000);
 };
+document.addEventListener("submit", e => e.preventDefault());
+BG.forEach(b => { new Image().src = `bg/${b[1]}.jpg`; });
 draw(); poll(); loadRank(); loadPlan(); setInterval(loadPlan, 15000);
 </script>
 </body>
