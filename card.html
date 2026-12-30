@@ -75,7 +75,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--red)}
  <div class="top"><span class="en">TELL ME WHY</span><div class="prog" aria-hidden="true"><i id="pi"></i><b id="pb"></b></div><button type="button" class="lt" id="lt" hidden></button></div>
  <div id="view" aria-live="polite"></div>
 </main>
-<script src="deck.js?v=20261230b"></script>
+<script src="deck.js?v=20261230c"></script>
 <script>
 "use strict";
 const T = {
@@ -104,7 +104,7 @@ let busy = false;
 
 const deal = () => {
   const lv = (RANKS[st.lang].find(r => r[0] === st.rank) || [, , 1])[2];
-  const pool = DECK.filter(d => d.lv === lv).map(d => ({ d, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.d);
+  const pool = DECK.filter(d => d.lv === lv || (lv === 2 && d.lv === 1)).map(d => ({ d, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.d);
   let fresh = pool.filter(d => !st.seen.includes(d.id));
   if (fresh.length < 3) { st.seen = []; fresh = [...fresh, ...pool.filter(d => !fresh.includes(d))]; }
   // 盡量抽到不同主題

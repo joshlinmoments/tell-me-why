@@ -179,12 +179,12 @@ nav.off button[aria-pressed=true]::before{background:none;box-shadow:inset 0 0 0
 <div id="toast" role="status" hidden></div>
 <input type="file" id="pick" accept="image/*" multiple hidden>
 <nav id="nav"></nav>
-<script src="deck.js?v=20261230b"></script>
+<script src="deck.js?v=20261230c"></script>
 <script>
 "use strict";
 const DIM = "rgba(8,10,12,.78)";
 // 抽卡題目 → 牌堆裡的題目；回答會出現在那一題下面
-const CARD_OF = { a1: ["di7cbc2v1x8c"], a2: ["1stkxro1af8xcc"], a3: ["vbxlvmohr6f8", "1efqfme1cijr5e"], a4: ["wkw4413v15ij"], a5: ["zih3a39ux7ih"], a6: ["1tiquhc8ql0l"], a7: ["8hhaax157n4id"], b1: ["12asv8u1adxmri"], b2: ["9jbcls1e67ve2", "1k1vmjnjogmi5"], b3: ["16q5y2ufoqdoq"], b4: ["1h3g2re1w103ia"], b5: ["up9h111i67805"], c1: ["k2gpfg9rbbq"], c2: ["hapcs16hn5rg"], c3: ["1662sl4vj1q82"], c4: ["1cbo47d18wava5"], c5: ["4iv3p7yjw0ld"], d1: ["1woyvlc7f4yn2"], d2: ["x0re95yw4ohf"], d3: ["qls2j51spns0r"], d4: ["glu1iz14d5n71"], d5: ["d9k4jcullv1k"] };
+const CARD_OF = { a3: ["vbxlvmohr6f8", "1efqfme1cijr5e"], a4: ["wkw4413v15ij"], b1: ["12asv8u1adxmri"], b2: ["9jbcls1e67ve2", "1k1vmjnjogmi5"], b3: ["16q5y2ufoqdoq"], b4: ["1h3g2re1w103ia"], b5: ["up9h111i67805"], c1: ["k2gpfg9rbbq"], c3: ["1662sl4vj1q82"], c4: ["1cbo47d18wava5"], c5: ["4iv3p7yjw0ld"], d2: ["x0re95yw4ohf"], d3: ["qls2j51spns0r"], d4: ["glu1iz14d5n71"], d5: ["d9k4jcullv1k"] };
 const replies = id => data.items.filter(a => (CARD_OF[a.qid] || []).includes(id));
 const BG = [["本性", "nature"], ["相信", "faith"], ["感受", "feel"], ["道心", "heart"], ["聖凡", "life"], ["人事", "people"], ["素", "veg"], ["仙佛", "sacred"]];
 const bgOf = p => (BG.find(b => p.zh.includes(b[0])) || BG[Math.max(0, piles().findIndex(x => x.id === p.id)) % BG.length])[1];
